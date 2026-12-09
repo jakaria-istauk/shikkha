@@ -1,6 +1,6 @@
 :root{
   --green:#006a4e; --green-dark:#004d38; --green-tint:#e8f3ef;
-  --red:#c8102e; --ink:#1b2420; --muted:#55625c; --line:#dfe5e2;
+  --red:#c8102e; --ink:#1b2420; --muted:#55625c; --line:#dfe5e2; --input-line:#7d8a84;
   --bg:#f3f5f4; --card:#fff; --focus:#ffbf47; --radius:10px;
   --income:#0f7a58; --expense:#d9822b;
   --good:#1e7b45; --good-bg:#e3f4ea; --warn:#8a5a00; --warn-bg:#fdf1d8; --bad:#b42318; --bad-bg:#fde8e6;
@@ -108,9 +108,11 @@ dialog .actions{display:flex;justify-content:flex-end;gap:8px;padding-top:4px}
 .x{background:none;border:0;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--muted)}
 
 /* result sheet */
-.marks input{width:56px;border:1px solid transparent;border-radius:6px;padding:3px 6px;text-align:right;background:transparent;font-variant-numeric:tabular-nums}
-.marks input:hover{border-color:var(--line)}
-.marks input:focus{border-color:var(--green);background:#fff}
+/* mark inputs: visible border so they read as editable (3:1 against white, WCAG 1.4.11) */
+.marks input,.entry .mark-in{width:56px;border:1px solid var(--input-line);border-radius:6px;padding:3px 6px;text-align:right;background:#fff;font-variant-numeric:tabular-nums}
+.marks input:hover,.entry .mark-in:hover{border-color:var(--green)}
+.marks input:focus,.entry .mark-in:focus{border-color:var(--green);box-shadow:0 0 0 2px var(--green-tint)}
+.marks input[aria-invalid=true],.entry .mark-in[aria-invalid=true]{border-color:var(--bad);background:var(--bad-bg)}
 .marks td,.marks th{padding:6px 8px;text-align:center}
 .marks td:nth-child(2),.marks th:nth-child(2){text-align:left}
 .gp{display:block;font-size:.72rem;color:var(--muted)}
@@ -187,3 +189,18 @@ body.printing #print-area{display:block}
 .pick-meta{grid-column:1/-1;font-size:.82rem;color:var(--muted)}
 .pick-list mark{background:#fde9a8;color:inherit;border-radius:2px;padding:0 1px}
 .pick-more{padding:8px 10px;font-size:.85rem;color:var(--muted)}
+
+/* marks entry */
+.entry td,.entry th{padding:6px 12px}
+.entry .mark-in{width:72px;font-size:1rem;padding:5px 8px}
+.entry tr.bad{background:var(--bad-bg)}
+.entry .err{display:block;font-size:.78rem;color:var(--bad);font-weight:600}
+.entry .err:empty{display:none}
+.entry .ab{display:inline-flex;gap:6px;align-items:center;cursor:pointer;font-size:.9rem}
+.entry .ab input{width:18px;height:18px;accent-color:var(--green)}
+.entry .st{min-width:80px}
+.saved{color:var(--good);font-size:.82rem;font-weight:600}
+.save-state{font-size:.88rem;font-weight:600;color:var(--good);background:var(--good-bg);border-radius:999px;padding:3px 12px}
+.save-state.bad{color:var(--bad);background:var(--bad-bg)}
+.save-state.warn{color:var(--warn);background:var(--warn-bg)}
+kbd{font:inherit;font-size:.8rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:#fff;color:var(--ink)}

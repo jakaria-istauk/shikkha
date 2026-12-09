@@ -62,7 +62,9 @@
   }
 
   /* ---------- grading (HSC, Bangladesh) ---------- */
+  var ABSENT = 'AB';   /* stored in place of a mark; counts as 0 marks and grade F */
   function grade(m) {
+    if (m === ABSENT || m == null || m === '') return ['F', 0];
     if (m >= 80) return ['A+', 5]; if (m >= 70) return ['A', 4]; if (m >= 60) return ['A-', 3.5];
     if (m >= 50) return ['B', 3]; if (m >= 40) return ['C', 2]; if (m >= 33) return ['D', 1]; return ['F', 0];
   }
@@ -70,7 +72,7 @@
   function result(s) {
     var subs = DB.subjects[s.group], mk = DB.marks[s.id] || {}, main = 0, n = 0, bonus = 0, total = 0, fail = false;
     subs.forEach(function (sub) {
-      var m = +mk[sub.code] || 0, g = grade(m)[1]; total += m;
+      var m = mk[sub.code] === ABSENT ? 0 : +mk[sub.code] || 0, g = grade(mk[sub.code] === ABSENT ? ABSENT : m)[1]; total += m;
       if (sub.fourth) bonus = Math.max(0, g - 2); else { main += g; n++; if (g === 0) fail = true; }
     });
     var gpa = fail ? 0 : Math.min(5, (main + bonus) / n);
@@ -350,28 +352,52 @@
   }
 
   /* result sheet */
-  var rf = { cls: 'XI', group: 'Science' };
+  /* "" = empty, "AB" = absent, 0–100 = mark, null = not a valid entry */
+  function parseMark(v) {
+    v = String(v == null ? '' : v).trim();
+    if (!v) return '';
+    if (/^a(b(sent)?)?$/i.test(v)) return ABSENT;
+    if (!/^\d{1,3}$/.test(v)) return null;
+    var n = +v; return n <= 100 ? n : null;
+  }
+  function showMark(m) { return m === ABSENT ? 'AB' : m == null ? '' : String(m); }
+  function stamp() { var d = new Date(); return pad(d.getHours(), 2) + ':' + pad(d.getMinutes(), 2) + ':' + pad(d.getSeconds(), 2); }
+  var rf = { cls: 'XI', group: 'Science', mode: 'sheet', sub: 'BAN' };
   R.results = function (c) {
     var subs = DB.subjects[rf.group];
+    if (!subs.some(function (s) { return s.code === rf.sub; })) rf.sub = subs[0].code;
     var list = DB.students.filter(function (s) { return s.cls === rf.cls && s.group === rf.group; });
-    var ranked = list.map(function (s) { return { s: s, r: result(s) }; }).sort(function (a, b) { return b.r.gpa - a.r.gpa || b.r.total - a.r.total || a.s.roll - b.s.roll; });
-    c.innerHTML = '<div class="card mb no-print"><div class="card-h"><div class="toolbar">' +
+    var modes = [['sheet', 'Tabulation sheet'], ['entry', 'Marks entry']];
+    c.innerHTML = '<div class="toolbar mb no-print" role="tablist" aria-label="Result sheet view">' + modes.map(function (m) { return '<button class="btn' + (rf.mode === m[0] ? ' btn-p' : '') + '" role="tab" aria-selected="' + (rf.mode === m[0]) + '" data-mode="' + m[0] + '">' + m[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="card mb no-print"><div class="card-h"><div class="toolbar">' +
       sel('rcls', 'Class', ['XI', 'XII'], rf.cls) + sel('rgrp', 'Group', ['Science', 'Humanities', 'Business'], rf.group) +
+      (rf.mode === 'entry' ? sel('rsub', 'Subject', subs.map(function (s) { return s.code; }), rf.sub, subs.reduce(function (o, s) { o[s.code] = s.name + (s.fourth ? ' (4th subject)' : ''); return o; }, {})) : '') +
       '<label class="field">Exam<select><option>Half-yearly exam 2026</option><option disabled>Test exam 2027 (not started)</option></select></label></div>' +
-      '<div class="toolbar"><button class="btn" id="rerank">Re-rank merit</button><button class="btn" id="rcsv">Export CSV</button><button class="btn btn-p" id="rprint">Print tabulation sheet</button></div></div></div>' +
-      '<div class="grid g-4 mb no-print" id="rsum"></div>' +
+      (rf.mode === 'entry' ? '<span class="save-state" id="mstate" role="status">All marks saved</span>' :
+        '<div class="toolbar"><button class="btn" id="rerank">Re-rank merit</button><button class="btn" id="rcsv">Export CSV</button><button class="btn btn-p" id="rprint">Print tabulation sheet</button></div>') + '</div></div><div id="rbody"></div>';
+    $$('[data-mode]', c).forEach(function (b) { b.onclick = function () { rf.mode = b.dataset.mode; R.results(c); }; });
+    $('#rcls').onchange = function () { rf.cls = this.value; R.results(c); };
+    $('#rgrp').onchange = function () { rf.group = this.value; R.results(c); };
+    if (rf.mode === 'entry') { $('#rsub').onchange = function () { rf.sub = this.value; R.results(c); }; marksEntry($('#rbody'), list, subs); return; }
+    tabulation(c, $('#rbody'), list, subs);
+  };
+
+  function tabulation(c, el, list, subs) {
+    var ranked = list.map(function (s) { return { s: s, r: result(s) }; }).sort(function (a, b) { return b.r.gpa - a.r.gpa || b.r.total - a.r.total || a.s.roll - b.s.roll; });
+    el.innerHTML = '<div class="grid g-4 mb no-print" id="rsum"></div>' +
       '<div class="grid g-21 mb no-print"><div class="card"><div class="card-h"><h2>Grade distribution</h2></div><div class="card-b" id="rgd"></div></div>' +
       '<div class="card"><div class="card-h"><h2>Grading scale</h2></div><div class="tbl-wrap"><table><thead><tr><th>Marks</th><th>Grade</th><th class="num">Point</th></tr></thead><tbody>' +
-      [['80–100', 'A+', '5.00'], ['70–79', 'A', '4.00'], ['60–69', 'A-', '3.50'], ['50–59', 'B', '3.00'], ['40–49', 'C', '2.00'], ['33–39', 'D', '1.00'], ['0–32', 'F', '0.00']].map(function (g) { return '<tr><td>' + g[0] + '</td><td>' + g[1] + '</td><td class="num">' + g[2] + '</td></tr>'; }).join('') +
-      '</tbody></table><p class="muted" style="font-size:.82rem;padding:0 12px">4th subject: points above 2.00 are added. Fail in any main subject = F.</p></div></div></div>' +
+      [['80–100', 'A+', '5.00'], ['70–79', 'A', '4.00'], ['60–69', 'A-', '3.50'], ['50–59', 'B', '3.00'], ['40–49', 'C', '2.00'], ['33–39', 'D', '1.00'], ['0–32', 'F', '0.00'], ['Absent (AB)', 'F', '0.00']].map(function (g) { return '<tr><td>' + g[0] + '</td><td>' + g[1] + '</td><td class="num">' + g[2] + '</td></tr>'; }).join('') +
+      '</tbody></table><p class="muted" style="font-size:.82rem;padding:0 12px">4th subject: points above 2.00 are added. Fail or absent in any main subject = F.</p></div></div></div>' +
       '<div class="card" id="sheet"><div class="sheet-head"><h2>Pallabi College, Pallabi, Mirpur, Dhaka-1216</h2><p>Tabulation sheet · Half-yearly exam 2026 · Class ' + rf.cls + ', ' + rf.group + ' group · Session ' + (rf.cls === 'XI' ? '2026-27' : '2025-26') + '</p></div>' +
+      '<p class="muted no-print" style="margin:0;padding:0 18px 8px;font-size:.85rem">Type a mark from 0 to 100, or AB for absent. A mark is saved when you press Enter or leave the box.</p>' +
       '<div class="tbl-wrap"><table class="marks"><thead><tr><th>Merit</th><th>Name</th><th>Roll</th>' +
       subs.map(function (s) { return '<th title="' + h(s.name) + '">' + s.code + (s.fourth ? '<span class="gp">4th</span>' : '') + '</th>'; }).join('') +
       '<th>Total</th><th>GPA</th><th>Grade</th></tr></thead><tbody>' +
       ranked.map(function (x, i) {
         var mk = DB.marks[x.s.id];
         return '<tr data-sid="' + x.s.id + '"><td>' + (i + 1) + '</td><td><a href="#" data-ms="' + x.s.id + '">' + h(x.s.name) + '</a></td><td>' + x.s.roll + '</td>' +
-          subs.map(function (sub) { var g = grade(mk[sub.code]); return '<td><label class="sr-only" for="m-' + x.s.id + sub.code + '">' + h(x.s.name) + ', ' + sub.name + '</label><input id="m-' + x.s.id + sub.code + '" type="number" min="0" max="100" inputmode="numeric" data-sub="' + sub.code + '" value="' + mk[sub.code] + '"><span class="gp' + (g[1] === 0 && !sub.fourth ? ' f' : '') + '">' + g[0] + '</span></td>'; }).join('') +
+          subs.map(function (sub) { var g = grade(mk[sub.code]); return '<td><label class="sr-only" for="m-' + x.s.id + sub.code + '">' + h(x.s.name) + ', ' + sub.name + '</label><input id="m-' + x.s.id + sub.code + '" type="text" inputmode="numeric" maxlength="3" autocomplete="off" data-sub="' + sub.code + '" value="' + showMark(mk[sub.code]) + '"><span class="gp' + (g[1] === 0 && !sub.fourth ? ' f' : '') + '">' + g[0] + '</span></td>'; }).join('') +
           '<td class="tot">' + x.r.total + '</td><td class="gpa"><b>' + x.r.gpa.toFixed(2) + '</b></td><td class="lt">' + gradePill(x.r.letter) + '</td></tr>';
       }).join('') + '</tbody></table></div></div>';
     function summary() {
@@ -381,35 +407,116 @@
       gradeChart($('#rgd'), res);
     }
     summary();
-    $('#rcls').onchange = function () { rf.cls = this.value; R.results(c); };
-    $('#rgrp').onchange = function () { rf.group = this.value; R.results(c); };
     $('#rerank').onclick = function () { R.results(c); toast('Merit positions updated'); };
     $('#rprint').onclick = function () { printDoc($('#sheet').outerHTML); };
     $('#rcsv').onclick = function () {
       csv('tabulation-' + rf.cls + '-' + rf.group + '.csv', [['Merit', 'Roll', 'Name'].concat(subs.map(function (s) { return s.name; }), ['Total', 'GPA', 'Grade'])].concat(ranked.map(function (x, i) {
-        var r = result(x.s); return [i + 1, x.s.roll, x.s.name].concat(subs.map(function (s) { return DB.marks[x.s.id][s.code]; }), [r.total, r.gpa.toFixed(2), r.letter]);
+        var r = result(x.s); return [i + 1, x.s.roll, x.s.name].concat(subs.map(function (s) { return showMark(DB.marks[x.s.id][s.code]); }), [r.total, r.gpa.toFixed(2), r.letter]);
       })));
     };
-    $$('[data-ms]', c).forEach(function (a) { a.onclick = function (e) { e.preventDefault(); showMarksheet(a.dataset.ms); }; });
-    $$('.marks input', c).forEach(function (inp) {
-      inp.addEventListener('input', function () {
-        var v = Math.max(0, Math.min(100, Math.round(+inp.value || 0))), tr = inp.closest('tr'), sid = tr.dataset.sid, s = DB.students.filter(function (x) { return x.id === sid; })[0];
+    $$('[data-ms]', el).forEach(function (a) { a.onclick = function (e) { e.preventDefault(); showMarksheet(a.dataset.ms); }; });
+    $$('.marks input', el).forEach(function (inp) {
+      inp.addEventListener('input', function () { var v = parseMark(inp.value); inp.setAttribute('aria-invalid', v === null); });
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); inp.dispatchEvent(new Event('change')); } });
+      inp.addEventListener('change', function () {     /* saved on Enter or when leaving the field, never half-typed */
+        var v = parseMark(inp.value), ok = v !== null && v !== '';
+        if (!ok) return;
+        var tr = inp.closest('tr'), sid = tr.dataset.sid, s = DB.students.filter(function (x) { return x.id === sid; })[0];
         var fourth = DB.subjects[s.group].filter(function (x) { return x.code === inp.dataset.sub; })[0].fourth;
         DB.marks[sid][inp.dataset.sub] = v; save();
         var g = grade(v), gp = inp.nextElementSibling; gp.textContent = g[0]; gp.classList.toggle('f', g[1] === 0 && !fourth);
         var r = result(s); $('.tot', tr).textContent = r.total; $('.gpa', tr).innerHTML = '<b>' + r.gpa.toFixed(2) + '</b>'; $('.lt', tr).innerHTML = gradePill(r.letter);
         clearTimeout(summary.t); summary.t = setTimeout(summary, 300);
       });
-      inp.addEventListener('blur', function () { inp.value = DB.marks[inp.closest('tr').dataset.sid][inp.dataset.sub]; });
+      inp.addEventListener('blur', function () { inp.value = showMark(DB.marks[inp.closest('tr').dataset.sid][inp.dataset.sub]); inp.removeAttribute('aria-invalid'); });
     });
-  };
+  }
+
+  /* one subject, one input per student, in roll order */
+  function marksEntry(el, list, subs) {
+    var sub = subs.filter(function (s) { return s.code === rf.sub; })[0];
+    var rows = list.slice().sort(function (a, b) { return a.roll - b.roll; });
+    el.innerHTML = '<div class="card"><div class="card-h"><h2>' + h(sub.name) + (sub.fourth ? ' <span class="pill neutral">4th subject</span>' : '') + ' · Class ' + rf.cls + ', ' + rf.group + '</h2><span class="muted" id="mprog"></span></div>' +
+      '<p class="card-b muted" id="mhelp" style="margin:0;padding-bottom:0;font-size:.88rem">Full marks 100, pass mark 33. Type a whole number from 0 to 100, then press <kbd>Enter</kbd> or <kbd>↓</kbd> for the next student (<kbd>↑</kbd> goes back). Tick <b>Absent</b> or type <b>AB</b> for an absent student; absent counts as F. Each mark is saved as soon as it is valid.</p>' +
+      '<div class="tbl-wrap"><table class="entry"><thead><tr><th class="num">Roll</th><th>Name</th><th>Mark</th><th>Absent</th><th>Grade</th><th><span class="sr-only">Save status</span></th></tr></thead><tbody>' +
+      rows.map(function (s, i) {
+        var m = DB.marks[s.id][sub.code], g = grade(m), ab = m === ABSENT;
+        return '<tr data-sid="' + s.id + '"><td class="num">' + s.roll + '</td><td><b>' + h(s.name) + '</b><div class="muted" style="font-size:.8rem">' + s.id + '</div></td>' +
+          '<td><label class="sr-only" for="e-' + s.id + '">Mark for ' + h(s.name) + ', roll ' + s.roll + '</label><input class="mark-in" id="e-' + s.id + '" data-i="' + i + '" type="text" inputmode="numeric" maxlength="6" autocomplete="off" aria-describedby="mhelp err-' + s.id + '" value="' + showMark(m) + '"><span class="err" id="err-' + s.id + '"></span></td>' +
+          '<td><label class="ab"><input type="checkbox" data-ab="' + s.id + '"' + (ab ? ' checked' : '') + '><span>Absent<span class="sr-only">: ' + h(s.name) + '</span></span></label></td>' +
+          '<td class="g">' + gradeCell(g, sub.fourth, ab) + '</td><td class="st"></td></tr>';
+      }).join('') + '</tbody></table></div></div>';
+
+    var state = $('#mstate'), inputs = $$('.mark-in', el);
+    function progress() {
+      var vals = rows.map(function (s) { return DB.marks[s.id][sub.code]; });
+      var ab = vals.filter(function (v) { return v === ABSENT; }).length, f = vals.filter(function (v) { return v !== ABSENT && v !== '' && v != null && +v < 33; }).length;
+      var done = vals.filter(function (v) { return v !== '' && v != null; }).length;
+      $('#mprog').textContent = done + ' of ' + rows.length + ' entered · ' + ab + ' absent · ' + (f + (sub.fourth ? 0 : ab)) + ' F';
+    }
+    function commit(tr, v) {
+      var sid = tr.dataset.sid, inp = $('.mark-in', tr), err = $('.err', tr);
+      if (v === null || v === '') {
+        inp.setAttribute('aria-invalid', 'true'); tr.classList.add('bad');
+        err.textContent = v === '' ? 'Enter a mark or tick Absent' : 'Use 0–100 or AB';
+        state.textContent = 'Roll ' + tr.firstChild.textContent + ': not saved'; state.className = 'save-state bad';
+        return false;
+      }
+      inp.removeAttribute('aria-invalid'); tr.classList.remove('bad'); err.textContent = '';
+      if (DB.marks[sid][sub.code] === v) return true;
+      DB.marks[sid][sub.code] = v; save();
+      $('[data-ab]', tr).checked = v === ABSENT;
+      $('.g', tr).innerHTML = gradeCell(grade(v), sub.fourth, v === ABSENT);
+      var st = $('.st', tr); st.innerHTML = '<span class="saved">✓ Saved</span>'; clearTimeout(st.t); st.t = setTimeout(function () { st.innerHTML = ''; }, 1600);
+      state.textContent = 'All marks saved · ' + stamp(); state.className = 'save-state good';
+      progress(); return true;
+    }
+    function go(i) { var n = inputs[i]; if (n) { n.focus(); n.select(); } }
+    var PARTIAL_AB = /^a(b(s(e(n(t)?)?)?)?)?$/i;     /* still typing "absent" */
+    inputs.forEach(function (inp) {
+      var tr = inp.closest('tr'), i = +inp.dataset.i;
+      /* while typing: check and preview only; the mark is saved on Enter, arrow keys or leaving the field */
+      inp.addEventListener('input', function () {
+        var t = inp.value.trim(), v = parseMark(t), err = $('.err', tr);
+        var bad = v === null && !PARTIAL_AB.test(t);
+        inp.setAttribute('aria-invalid', bad); tr.classList.toggle('bad', bad); err.textContent = bad ? 'Use 0–100 or AB' : '';
+        if (v !== null && v !== '') $('.g', tr).innerHTML = gradeCell(grade(v), sub.fourth, v === ABSENT);
+        if (!bad && v !== DB.marks[tr.dataset.sid][sub.code]) { state.textContent = 'Unsaved change, roll ' + tr.firstChild.textContent; state.className = 'save-state warn'; }
+      });
+      inp.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault(); if (commit(tr, parseMark(inp.value))) go(i + (e.key === 'ArrowUp' ? -1 : 1));
+        }
+      });
+      inp.addEventListener('blur', function () {
+        var v = parseMark(inp.value), stored = DB.marks[tr.dataset.sid][sub.code];
+        if (v !== null && v !== '') { commit(tr, v); inp.value = showMark(v); return; }
+        if (stored === '' || stored == null) return;        /* keep the error visible until a mark is entered */
+        inp.value = showMark(stored); inp.removeAttribute('aria-invalid'); tr.classList.remove('bad'); $('.err', tr).textContent = '';
+        $('.g', tr).innerHTML = gradeCell(grade(stored), sub.fourth, stored === ABSENT);
+        if (v === null) { state.textContent = 'Roll ' + tr.firstChild.textContent + ': invalid mark discarded, kept ' + showMark(stored); state.className = 'save-state bad'; }
+      });
+    });
+    $$('[data-ab]', el).forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        var tr = cb.closest('tr'), inp = $('.mark-in', tr);
+        if (cb.checked) { inp.value = 'AB'; commit(tr, ABSENT); return; }
+        DB.marks[tr.dataset.sid][sub.code] = ''; save();
+        inp.value = ''; $('.g', tr).innerHTML = gradeCell(grade(''), sub.fourth, false);
+        commit(tr, ''); progress(); inp.focus();
+      });
+    });
+    progress();
+    if (inputs[0]) go(0);
+  }
+  function gradeCell(g, fourth, ab) { return ab ? '<span class="pill bad">Absent · F</span>' : '<span class="' + (g[1] === 0 && !fourth ? 'gp f' : 'gp') + '" style="display:inline;font-size:.9rem">' + g[0] + ' (' + g[1].toFixed(2) + ')</span>'; }
   function gradePill(l) { return '<span class="pill ' + (l === 'F' ? 'bad' : l === 'A+' ? 'good' : 'neutral') + '">' + l + '</span>'; }
   function marksheetHTML(sid) {
     var s = DB.students.filter(function (x) { return x.id === sid; })[0], r = result(s), mk = DB.marks[sid];
     return '<div class="doc"><div class="hd"><span class="logo" aria-hidden="true">প</span><div><h3>Pallabi College</h3><div class="muted">Pallabi, Mirpur, Dhaka-1216 · EIIN 108742</div></div><div style="margin-left:auto;text-align:right"><b>Academic transcript</b><div class="muted">Half-yearly exam 2026</div></div></div>' +
       '<dl><dt>Name</dt><dd>' + h(s.name) + '</dd><dt>Student ID</dt><dd>' + s.id + '</dd><dt>Class</dt><dd>' + s.cls + '</dd><dt>Roll</dt><dd>' + s.roll + '</dd><dt>Group</dt><dd>' + s.group + '</dd><dt>Session</dt><dd>' + s.session + '</dd></dl>' +
       '<table><thead><tr><th>Subject</th><th class="num">Marks</th><th>Grade</th><th class="num">Point</th></tr></thead><tbody>' +
-      DB.subjects[s.group].map(function (sub) { var g = grade(mk[sub.code]); return '<tr><td>' + sub.name + (sub.fourth ? ' <span class="muted">(4th subject)</span>' : '') + '</td><td class="num">' + mk[sub.code] + '</td><td>' + g[0] + '</td><td class="num">' + g[1].toFixed(2) + '</td></tr>'; }).join('') +
+      DB.subjects[s.group].map(function (sub) { var g = grade(mk[sub.code]); return '<tr><td>' + sub.name + (sub.fourth ? ' <span class="muted">(4th subject)</span>' : '') + '</td><td class="num">' + (mk[sub.code] === ABSENT ? 'Absent' : showMark(mk[sub.code])) + '</td><td>' + g[0] + '</td><td class="num">' + g[1].toFixed(2) + '</td></tr>'; }).join('') +
       '</tbody><tfoot><tr><td>Total</td><td class="num">' + r.total + '</td><td>' + r.letter + '</td><td class="num">GPA ' + r.gpa.toFixed(2) + '</td></tr></tfoot></table>' +
       '<p style="margin-top:14px">Result: <b class="' + (r.fail ? 'out' : 'in') + '">' + (r.fail ? 'Failed' : 'Passed') + '</b></p>' +
       '<div class="sign"><span>Class teacher</span><span>Controller of exams</span><span>Principal</span></div></div>';
