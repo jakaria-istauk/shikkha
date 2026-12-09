@@ -361,3 +361,38 @@ html.hc .err-summary,html.hc .thanks{background:#000;color:#fff}
   .kv dd{margin-bottom:8px}
 }
 @media print{.page-head .crumbs,.side-nav{display:none}}
+
+/* ---------- notices & results (assets/college.js) ---------- */
+.n-meta{font-size:.82rem;color:var(--muted)}
+.notices li.empty{display:block;text-align:center;color:var(--muted);padding:24px}
+.dl .sz:empty{display:none}
+.form-inline{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+.form-inline .field{display:flex;flex-direction:column;gap:4px}
+.form-inline label{font-weight:600}
+.form-inline input,.form-inline select{font:inherit;color:var(--ink);background:var(--card);border:1px solid #7d8a84;border-radius:8px;padding:9px 12px;width:100%}
+.n-count{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.pager{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.pager .btn{padding:6px 14px;min-width:44px}
+.notice-doc .n-head{padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.sign-off{display:flex;flex-direction:column;align-items:flex-end;margin:24px 0 8px;text-align:right}
+.sign-off b{color:var(--ink)}
+.n-actions{display:flex;flex-wrap:wrap;gap:8px}
+.n-actions .btn-outline{margin:0}
+.n-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:0 0 12px}
+.n-nav a{max-width:48%}
+.marksheet{margin-top:20px}
+.ms-head{display:flex;gap:14px;align-items:center;border-bottom:2px solid var(--green);padding-bottom:10px;margin-bottom:14px}
+.ms-head .logo{width:56px;height:56px;font-size:1.2rem;border-width:3px}
+.ms-head h2{margin:0;color:var(--green);font-size:1.25rem}
+.ms-head p{margin:0;color:var(--muted);font-size:.9rem}
+.ms-info{grid-template-columns:max-content 1fr max-content 1fr;margin-bottom:14px}
+.ms-result{font-size:1.1rem}
+.ms-result .pass{color:var(--green)}
+.ms-result .fail{color:var(--red)}
+.muted-s{color:var(--muted);font-size:.85em}
+@media (max-width:760px){.form-inline{grid-template-columns:1fr}.ms-info{grid-template-columns:max-content 1fr}.n-nav a{max-width:100%}}
+@media print{
+  .proto,.topbar,.masthead,.site-nav,.site-footer,.page-head,.side-nav,.no-print,#rform{display:none !important}
+  body{background:#fff}
+  .box{box-shadow:none;border:0}
+}

@@ -20,14 +20,7 @@
   <div class="wrap">
     <div class="label" data-en="Latest">সর্বশেষ</div>
     <div class="track">
-      <ul aria-live="off">
-        <li><a href="#notices" data-en="College closed on 16 December for Victory Day">মহান বিজয় দিবস উপলক্ষে ১৬ ডিসেম্বর কলেজ বন্ধ থাকবে</a></li>
-        <li><a href="#notices" data-en="HSC test exam 2027 schedule published">এইচএসসি টেস্ট পরীক্ষা ২০২৭-এর সময়সূচি প্রকাশ</a></li>
-        <li><a href="#notices" data-en="Class XI admission circular, session 2026-27">একাদশ শ্রেণিতে ভর্তি বিজ্ঞপ্তি, শিক্ষাবর্ষ ২০২৬-২৭</a></li>
-        <li aria-hidden="true"><a href="#notices" tabindex="-1" data-en="College closed on 16 December for Victory Day">মহান বিজয় দিবস উপলক্ষে ১৬ ডিসেম্বর কলেজ বন্ধ থাকবে</a></li>
-        <li aria-hidden="true"><a href="#notices" tabindex="-1" data-en="HSC test exam 2027 schedule published">এইচএসসি টেস্ট পরীক্ষা ২০২৭-এর সময়সূচি প্রকাশ</a></li>
-        <li aria-hidden="true"><a href="#notices" tabindex="-1" data-en="Class XI admission circular, session 2026-27">একাদশ শ্রেণিতে ভর্তি বিজ্ঞপ্তি, শিক্ষাবর্ষ ২০২৬-২৭</a></li>
-      </ul>
+      <ul aria-live="off" id="ticker-list"></ul>
     </div>
     <button class="pause" type="button" id="pause" aria-pressed="false" data-en="Pause">থামান</button>
   </div>
@@ -39,7 +32,7 @@
       <h2 data-en="Quality education, good citizenship">মানসম্মত শিক্ষা, সুনাগরিক গঠন</h2>
       <p data-en="Higher secondary and degree level education under the Board of Intermediate and Secondary Education, Dhaka and the National University.">ঢাকা মাধ্যমিক ও উচ্চ মাধ্যমিক শিক্ষা বোর্ড এবং জাতীয় বিশ্ববিদ্যালয়ের অধীনে উচ্চ মাধ্যমিক ও স্নাতক পর্যায়ের শিক্ষা।</p>
       <a class="btn btn-light" href="#" data-en="Admission information">ভর্তি তথ্য</a>
-      <a class="btn btn-ghost" href="#notices" data-en="All notices">সকল নোটিশ</a>
+      <a class="btn btn-ghost" href="notices.html" data-en="All notices">সকল নোটিশ</a>
     </div>
     <div class="hero-card" role="region" aria-labelledby="h-adm">
       <h3 id="h-adm" data-en="Class XI admission 2026-27">একাদশ শ্রেণিতে ভর্তি ২০২৬-২৭</h3>
@@ -73,24 +66,8 @@
 
       <!-- notice board -->
       <section id="notices" aria-labelledby="h-notices">
-        <div class="sec-title"><h2 id="h-notices" data-en="Notice board">নোটিশ বোর্ড</h2><a href="#" data-en="All notices →">সকল নোটিশ →</a></div>
-        <ul class="notices card">
-          <li><div class="date"><b data-en="08">০৮</b><small data-en="Dec 2026">ডিসে ২০২৬</small></div>
-            <div><a class="t" href="#" data-en="College closed on 16 December for Victory Day">মহান বিজয় দিবস উপলক্ষে ১৬ ডিসেম্বর কলেজ বন্ধ থাকবে</a><span class="tag" data-en="New">নতুন</span></div>
-            <a class="dl" href="#" data-en="PDF (120 KB)">পিডিএফ (১২০ কেবি)</a></li>
-          <li><div class="date"><b data-en="05">০৫</b><small data-en="Dec 2026">ডিসে ২০২৬</small></div>
-            <div><a class="t" href="#" data-en="HSC test exam 2027 schedule">এইচএসসি টেস্ট পরীক্ষা ২০২৭-এর সময়সূচি</a><span class="tag" data-en="New">নতুন</span></div>
-            <a class="dl" href="#" data-en="PDF (240 KB)">পিডিএফ (২৪০ কেবি)</a></li>
-          <li><div class="date"><b data-en="28">২৮</b><small data-en="Nov 2026">নভে ২০২৬</small></div>
-            <div><a class="t" href="#" data-en="Annual sports competition 2026: registration">বার্ষিক ক্রীড়া প্রতিযোগিতা ২০২৬: নাম নিবন্ধন</a></div>
-            <a class="dl" href="#" data-en="PDF (90 KB)">পিডিএফ (৯০ কেবি)</a></li>
-          <li><div class="date"><b data-en="20">২০</b><small data-en="Nov 2026">নভে ২০২৬</small></div>
-            <div><a class="t" href="#" data-en="Degree (pass) 2nd year form fill-up notice">ডিগ্রি (পাস) ২য় বর্ষ ফরম পূরণ বিজ্ঞপ্তি</a></div>
-            <a class="dl" href="#" data-en="PDF (150 KB)">পিডিএফ (১৫০ কেবি)</a></li>
-          <li><div class="date"><b data-en="12">১২</b><small data-en="Nov 2026">নভে ২০২৬</small></div>
-            <div><a class="t" href="#" data-en="Half-yearly exam results, Class XI">একাদশ শ্রেণির অর্ধবার্ষিক পরীক্ষার ফলাফল</a></div>
-            <a class="dl" href="#" data-en="PDF (310 KB)">পিডিএফ (৩১০ কেবি)</a></li>
-        </ul>
+        <div class="sec-title"><h2 id="h-notices" data-en="Notice board">নোটিশ বোর্ড</h2><a href="notices.html" data-en="All notices →">সকল নোটিশ →</a></div>
+        <ul class="notices card" id="home-notices"></ul>
       </section>
 
       <!-- principal -->
@@ -236,7 +213,10 @@
 
 <div id="site-footer"></div>
 
+<script src="portal/data.js"></script>
+<script src="portal/shared.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/college.js"></script>
 <script>
 /* ticker pause (WCAG 2.2.2) */
 (function(){

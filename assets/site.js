@@ -25,8 +25,8 @@
     ['calendar', 'calendar.html', 'একাডেমিক ক্যালেন্ডার', 'Academic calendar', 'academic'],
     ['syllabus', 'syllabus.html', 'সিলেবাস', 'Syllabus', 'academic'],
     ['admission', 'admission.html', 'ভর্তি', 'Admission'],
-    ['notices', 'index.html#notices', 'নোটিশ', 'Notices'],
-    ['results', '#', 'ফলাফল', 'Results'],
+    ['notices', 'notices.html', 'নোটিশ', 'Notices'],
+    ['results', 'results.html', 'ফলাফল', 'Results'],
     ['citizen-charter', '#', 'সেবা প্রদান প্রতিশ্রুতি', 'Citizen charter', 'gov'],
     ['rti', 'index.html#rti', 'তথ্য অধিকার', 'Right to information', 'gov'],
     ['grs', 'index.html#rti', 'অভিযোগ প্রতিকার (জিআরএস)', 'Grievance redress (GRS)', 'gov'],
@@ -42,7 +42,7 @@
     ['sitemap', '#', 'সাইটম্যাপ', 'Sitemap', '', 1],
     ['feedback', '#', 'মতামত', 'Feedback', '', 1],
     ['search', '#', 'অনুসন্ধান', 'Search', '', 1],
-    ['notice', '#', 'নোটিশ', 'Notice', '', 2]
+    ['notice', 'notices.html', 'নোটিশ', 'Notice', '', 2]
   ].map(function (p) { return { id: p[0], href: p[1], bn: p[2], en: p[3], grp: p[4] || '', extra: p[5] || 0 }; });  /* extra 1: footer/sitemap only, 2: hidden */
   var BY = {}; PAGES.forEach(function (p) { BY[p.id] = p; });
   var GROUPS = { about: ['কলেজ সম্পর্কে', 'About'], academic: ['একাডেমিক', 'Academic'], gov: ['সুশাসন', 'Governance'] };
