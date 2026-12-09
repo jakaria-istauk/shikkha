@@ -177,6 +177,40 @@
   };
   function allowed(p) { return PAGES[p] && PAGES[p].roles.indexOf(session.role) > -1; }
 
+  /* phones: a bottom tab bar with the role's main pages; "More" opens the full menu */
+  var TABS = { admin: ['dashboard', 'students', 'fees', 'accounts'], accountant: ['dashboard', 'fees', 'expense', 'accounts'], teacher: ['dashboard', 'students', 'results', 'notices'], student: ['me'] };
+  var SHORT = { dashboard: 'Home', me: 'Home', students: 'Students', results: 'Results', notices: 'Notices', fees: 'Fees', income: 'Income', expense: 'Expense', accounts: 'Accounts' };
+  function tabbar() {
+    var more = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>';
+    return '<nav class="ptabs" aria-label="Quick navigation"><ul>' + TABS[session.role].filter(allowed).map(function (k) {
+      return '<li><a href="#' + k + '" data-page="' + k + '">' + icon(PAGES[k].icon) + '<span>' + SHORT[k] + '</span></a></li>';
+    }).join('') + '<li><button type="button" id="tab-more" aria-controls="side" aria-expanded="false">' + more + '<span>More</span></button></li></ul></nav>';
+  }
+  var sideOpener = null;
+  function sideMenu(open, opener) {
+    var side = $('#side'), was = side.classList.contains('open');
+    side.classList.toggle('open', open); $('#sideback').hidden = !open;
+    ['#burger', '#tab-more'].forEach(function (id) { $(id).setAttribute('aria-expanded', open); });
+    if (open) { sideOpener = opener || null; var cur = $('.side a.nav[aria-current]') || $('.side a.nav'); if (cur) cur.focus(); }
+    else if (was && sideOpener && document.activeElement && side.contains(document.activeElement)) sideOpener.focus();
+  }
+  /* phones: each table cell carries its column name, so CSS can show rows as cards */
+  function labelTables() {
+    function label(root) {
+      $$('table', root).forEach(function (t) {
+        if (t.closest('.marks,.doc,#print-area')) return;
+        var heads = $$('thead th', t).map(function (th) { return th.textContent.trim(); });
+        if (!heads.length) return;
+        t.classList.add('cards');
+        $$('tbody tr, tfoot tr', t).forEach(function (tr) {
+          var col = 0;
+          Array.prototype.forEach.call(tr.cells, function (td) { if (!td.hasAttribute('data-label')) td.setAttribute('data-label', td.colSpan > 1 ? '' : heads[col] || ''); col += td.colSpan || 1; });
+        });
+      });
+    }
+    var c = $('#content'), pending = false;
+    new MutationObserver(function () { if (pending) return; pending = true; Promise.resolve().then(function () { pending = false; label(c); }); }).observe(c, { childList: true, subtree: true });
+  }
   function shell() {
     var role = ROLES[session.role], groups = [];
     Object.keys(PAGES).forEach(function (k) { if (allowed(k) && groups.indexOf(PAGES[k].grp) < 0) groups.push(PAGES[k].grp); });
@@ -194,9 +228,12 @@
       '<div class="foot"><div class="muted" style="color:#9fbab0">FY ' + DB.fy + ' · sample data</div><a href="#" id="reset">Reset demo data</a> · <a href="login.html" id="logout">Log out</a></div></aside>' +
       '<div><header class="top"><button class="burger" id="burger" aria-controls="side" aria-expanded="false" aria-label="Open menu">☰</button>' +
       '<h1 id="title"></h1><div class="user"><span class="av" aria-hidden="true">' + h(initials) + '</span><div><b>' + h(role.name) + '</b><small>' + role.label + '</small></div></div></header>' +
-      '<main class="content" id="content" tabindex="-1"></main></div></div>' +
+      '<main class="content" id="content" tabindex="-1"></main></div></div>' + tabbar() + '<div class="side-backdrop" id="sideback" hidden></div>' +
       '<dialog id="dlg"></dialog><div id="print-area" class="doc-wrap"></div><div class="toast" id="toast" role="status"></div>');
-    $('#burger').addEventListener('click', function () { var o = $('#side').classList.toggle('open'); this.setAttribute('aria-expanded', o); });
+    $('#burger').addEventListener('click', function () { sideMenu(!$('#side').classList.contains('open'), this); });
+    $('#tab-more').addEventListener('click', function () { sideMenu(!$('#side').classList.contains('open'), this); });
+    $('#sideback').addEventListener('click', function () { sideMenu(false); });
+    labelTables();
     $('#reset').addEventListener('click', function (e) { e.preventDefault(); DB = clone(SEED); save(); route(); toast('Demo data reset'); });
     $('#logout').addEventListener('click', function () { try { sessionStorage.removeItem('pc-session'); localStorage.removeItem('pc-session'); } catch (e) { /* ignore */ } });
   }
@@ -207,10 +244,10 @@
     var raw = location.hash.slice(1) || '', parts = raw.split('?'), page = parts[0];
     params = Object.fromEntries(new URLSearchParams(parts[1] || ''));
     if (!allowed(page)) page = session.role === 'student' ? 'me' : 'dashboard';
-    $$('.side a.nav').forEach(function (a) { a.toggleAttribute('aria-current', a.dataset.page === page); if (a.dataset.page === page) a.setAttribute('aria-current', 'page'); });
+    $$('.side a.nav, .ptabs a').forEach(function (a) { a.toggleAttribute('aria-current', a.dataset.page === page); if (a.dataset.page === page) a.setAttribute('aria-current', 'page'); });
     $('#title').innerHTML = '<span class="crumb">' + PAGES[page].grp + '</span>' + PAGES[page].title;
     document.title = PAGES[page].title + ' · Pallabi College portal';
-    $('#side').classList.remove('open');
+    sideMenu(false);
     var c = $('#content'); c.innerHTML = '';
     R[page](c);
     window.scrollTo(0, 0);
@@ -798,6 +835,6 @@
   /* ---------- boot ---------- */
   shell();
   window.addEventListener('hashchange', route);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') $('#side').classList.remove('open'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('#side').classList.contains('open')) sideMenu(false); });
   route();
 })();

@@ -220,3 +220,58 @@ kbd{font:inherit;font-size:.8rem;border:1px solid var(--line);border-bottom-widt
 .form-err{margin:0;color:var(--bad);font-weight:600;font-size:.88rem}
 .form-err:empty{display:none}
 @media (max-width:520px){.vtype{grid-template-columns:1fr}}
+
+/* ---------- phones: app layout (bottom tab bar, cards, bottom-sheet dialogs) ---------- */
+.ptabs,.side-backdrop{display:none}
+@media (max-width:860px){
+  .burger{display:none}
+  .top{padding:10px 16px;min-height:56px}
+  .top h1{font-size:1.1rem}
+  .content{padding:14px 12px calc(84px + env(safe-area-inset-bottom))}
+  .side{z-index:70}
+  .side-backdrop:not([hidden]){display:block;position:fixed;inset:0;z-index:65;background:rgba(10,25,20,.5)}
+  .ptabs{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -2px 12px rgba(0,0,0,.08);padding-bottom:env(safe-area-inset-bottom)}
+  .ptabs ul{list-style:none;margin:0;padding:0;display:flex}
+  .ptabs li{flex:1;min-width:0}
+  .ptabs a,.ptabs button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;width:100%;padding:6px 2px;font:inherit;font-size:.74rem;color:var(--muted);text-decoration:none;background:none;border:0;cursor:pointer}
+  .ptabs svg{width:22px;height:22px}
+  .ptabs [aria-current="page"]{color:var(--green);font-weight:700}
+  .ptabs [aria-current="page"]::before{content:"";position:absolute;top:0;left:24%;right:24%;height:3px;border-radius:0 0 3px 3px;background:var(--green)}
+  .toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+  .card-h{padding:12px 14px}
+  .card-b{padding:14px}
+  .toolbar .field{flex:1 1 140px}
+  .toolbar .field select,.toolbar .field input{width:100%;min-height:40px}
+  .btn{min-height:40px}
+}
+@media (max-width:600px){
+  /* tables become cards; each cell shows its column name */
+  table.cards thead{display:none}
+  table.cards,table.cards tbody,table.cards tfoot{display:block}
+  table.cards tr{display:block;margin:10px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+  table.cards tbody tr:hover{background:var(--card)}
+  table.cards td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 0;border:0;text-align:right;white-space:normal}
+  table.cards td::before{content:attr(data-label);flex:none;max-width:45%;color:var(--muted);font-size:.8rem;font-weight:600;text-align:left}
+  table.cards td[data-label=""]::before{display:none}
+  table.cards td[data-label=""]{justify-content:flex-start;text-align:left}
+  table.cards td.empty{display:block;text-align:center}
+  table.cards td.empty::before{display:none}
+  table.cards tfoot tr{background:#f7f9f8}
+  /* marks entry: compact two-line cards so a class can be typed quickly */
+  .entry.cards tr{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:2px 10px;align-items:center;margin:6px 8px;padding:8px 10px}
+  .entry.cards tr.bad{background:var(--bad-bg)}
+  .entry.cards td{display:block;padding:0;text-align:left}
+  .entry.cards td::before{display:none}
+  .entry.cards td:nth-child(1){grid-column:1;grid-row:1/3;font-size:1.2rem;font-weight:700;text-align:center;color:var(--green)}
+  .entry.cards td:nth-child(2){grid-column:2;grid-row:1}
+  .entry.cards td:nth-child(3){grid-column:3;grid-row:1;text-align:right}
+  .entry.cards td:nth-child(4){grid-column:3;grid-row:2;text-align:right}
+  .entry.cards td:nth-child(5){grid-column:2;grid-row:2}
+  .entry.cards td:nth-child(6){grid-column:2;grid-row:3}
+  .entry.cards td:nth-child(6):empty{display:none}
+  .entry.cards .err{text-align:right}
+  /* dialogs slide up from the bottom */
+  dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:16px 16px 0 0;max-height:92vh}
+  dialog .card-h{border-radius:16px 16px 0 0;position:sticky;top:0;background:var(--card);z-index:1}
+}
+@media print{.ptabs,.side-backdrop{display:none !important}}
