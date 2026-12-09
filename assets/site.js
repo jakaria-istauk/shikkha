@@ -63,6 +63,31 @@
   }
 
   /* ---------- header ---------- */
+  var ICON = {
+    home: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+    notices: '<path d="M4 4h16v12H5.2L4 17.5z"/><path d="M8 8h8M8 12h5"/>',
+    results: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
+    admission: '<path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>',
+    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>'
+  };
+  function icon(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + ICON[k] + '</svg>'; }
+  function sizeButtons() {
+    return '<button type="button" data-size="-1" aria-label="লেখা ছোট করুন" data-en-label="Decrease text size">অ-</button>' +
+      '<button type="button" data-size="0" aria-label="স্বাভাবিক লেখা" data-en-label="Default text size">অ</button>' +
+      '<button type="button" data-size="1" aria-label="লেখা বড় করুন" data-en-label="Increase text size">অ+</button>';
+  }
+  /* phones: bottom tab bar, like an app */
+  function tabbar() {
+    function tab(id, ic) {
+      var p = BY[id], cur = id === pageId || (parent && parent.id === id);
+      return '<li><a href="' + p.href + '"' + (cur ? ' aria-current="page"' : '') + '>' + icon(ic) + '<span data-en="' + esc(p.en) + '">' + p.bn + '</span></a></li>';
+    }
+    return '<nav class="tabbar" aria-label="দ্রুত নেভিগেশন" data-en-label="Quick navigation"><ul>' +
+      tab('home', 'home') + tab('notices', 'notices') + tab('results', 'results') + tab('admission', 'admission') +
+      '<li><button type="button" class="tab-menu" aria-expanded="false" aria-controls="site-nav">' + icon('menu') + '<span data-en="Menu">মেনু</span></button></li></ul></nav>';
+  }
   function header() {
     var menu = MENU.map(function (m) {
       if (BY[m]) return '<li>' + link(m) + '</li>';
@@ -75,21 +100,26 @@
     return '<a class="skip" href="#main" data-en="Skip to main content">মূল বিষয়বস্তুতে যান</a>' +
       '<div class="proto" role="note" data-en="Prototype with sample data and stock photos — not the official website.">প্রোটোটাইপ — নমুনা তথ্য ও স্টক ছবি ব্যবহৃত; এটি অফিসিয়াল ওয়েবসাইট নয়।</div>' +
       '<div class="topbar"><div class="wrap"><div><span data-en="Today:">আজ:</span> <time id="today"></time></div>' +
-      '<div class="tools" role="group" aria-label="অ্যাক্সেসিবিলিটি সরঞ্জাম" data-en-label="Accessibility tools">' +
-      '<button type="button" data-size="-1" aria-label="লেখা ছোট করুন" data-en-label="Decrease text size">অ-</button>' +
-      '<button type="button" data-size="0" aria-label="স্বাভাবিক লেখা" data-en-label="Default text size">অ</button>' +
-      '<button type="button" data-size="1" aria-label="লেখা বড় করুন" data-en-label="Increase text size">অ+</button>' +
-      '<span class="sep" aria-hidden="true"></span><button type="button" id="contrast" aria-pressed="false" data-en="High contrast">উচ্চ কনট্রাস্ট</button>' +
+      '<div class="tools" role="group" aria-label="অ্যাক্সেসিবিলিটি সরঞ্জাম" data-en-label="Accessibility tools">' + sizeButtons() +
+      '<span class="sep" aria-hidden="true"></span><button type="button" id="contrast" class="js-contrast" aria-pressed="false" data-en="High contrast">উচ্চ কনট্রাস্ট</button>' +
       '<span class="sep" aria-hidden="true"></span><a href="portal/login.html" class="portal-link" data-en="Staff &amp;amp; student portal">পোর্টাল লগইন</a>' +
-      '<span class="sep" aria-hidden="true"></span><button type="button" id="lang" lang="en" aria-label="Switch to English">English</button></div></div></div>' +
+      '<span class="sep" aria-hidden="true"></span><button type="button" id="lang" class="js-lang" lang="en" aria-label="Switch to English">English</button></div></div></div>' +
       '<header class="masthead"><div class="wrap"><a class="brand" href="index.html"><div class="logo" aria-hidden="true">প</div><div>' +
       (isHome ? '<h1 class="brand-name" data-en="Pallabi College">পল্লবী কলেজ</h1>' : '<p class="brand-name" data-en="Pallabi College">পল্লবী কলেজ</p>') +
       '<p><span data-en="Pallabi, Mirpur, Dhaka-1216">পল্লবী, মিরপুর, ঢাকা-১২১৬</span> · <span data-en="EIIN:">ইআইআইএন:</span> <span class="ph" data-en="108742">১০৮৭৪২</span> · <span data-en="Est.">স্থাপিত:</span> <span class="ph" data-en="1995">১৯৯৫</span></p></div></a>' +
-      '<form class="search" role="search" action="search.html" method="get"><label for="q" class="sr-only" data-en="Search the site">সাইটে খুঁজুন</label>' +
+      '<div class="appbar-actions"><button type="button" class="ab-btn" id="ab-search" aria-expanded="false" aria-controls="site-search" aria-label="খুঁজুন" data-en-label="Search">' + icon('search') + '</button>' +
+      '<button type="button" class="ab-btn ab-lang js-lang" lang="en" aria-label="Switch to English">EN</button></div>' +
+      '<form class="search" id="site-search" role="search" action="search.html" method="get"><label for="q" class="sr-only" data-en="Search the site">সাইটে খুঁজুন</label>' +
       '<input id="q" name="q" type="search" required placeholder="খুঁজুন…" data-en-ph="Search…"><button type="submit" data-en="Search">খুঁজুন</button></form></div></header>' +
-      '<nav class="site-nav" aria-label="প্রধান মেনু" data-en-label="Main menu"><div class="wrap">' +
+      '<nav class="site-nav" id="site-nav" aria-label="প্রধান মেনু" data-en-label="Main menu"><div class="wrap">' +
+      '<div class="drawer-head"><span class="drawer-title" data-en="Menu">মেনু</span><button type="button" class="ab-btn drawer-close" aria-label="মেনু বন্ধ করুন" data-en-label="Close menu">' + icon('close') + '</button></div>' +
       '<button class="menu-toggle" aria-expanded="false" aria-controls="menu" data-en="☰ Menu">☰ মেনু</button>' +
-      '<ul class="menu" id="menu">' + menu + '</ul></div></nav>';
+      '<ul class="menu" id="menu">' + menu + '</ul>' +
+      '<div class="drawer-tools"><p class="drawer-label" data-en="Text size &amp;amp; display">লেখার আকার ও প্রদর্শন</p>' +
+      '<div class="tools" role="group" aria-label="অ্যাক্সেসিবিলিটি সরঞ্জাম" data-en-label="Accessibility tools">' + sizeButtons() +
+      '<button type="button" class="js-contrast" aria-pressed="false" data-en="High contrast">উচ্চ কনট্রাস্ট</button></div>' +
+      '<a href="portal/login.html" class="portal-link" data-en="Staff &amp;amp; student portal">পোর্টাল লগইন</a></div>' +
+      '</div></nav>' + tabbar();
   }
 
   /* ---------- footer ---------- */
@@ -171,10 +201,11 @@
     var en = l === 'en';
     root.lang = en ? 'en' : 'bn';
     swap(document, en);
-    var b = document.getElementById('lang');
-    b.textContent = en ? 'বাংলা' : 'English';
-    b.lang = en ? 'bn' : 'en';
-    b.setAttribute('aria-label', en ? 'বাংলায় দেখুন' : 'Switch to English');
+    document.querySelectorAll('.js-lang').forEach(function (b) {
+      b.textContent = b.classList.contains('ab-lang') ? (en ? 'বাং' : 'EN') : en ? 'বাংলা' : 'English';
+      b.lang = en ? 'bn' : 'en';
+      b.setAttribute('aria-label', en ? 'বাংলায় দেখুন' : 'Switch to English');
+    });
     renderDate(); setTitle();
     listeners.forEach(function (f) { f(root.lang); });
   }
@@ -196,10 +227,29 @@
         store('pc-size', idx); applySize();
       });
     });
-    var hc = document.getElementById('contrast');
-    function applyHc(on) { root.classList.toggle('hc', on); hc.setAttribute('aria-pressed', on); }
-    hc.addEventListener('click', function () { var on = !root.classList.contains('hc'); applyHc(on); store('pc-hc', on ? '1' : '0'); });
-    document.getElementById('lang').addEventListener('click', function () { var l = lang() === 'en' ? 'bn' : 'en'; store('pc-lang', l); applyLang(l); });
+    var hcs = document.querySelectorAll('.js-contrast');
+    function applyHc(on) { root.classList.toggle('hc', on); hcs.forEach(function (b) { b.setAttribute('aria-pressed', on); }); }
+    hcs.forEach(function (b) { b.addEventListener('click', function () { var on = !root.classList.contains('hc'); applyHc(on); store('pc-hc', on ? '1' : '0'); }); });
+    document.querySelectorAll('.js-lang').forEach(function (b) { b.addEventListener('click', function () { var l = lang() === 'en' ? 'bn' : 'en'; store('pc-lang', l); applyLang(l); }); });
+
+    /* phones: search opens from the app bar; the menu is a full-screen drawer */
+    var sBtn = document.getElementById('ab-search'), sForm = document.getElementById('site-search');
+    sBtn.addEventListener('click', function () {
+      var o = sForm.classList.toggle('open'); sBtn.setAttribute('aria-expanded', o);
+      if (o) document.getElementById('q').focus();
+    });
+    var nav = document.getElementById('site-nav'), tabMenu = document.querySelector('.tab-menu');
+    function setDrawer(open) {
+      nav.classList.toggle('open', open); document.body.classList.toggle('drawer-open', open);
+      tabMenu.setAttribute('aria-expanded', open);
+      Array.prototype.forEach.call(document.body.children, function (el) { if (el !== nav && el.tagName !== 'SCRIPT') el.inert = open; });
+      if (open) nav.querySelector('.drawer-close').focus(); else tabMenu.focus();
+    }
+    tabMenu.addEventListener('click', function () { setDrawer(true); });
+    nav.querySelector('.drawer-close').addEventListener('click', function () { setDrawer(false); });
+    nav.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open') && !nav.querySelector('.sub.open')) { e.stopPropagation(); setDrawer(false); } });
+    var phone = window.matchMedia('(max-width: 760px)');
+    (phone.addEventListener ? phone.addEventListener.bind(phone, 'change') : phone.addListener.bind(phone))(function (m) { if (!m.matches && nav.classList.contains('open')) setDrawer(false); });
 
     var toggle = document.querySelector('.menu-toggle'), menu = document.getElementById('menu');
     toggle.addEventListener('click', function () { var o = menu.classList.toggle('open'); toggle.setAttribute('aria-expanded', o); });
