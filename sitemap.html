@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>সাইটম্যাপ | পল্লবী কলেজ</title>
+<meta name="description" content="পল্লবী কলেজ ওয়েবসাইটের সকল পাতা (প্রোটোটাইপ)">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="sitemap">
+<noscript><div class="proto">প্রোটোটাইপ — এটি অফিসিয়াল ওয়েবসাইট নয়। মেনু ও ভাষা পরিবর্তনের জন্য জাভাস্ক্রিপ্ট প্রয়োজন। · Prototype, not the official website. The menu and language switch need JavaScript.</div></noscript>
+<div id="site-header"></div>
+<main id="main" tabindex="-1">
+<p class="lead" data-en="Every page of this website.">এই ওয়েবসাইটের সকল পাতা।</p>
+<div id="app" class="sitemap"></div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/site.js"></script>
+<script>
+/* built from the page list in site.js, so it always matches the menu */
+(function () {
+  var S = window.PCSite, el = document.getElementById('app');
+  var groups = [['', 'মূল পাতা', 'Main pages'], ['about', 'কলেজ সম্পর্কে', 'About'], ['academic', 'একাডেমিক', 'Academic'], ['gov', 'সুশাসন', 'Governance'], ['x', 'সেবা ও সাইট', 'Services &amp; site']];
+  function li(p) { return '<li><a href="' + p.href + '" data-en="' + S.esc(p.en) + '">' + p.bn + '</a></li>'; }
+  el.innerHTML = groups.map(function (g) {
+    var ps = S.pages.filter(function (p) { return p.extra !== 2 && (g[0] === 'x' ? p.extra === 1 : !p.extra && p.grp === g[0]); });
+    return '<section aria-labelledby="sm-' + (g[0] || 'main') + '"><h2 id="sm-' + (g[0] || 'main') + '" data-en="' + g[2] + '">' + g[1] + '</h2><ul>' + ps.map(li).join('') + '</ul></section>';
+  }).join('') + '<section aria-labelledby="sm-portal"><h2 id="sm-portal" data-en="Portal">পোর্টাল</h2><ul><li><a href="portal/login.html" data-en="Staff &amp;amp; student portal login">শিক্ষক-কর্মচারী ও শিক্ষার্থী পোর্টাল লগইন</a></li></ul></section>';
+  S.refresh(el);
+})();
+</script>
+</body>
+</html>

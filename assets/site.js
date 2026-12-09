@@ -37,11 +37,11 @@
     /* not in the main menu */
     ['fees', 'fees.html', 'ফি পরিশোধ', 'Fee payment', '', 1],
     ['downloads', 'downloads.html', 'ফরম ডাউনলোড', 'Download forms', '', 1],
-    ['accessibility', '#', 'অ্যাক্সেসিবিলিটি বিবৃতি', 'Accessibility statement', '', 1],
-    ['privacy', '#', 'গোপনীয়তা নীতি', 'Privacy policy', '', 1],
-    ['sitemap', '#', 'সাইটম্যাপ', 'Sitemap', '', 1],
+    ['accessibility', 'accessibility.html', 'অ্যাক্সেসিবিলিটি বিবৃতি', 'Accessibility statement', '', 1],
+    ['privacy', 'privacy.html', 'গোপনীয়তা নীতি', 'Privacy policy', '', 1],
+    ['sitemap', 'sitemap.html', 'সাইটম্যাপ', 'Sitemap', '', 1],
     ['feedback', 'feedback.html', 'মতামত', 'Feedback', '', 1],
-    ['search', '#', 'অনুসন্ধান', 'Search', '', 1],
+    ['search', 'search.html', 'অনুসন্ধান', 'Search', '', 1],
     ['notice', 'notices.html', 'নোটিশ', 'Notice', '', 2]
   ].map(function (p) { return { id: p[0], href: p[1], bn: p[2], en: p[3], grp: p[4] || '', extra: p[5] || 0 }; });  /* extra 1: footer/sitemap only, 2: hidden */
   var BY = {}; PAGES.forEach(function (p) { BY[p.id] = p; });
@@ -85,7 +85,7 @@
       '<header class="masthead"><div class="wrap"><a class="brand" href="index.html"><div class="logo" aria-hidden="true">প</div><div>' +
       (isHome ? '<h1 class="brand-name" data-en="Pallabi College">পল্লবী কলেজ</h1>' : '<p class="brand-name" data-en="Pallabi College">পল্লবী কলেজ</p>') +
       '<p><span data-en="Pallabi, Mirpur, Dhaka-1216">পল্লবী, মিরপুর, ঢাকা-১২১৬</span> · <span data-en="EIIN:">ইআইআইএন:</span> <span class="ph" data-en="108742">১০৮৭৪২</span> · <span data-en="Est.">স্থাপিত:</span> <span class="ph" data-en="1995">১৯৯৫</span></p></div></a>' +
-      '<form class="search" role="search" action="#" onsubmit="return false"><label for="q" class="sr-only" data-en="Search the site">সাইটে খুঁজুন</label>' +
+      '<form class="search" role="search" action="search.html" method="get"><label for="q" class="sr-only" data-en="Search the site">সাইটে খুঁজুন</label>' +
       '<input id="q" name="q" type="search" required placeholder="খুঁজুন…" data-en-ph="Search…"><button type="submit" data-en="Search">খুঁজুন</button></form></div></header>' +
       '<nav class="site-nav" aria-label="প্রধান মেনু" data-en-label="Main menu"><div class="wrap">' +
       '<button class="menu-toggle" aria-expanded="false" aria-controls="menu" data-en="☰ Menu">☰ মেনু</button>' +
