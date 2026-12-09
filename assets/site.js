@@ -24,7 +24,7 @@
     ['routine', 'routine.html', 'ক্লাস রুটিন', 'Class routine', 'academic'],
     ['calendar', 'calendar.html', 'একাডেমিক ক্যালেন্ডার', 'Academic calendar', 'academic'],
     ['syllabus', 'syllabus.html', 'সিলেবাস', 'Syllabus', 'academic'],
-    ['admission', '#', 'ভর্তি', 'Admission'],
+    ['admission', 'admission.html', 'ভর্তি', 'Admission'],
     ['notices', 'index.html#notices', 'নোটিশ', 'Notices'],
     ['results', '#', 'ফলাফল', 'Results'],
     ['citizen-charter', '#', 'সেবা প্রদান প্রতিশ্রুতি', 'Citizen charter', 'gov'],
@@ -35,8 +35,8 @@
     ['gallery', '#', 'গ্যালারি', 'Gallery'],
     ['contact', 'index.html#contact', 'যোগাযোগ', 'Contact'],
     /* not in the main menu */
-    ['fees', '#', 'ফি পরিশোধ', 'Fee payment', '', 1],
-    ['downloads', '#', 'ফরম ডাউনলোড', 'Download forms', '', 1],
+    ['fees', 'fees.html', 'ফি পরিশোধ', 'Fee payment', '', 1],
+    ['downloads', 'downloads.html', 'ফরম ডাউনলোড', 'Download forms', '', 1],
     ['accessibility', '#', 'অ্যাক্সেসিবিলিটি বিবৃতি', 'Accessibility statement', '', 1],
     ['privacy', '#', 'গোপনীয়তা নীতি', 'Privacy policy', '', 1],
     ['sitemap', '#', 'সাইটম্যাপ', 'Sitemap', '', 1],
@@ -47,7 +47,7 @@
   var BY = {}; PAGES.forEach(function (p) { BY[p.id] = p; });
   var GROUPS = { about: ['কলেজ সম্পর্কে', 'About'], academic: ['একাডেমিক', 'Academic'], gov: ['সুশাসন', 'Governance'] };
   var MENU = ['home', 'about', 'academic', 'admission', 'notices', 'results', 'gov', 'gallery', 'contact'];
-  var FOOT = [['দ্রুত লিংক', 'Quick links', ['admission', '#', 'results', 'calendar', 'fees', 'downloads']], ['সুশাসন', 'Governance', ['citizen-charter', '#', 'grs', 'apa', 'integrity']], ['সাইট', 'Site', ['contact', 'index.html#contact', 'privacy', 'sitemap', 'feedback']]];
+  var FOOT = [['দ্রুত লিংক', 'Quick links', ['admission', 'notices', 'results', 'calendar', 'fees', 'downloads']], ['সুশাসন', 'Governance', ['citizen-charter', '#', 'grs', 'apa', 'integrity']], ['সাইট', 'Site', ['contact', 'index.html#contact', 'privacy', 'sitemap', 'feedback']]];
 
   var pageId = document.body.getAttribute('data-page') || 'home';
   var page = BY[pageId] || { id: pageId, bn: '', en: '', grp: '' };
