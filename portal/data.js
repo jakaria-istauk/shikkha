@@ -143,6 +143,32 @@
   });
   txns.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
 
+  /* Contra vouchers: money moved between the college's own accounts (not income or expense).
+     On the 25th the bKash/Nagad merchant balance is settled to the bank, and cash above
+     ৳ 80,000 is deposited, so the cash box never holds much. */
+  var opening = { Cash: 85000, Bank: 1840000, Mobile: 0 }, cv = 0;
+  function balanceOn(date) {
+    var b = { Cash: opening.Cash, Bank: opening.Bank, Mobile: opening.Mobile };
+    txns.forEach(function (t) {
+      if (t.date > date || t.status !== 'Approved') return;
+      if (t.type === 'contra') { b[t.from] -= t.amount; b[t.to] += t.amount; }
+      else b[t.account] += t.type === 'income' ? t.amount : -t.amount;
+    });
+    return b;
+  }
+  function contra(date, from, to, desc, amount) {
+    txns.push({ id: 'CV-' + pad(++cv, 4), date: date, type: 'contra', head: 'Contra', desc: desc, amount: amount, from: from, to: to, status: 'Approved' });
+  }
+  months.slice(0, 5).forEach(function (mm, mi) {
+    var d = iso(mm[0], mm[1], 25), b = balanceOn(d);
+    var mob = Math.floor(b.Mobile / 1000) * 1000;
+    if (mob > 0) contra(d, 'Mobile', 'Bank', 'bKash / Nagad merchant settlement, ' + monthNames[mi], mob);
+    var cash = Math.floor((b.Cash - 80000) / 1000) * 1000;
+    if (cash > 0) contra(d, 'Cash', 'Bank', 'Cash deposited to Sonali Bank, ' + monthNames[mi], cash);
+  });
+  contra('2026-12-07', 'Bank', 'Cash', 'Cash withdrawn for Victory Day programme', 40000);
+  txns.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+
   var notices = [
     { id: 1, date: '2026-12-08', title: 'College closed on 16 December for Victory Day', cat: 'Holiday', published: true },
     { id: 2, date: '2026-12-05', title: 'HSC test exam 2027 schedule', cat: 'Exam', published: true },
@@ -153,17 +179,17 @@
   ];
 
   window.PC_SEED = {
-    version: 3,
+    version: 4,
     today: '2026-12-09',
     fy: '2026-27',
     fyStart: '2026-07-01',
     monthNames: monthNames,
-    opening: { Cash: 85000, Bank: 1840000, Mobile: 0 },
+    opening: opening,
     subjects: SUBJECTS,
     students: students,
     marks: marks,
     txns: txns,
     notices: notices,
-    counters: { mr: mr, dv: dv }
+    counters: { mr: mr, dv: dv, cv: cv }
   };
 })();

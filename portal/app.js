@@ -81,22 +81,33 @@
 
   /* ---------- money ---------- */
   function counted(t) { return t.type === 'income' || t.status === 'Approved'; }
+  /* Contra vouchers (type "contra") move money from one of the college's accounts to another.
+     They change both accounts' balances but are neither income nor expense. */
+  function flow(t, acc) {
+    if (t.type === 'contra') return t.to === acc ? t.amount : t.from === acc ? -t.amount : 0;
+    return t.account !== acc ? 0 : t.type === 'income' ? t.amount : -t.amount;
+  }
   function balances() {
     var b = {};
-    Object.keys(DB.opening).forEach(function (k) { b[k] = { opening: DB.opening[k], inc: 0, exp: 0 }; });
-    DB.txns.forEach(function (t) { if (!counted(t)) return; b[t.account][t.type === 'income' ? 'inc' : 'exp'] += t.amount; });
-    Object.keys(b).forEach(function (k) { b[k].closing = b[k].opening + b[k].inc - b[k].exp; });
+    Object.keys(DB.opening).forEach(function (k) { b[k] = { opening: DB.opening[k], inc: 0, exp: 0, tin: 0, tout: 0 }; });
+    DB.txns.forEach(function (t) {
+      if (!counted(t)) return;
+      if (t.type === 'contra') { b[t.from].tout += t.amount; b[t.to].tin += t.amount; }
+      else b[t.account][t.type === 'income' ? 'inc' : 'exp'] += t.amount;
+    });
+    Object.keys(b).forEach(function (k) { b[k].closing = b[k].opening + b[k].inc - b[k].exp + b[k].tin - b[k].tout; });
     return b;
   }
   function monthly() {
     var inc = [0, 0, 0, 0, 0, 0], exp = [0, 0, 0, 0, 0, 0];
-    DB.txns.forEach(function (t) { if (!counted(t)) return; var m = fyMonth(t.date); if (m > 5) return; (t.type === 'income' ? inc : exp)[m] += t.amount; });
+    DB.txns.forEach(function (t) { if (!counted(t) || t.type === 'contra') return; var m = fyMonth(t.date); if (m > 5) return; (t.type === 'income' ? inc : exp)[m] += t.amount; });
     return { inc: inc, exp: exp };
   }
   var CUR = fyMonth(DB.today);
   function dueMonths(s) { return Math.max(0, CUR - s.paidThrough); }
   function feeStatus(s) { var d = dueMonths(s); return d === 0 ? ['Paid', 'good'] : d === 1 ? ['1 month due', 'warn'] : [d + ' months due', 'bad']; }
   var ACCT = { Cash: 'Cash in hand', Bank: 'Sonali Bank, Pallabi branch', Mobile: 'bKash / Nagad merchant' };
+  var ACCT_SHORT = { Cash: 'Cash', Bank: 'Bank', Mobile: 'bKash/Nagad' };
   var INC_HEADS = ['Tuition fee', 'Admission fee', 'Session charge', 'Exam fee', 'Form fill-up', 'Govt. grant', 'Other income'];
   var EXP_HEADS = ['Salary', 'Utilities', 'Maintenance', 'Exam expenses', 'Board fees', 'Stationery & printing', 'Events', 'Other expense'];
 
@@ -239,7 +250,8 @@
   }
   function addTxn(type, o) {
     var t = { date: o.date, type: type, head: o.head, desc: o.desc.trim(), amount: Math.round(+o.amount), account: o.account, status: 'Approved' };
-    if (type === 'income') t.id = 'MR-' + pad(++DB.counters.mr, 4);
+    if (type === 'contra') { delete t.account; t.head = 'Contra'; t.from = o.from; t.to = o.to; t.id = 'CV-' + pad(DB.counters.cv = (DB.counters.cv || 0) + 1, 4); }
+    else if (type === 'income') t.id = 'MR-' + pad(++DB.counters.mr, 4);
     else { t.id = 'DV-' + pad(++DB.counters.dv, 4); t.status = session.role === 'admin' ? 'Approved' : 'Pending'; }
     if (o.sid) t.sid = o.sid;
     DB.txns.push(t); DB.txns.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }); save();
@@ -282,7 +294,7 @@
       hbars([{ label: 'Paid up', value: dues.paid }, { label: '1 month due', value: dues.one }, { label: '2+ months due', value: dues.over }], 'var(--income)', String) +
       '<p class="muted" style="margin:12px 0 0;font-size:.88rem">Expected tuition outstanding: <b style="color:var(--ink)">' + tk(sum(st, function (s) { return dueMonths(s) * s.fee; })) + '</b></p></div></div></div>' +
       '<div class="grid g-21"><div class="card"><div class="card-h"><h2>Recent transactions</h2><a href="#accounts">Cash book</a></div><div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Voucher</th><th>Description</th><th class="num">Amount</th></tr></thead><tbody>' +
-      DB.txns.slice(-8).reverse().map(function (t) { return '<tr><td class="muted">' + dt(t.date) + '</td><td>' + t.id + '</td><td>' + h(t.desc) + (t.status === 'Pending' ? ' <span class="pill warn">Pending</span>' : '') + '</td><td class="num ' + (t.type === 'income' ? 'in' : 'out') + '">' + (t.type === 'income' ? '+' : '−') + tk(t.amount) + '</td></tr>'; }).join('') +
+      DB.txns.slice(-8).reverse().map(function (t) { return '<tr><td class="muted">' + dt(t.date) + '</td><td>' + t.id + '</td><td>' + h(t.desc) + (t.status === 'Pending' ? ' <span class="pill warn">Pending</span>' : '') + '</td>' + (t.type === 'contra' ? '<td class="num muted" title="Transfer between accounts">⇄ ' + tk(t.amount) + '</td></tr>' : '<td class="num ' + (t.type === 'income' ? 'in' : 'out') + '">' + (t.type === 'income' ? '+' : '−') + tk(t.amount) + '</td></tr>'); }).join('') +
       '</tbody></table></div></div>' +
       '<div class="card"><div class="card-h"><h2>Awaiting approval</h2></div><div class="card-b">' +
       (pending.length ? pending.map(function (t) { return '<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><div><b>' + t.id + '</b> · ' + tk(t.amount) + '<div class="muted" style="font-size:.85rem">' + h(t.desc) + '</div></div>' + (session.role === 'admin' ? '<button class="btn btn-sm" data-approve="' + t.id + '">Approve</button>' : '<span class="pill warn">Pending</span>') + '</div>'; }).join('') : '<div class="empty">Nothing pending.</div>') +
@@ -693,25 +705,28 @@
   var af = { tab: 'balances', acc: 'Cash' };
   R.accounts = function (c) {
     var tabs = [['balances', 'Account balances'], ['cashbook', 'Cash book'], ['rp', 'Receipts & payments']];
-    c.innerHTML = '<div class="toolbar mb no-print" role="tablist">' + tabs.map(function (t) { return '<button class="btn' + (af.tab === t[0] ? ' btn-p' : '') + '" role="tab" aria-selected="' + (af.tab === t[0]) + '" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div><div id="atab"></div>';
+    c.innerHTML = '<div class="acc-bar mb no-print"><div class="toolbar" role="tablist">' + tabs.map(function (t) { return '<button class="btn' + (af.tab === t[0] ? ' btn-p' : '') + '" role="tab" aria-selected="' + (af.tab === t[0]) + '" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div><button class="btn btn-p" id="avou">+ New voucher</button></div><div id="atab"></div>';
     $$('[data-tab]', c).forEach(function (b) { b.onclick = function () { af.tab = b.dataset.tab; R.accounts(c); }; });
+    $('#avou').onclick = function () { voucherModal(function () { R.accounts(c); }); };
     var el = $('#atab'), bal = balances();
     if (af.tab === 'balances') {
       var keys = Object.keys(bal);
-      el.innerHTML = '<div class="card"><div class="card-h"><h2>Account balances, FY ' + DB.fy + '</h2><span class="muted">1 Jul 2026 – ' + dt(DB.today) + '</span></div><div class="tbl-wrap"><table><thead><tr><th>Account</th><th class="num">Opening</th><th class="num">Receipts</th><th class="num">Payments</th><th class="num">Closing</th></tr></thead><tbody>' +
-        keys.map(function (k) { var b = bal[k]; return '<tr><td><b>' + ACCT[k] + '</b></td><td class="num">' + tk(b.opening) + '</td><td class="num in">' + tk(b.inc) + '</td><td class="num out">' + tk(b.exp) + '</td><td class="num"><b>' + tk(b.closing) + '</b></td></tr>'; }).join('') +
-        '</tbody><tfoot><tr><td>Total</td>' + ['opening', 'inc', 'exp', 'closing'].map(function (f) { return '<td class="num">' + tk(sum(keys, function (k) { return bal[k][f]; })) + '</td>'; }).join('') + '</tr></tfoot></table></div>' +
-        '<p class="muted card-b" style="margin:0;font-size:.88rem">Pending expense vouchers are not deducted until approved: ' + tk(sum(DB.txns.filter(function (t) { return t.status === 'Pending'; }), function (t) { return t.amount; })) + ' pending.</p></div>';
+      el.innerHTML = '<div class="card"><div class="card-h"><h2>Account balances, FY ' + DB.fy + '</h2><span class="muted">1 Jul 2026 – ' + dt(DB.today) + '</span></div><div class="tbl-wrap"><table><thead><tr><th>Account</th><th class="num">Opening</th><th class="num">Receipts</th><th class="num">Payments</th><th class="num">Transfers in</th><th class="num">Transfers out</th><th class="num">Closing</th></tr></thead><tbody>' +
+        keys.map(function (k) { var b = bal[k]; return '<tr><td><b>' + ACCT[k] + '</b></td><td class="num">' + tk(b.opening) + '</td><td class="num in">' + tk(b.inc) + '</td><td class="num out">' + tk(b.exp) + '</td><td class="num">' + tk(b.tin) + '</td><td class="num">' + tk(b.tout) + '</td><td class="num"><b>' + tk(b.closing) + '</b></td></tr>'; }).join('') +
+        '</tbody><tfoot><tr><td>Total</td>' + ['opening', 'inc', 'exp', 'tin', 'tout', 'closing'].map(function (f) { return '<td class="num">' + tk(sum(keys, function (k) { return bal[k][f]; })) + '</td>'; }).join('') + '</tr></tfoot></table></div>' +
+        '<p class="muted card-b" style="margin:0;font-size:.88rem">Transfers (contra vouchers) move money between these accounts, so they add up to the same total in and out and do not change the overall balance. Pending expense vouchers are not deducted until approved: ' + tk(sum(DB.txns.filter(function (t) { return t.status === 'Pending'; }), function (t) { return t.amount; })) + ' pending.</p></div>';
     } else if (af.tab === 'cashbook') {
-      var run = DB.opening[af.acc], rs = DB.txns.filter(function (t) { return t.account === af.acc && counted(t); });
+      var run = DB.opening[af.acc], rs = DB.txns.filter(function (t) { return counted(t) && flow(t, af.acc) !== 0; });
+      var din = sum(rs, function (t) { return Math.max(0, flow(t, af.acc)); }), dout = sum(rs, function (t) { return Math.max(0, -flow(t, af.acc)); });
+      function part(t) { return h(t.desc) + (t.type === 'contra' ? ' <span class="pill neutral">Contra: ' + ACCT_SHORT[t.from] + ' → ' + ACCT_SHORT[t.to] + '</span>' : ''); }
       el.innerHTML = '<div class="card"><div class="card-h"><div class="toolbar">' + sel('aacc', 'Account', ['Cash', 'Bank', 'Mobile'], af.acc, ACCT) + '</div><button class="btn" id="acsv">Export CSV</button></div><div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Voucher</th><th>Particulars</th><th class="num">Debit (in)</th><th class="num">Credit (out)</th><th class="num">Balance</th></tr></thead><tbody>' +
         '<tr><td class="muted">1 Jul 2026</td><td></td><td><b>Opening balance</b></td><td></td><td></td><td class="num"><b>' + tk(run) + '</b></td></tr>' +
-        rs.map(function (t) { run += t.type === 'income' ? t.amount : -t.amount; return '<tr><td class="muted" style="white-space:nowrap">' + dt(t.date) + '</td><td>' + t.id + '</td><td>' + h(t.desc) + '</td><td class="num in">' + (t.type === 'income' ? tk(t.amount) : '') + '</td><td class="num out">' + (t.type === 'expense' ? tk(t.amount) : '') + '</td><td class="num">' + tk(run) + '</td></tr>'; }).join('') +
-        '</tbody><tfoot><tr><td colspan="3">Closing balance</td><td class="num">' + tk(bal[af.acc].inc) + '</td><td class="num">' + tk(bal[af.acc].exp) + '</td><td class="num">' + tk(run) + '</td></tr></tfoot></table></div></div>';
+        rs.map(function (t) { var f = flow(t, af.acc); run += f; return '<tr><td class="muted" style="white-space:nowrap">' + dt(t.date) + '</td><td>' + t.id + '</td><td>' + part(t) + '</td><td class="num in">' + (f > 0 ? tk(f) : '') + '</td><td class="num out">' + (f < 0 ? tk(-f) : '') + '</td><td class="num">' + tk(run) + '</td></tr>'; }).join('') +
+        '</tbody><tfoot><tr><td colspan="3">Closing balance</td><td class="num">' + tk(din) + '</td><td class="num">' + tk(dout) + '</td><td class="num">' + tk(run) + '</td></tr></tfoot></table></div></div>';
       $('#aacc').onchange = function () { af.acc = this.value; R.accounts(c); };
-      $('#acsv').onclick = function () { var b = DB.opening[af.acc]; csv('cashbook-' + af.acc + '.csv', [['Date', 'Voucher', 'Particulars', 'Debit', 'Credit', 'Balance'], ['2026-07-01', '', 'Opening balance', '', '', b]].concat(rs.map(function (t) { b += t.type === 'income' ? t.amount : -t.amount; return [t.date, t.id, t.desc, t.type === 'income' ? t.amount : '', t.type === 'expense' ? t.amount : '', b]; }))); };
+      $('#acsv').onclick = function () { var b = DB.opening[af.acc]; csv('cashbook-' + af.acc + '.csv', [['Date', 'Voucher', 'Particulars', 'Debit', 'Credit', 'Balance'], ['2026-07-01', '', 'Opening balance', '', '', b]].concat(rs.map(function (t) { var f = flow(t, af.acc); b += f; return [t.date, t.id, t.desc + (t.type === 'contra' ? ' (Contra ' + ACCT_SHORT[t.from] + ' to ' + ACCT_SHORT[t.to] + ')' : ''), f > 0 ? f : '', f < 0 ? -f : '', b]; }))); };
     } else {
-      var inc = {}, exp = {}; DB.txns.forEach(function (t) { if (!counted(t)) return; var o = t.type === 'income' ? inc : exp; o[t.head] = (o[t.head] || 0) + t.amount; });
+      var inc = {}, exp = {}; DB.txns.forEach(function (t) { if (!counted(t) || t.type === 'contra') return; var o = t.type === 'income' ? inc : exp; o[t.head] = (o[t.head] || 0) + t.amount; });
       var ti = sum(Object.keys(inc).map(function (k) { return inc[k]; })), te = sum(Object.keys(exp).map(function (k) { return exp[k]; }));
       var openT = sum(Object.keys(DB.opening).map(function (k) { return DB.opening[k]; }));
       function side(o) { return Object.keys(o).sort(function (a, b) { return o[b] - o[a]; }).map(function (k) { return '<tr><td>' + h(k) + '</td><td class="num">' + tk(o[k]) + '</td></tr>'; }).join(''); }
@@ -722,6 +737,44 @@
       $('#aprint').onclick = function () { printDoc('<div class="doc"><div class="hd"><span class="logo">প</span><div><h3>Pallabi College</h3><div class="muted">Receipts &amp; payments, FY ' + DB.fy + ' (to ' + dt(DB.today) + ')</div></div></div>' + $('#rpbody').innerHTML + '</div>'); };
     }
   };
+
+  /* voucher entry: receipt (income), payment (expense) or contra (transfer between accounts) */
+  var VTYPES = [['income', 'Receipt', 'Money received (income)'], ['expense', 'Payment', 'Money paid out (expense)'], ['contra', 'Contra', 'Transfer between Cash, Bank and bKash/Nagad']];
+  function accOpts(name, val) { return '<select name="' + name + '" required>' + Object.keys(ACCT).map(function (k) { return '<option value="' + k + '"' + (k === val ? ' selected' : '') + '>' + ACCT[k] + '</option>'; }).join('') + '</select>'; }
+  function voucherModal(done) {
+    var bal = balances();
+    var body = '<fieldset class="vtype"><legend>Voucher type</legend>' + VTYPES.map(function (v, i) {
+        return '<label><input type="radio" name="vt" value="' + v[0] + '"' + (i ? '' : ' checked') + '><span><b>' + v[1] + '</b><small>' + v[2] + '</small></span></label>';
+      }).join('') + '</fieldset>' +
+      VTYPES.map(function (v) {
+        if (v[0] !== 'contra') return '<div data-vt="' + v[0] + '" class="vpanel">' + txnForm(v[0]) + '</div>';
+        return '<div data-vt="contra" class="vpanel"><div class="row"><label class="field">Date<input type="date" name="date" required value="' + DB.today + '" min="' + DB.fyStart + '"></label>' +
+          '<label class="field">Amount (৳)<input type="number" name="amount" required min="1" step="1" inputmode="numeric"></label></div>' +
+          '<div class="row"><label class="field">From account' + accOpts('from', 'Cash') + '</label><label class="field">To account' + accOpts('to', 'Bank') + '</label></div>' +
+          '<label class="field">Narration<input name="desc" required maxlength="120" placeholder="e.g. Cash deposited to Sonali Bank, slip no. 4471"></label>' +
+          '<p class="muted" style="margin:0;font-size:.85rem">A contra voucher only moves money between the college\'s own accounts. It is not income or expense and appears in both accounts\' cash books.</p></div>';
+      }).join('') +
+      '<p class="muted vbal" style="margin:0;font-size:.85rem">Balances now: ' + Object.keys(ACCT).map(function (k) { return ACCT_SHORT[k] + ' ' + tk(bal[k].closing); }).join(' · ') + '</p>' +
+      '<p class="form-err" role="alert" id="verr"></p>';
+    modal('New voucher', body, function (o) {
+      var type = o.vt, err = $('#verr'), amt = Math.round(+o.amount);
+      err.textContent = '';
+      if (type === 'contra' && o.from === o.to) { err.textContent = 'From and To must be different accounts.'; return false; }
+      var src = type === 'contra' ? o.from : type === 'expense' ? o.account : null;
+      if (src && amt > bal[src].closing) { err.textContent = ACCT[src] + ' has only ' + tk(bal[src].closing) + '. Enter ' + tk(bal[src].closing) + ' or less.'; return false; }
+      var t = addTxn(type, o);
+      toast(t.id + ' saved' + (t.status === 'Pending' ? ', awaiting principal\'s approval' : ''));
+      done();
+    });
+    var d = $('#dlg');
+    function show() {
+      var v = $('input[name=vt]:checked', d).value;
+      $$('.vpanel', d).forEach(function (p) { var on = p.dataset.vt === v; p.hidden = !on; $$('input,select', p).forEach(function (i) { i.disabled = !on; }); });
+      $('#verr').textContent = '';
+    }
+    $$('input[name=vt]', d).forEach(function (r) { r.addEventListener('change', show); });
+    show();
+  }
 
   /* notices */
   R.notices = function (c) {
