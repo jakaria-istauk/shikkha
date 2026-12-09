@@ -429,18 +429,82 @@
   R.fees = function (c) {
     var today = DB.txns.filter(function (t) { return t.date === DB.today && t.type === 'income' && t.sid; });
     c.innerHTML = '<div class="grid g-21"><div><div class="card mb"><div class="card-h"><h2>Collect tuition fee</h2></div><form class="card-b" id="ff" style="display:grid;gap:12px">' +
-      '<label class="field">Student (ID, roll or name)<input id="fstu" list="stulist" required placeholder="e.g. 261014 or Nusrat" autocomplete="off" value="' + h(params.sid || '') + '"></label>' +
-      '<datalist id="stulist">' + DB.students.map(function (s) { return '<option value="' + s.id + '">' + h(s.name) + ' · ' + s.cls + ' ' + s.group + ', roll ' + s.roll + '</option>'; }).join('') + '</datalist>' +
+      '<div class="field picker"><label for="fstu">Find student</label>' +
+      '<input id="fstu" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fstu-list" aria-describedby="fstu-hint" placeholder="Name, student ID, roll, class or group" autocomplete="off" spellcheck="false">' +
+      '<ul id="fstu-list" class="pick-list" role="listbox" aria-label="Matching students" hidden></ul>' +
+      '<span id="fstu-hint" class="pick-hint">Try “Nusrat”, “261014”, or “XI science 12”. Use ↑ ↓ and Enter to pick.</span></div>' +
       '<div id="finfo"></div></form></div><div id="receipt"></div></div>' +
       '<div class="card"><div class="card-h"><h2>Collected today</h2><span class="muted">' + dt(DB.today) + '</span></div><div class="card-b" id="ftoday">' +
       (today.length ? today.map(function (t) { return '<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)"><span>' + t.id + '<div class="muted" style="font-size:.85rem">' + h(t.desc) + '</div></span><b class="num in">' + tk(t.amount) + '</b></div>'; }).join('') + '<p style="text-align:right;margin:10px 0 0">Total: <b>' + tk(sum(today, function (t) { return t.amount; })) + '</b></p>' : '<div class="empty">No receipts yet today.</div>') +
       '</div></div></div>';
     if (lastReceipt) { $('#receipt').innerHTML = receiptCard(lastReceipt); bindReceipt(); }
-    var inp = $('#fstu');
-    function find(v) { v = v.trim().toLowerCase(); if (!v) return null; return DB.students.filter(function (s) { return s.id === v; })[0] || (DB.students.filter(function (s) { return s.name.toLowerCase().indexOf(v) > -1; }).length === 1 ? DB.students.filter(function (s) { return s.name.toLowerCase().indexOf(v) > -1; })[0] : null); }
+    var inp = $('#fstu'), list = $('#fstu-list'), selected = null, matches = [], active = -1;
+
+    /* every typed word must appear in the student's ID, name, class, group or "roll N" */
+    function search(q) {
+      var words = q.toLowerCase().split(/\s+/).filter(Boolean);
+      if (!words.length) return [];
+      var hits = DB.students.filter(function (s) {
+        var hay = (s.id + ' ' + s.name + ' ' + s.cls + ' ' + s.group + ' roll ' + s.roll).toLowerCase();
+        return words.every(function (w) {
+          if (w === 'xi' || w === 'xii') return s.cls.toLowerCase() === w;   /* "xi" must not match "XII" */
+          return hay.indexOf(w) > -1 || String(s.roll) === w;
+        });
+      });
+      var q0 = words[0];
+      function rank(s) { return s.id === q0 ? 0 : s.name.toLowerCase().indexOf(q0) === 0 ? 1 : 2; }
+      return hits.sort(function (a, b) { return rank(a) - rank(b) || a.name.localeCompare(b.name); });
+    }
+    function mark(text, q) {
+      var out = h(text);
+      q.toLowerCase().split(/\s+/).filter(function (w) { return w.length > 1; }).forEach(function (w) {
+        out = out.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>');
+      });
+      return out;
+    }
+    function openList(open) { list.hidden = !open; inp.setAttribute('aria-expanded', open); if (!open) { active = -1; inp.removeAttribute('aria-activedescendant'); } }
+    function renderList() {
+      var q = inp.value.trim();
+      matches = search(q);
+      if (!q) { openList(false); return; }
+      var shown = matches.slice(0, 8);
+      active = shown.length ? 0 : -1;
+      list.innerHTML = shown.length ? shown.map(function (s, i) {
+        var f = feeStatus(s);
+        return '<li id="fstu-o' + i + '" role="option" data-i="' + i + '" aria-selected="' + (i === active) + '">' +
+          '<span class="pick-name">' + mark(s.name, q) + '</span><span class="pill ' + f[1] + '">' + f[0] + '</span>' +
+          '<span class="pick-meta">' + mark(s.id, q) + ' · Class ' + s.cls + ', ' + s.group + ' · Roll ' + s.roll + '</span></li>';
+      }).join('') + (matches.length > 8 ? '<li class="pick-more" role="presentation">' + (matches.length - 8) + ' more. Keep typing to narrow down.</li>' : '')
+        : '<li class="pick-more" role="presentation">No student matches “' + h(q) + '”.</li>';
+      openList(true); highlight();
+    }
+    function highlight() {
+      $$('[role=option]', list).forEach(function (li) { li.setAttribute('aria-selected', +li.dataset.i === active); });
+      var cur = $('#fstu-o' + active);
+      if (cur) { inp.setAttribute('aria-activedescendant', cur.id); cur.scrollIntoView({ block: 'nearest' }); } else inp.removeAttribute('aria-activedescendant');
+    }
+    function choose(s) { selected = s; inp.value = s.name + ' (' + s.id + ')'; openList(false); info(); $('#fmon') && $('#fmon').focus(); }
+    inp.addEventListener('input', function () { if (selected) { selected = null; info(); } renderList(); });
+    inp.addEventListener('focus', function () { if (!selected && inp.value.trim()) renderList(); });
+    inp.addEventListener('keydown', function (e) {
+      var n = Math.min(matches.length, 8);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault(); if (list.hidden) { renderList(); return; } if (!n) return;
+        active = (active + (e.key === 'ArrowDown' ? 1 : -1) + n) % n; highlight();
+      } else if (e.key === 'Enter' && !list.hidden) {
+        e.preventDefault(); if (active > -1 && matches[active]) choose(matches[active]);
+      } else if (e.key === 'Escape' && !list.hidden) { e.stopPropagation(); openList(false); }
+    });
+    list.addEventListener('mousedown', function (e) {           /* mousedown keeps focus from leaving before the pick */
+      var li = e.target.closest('[role=option]'); if (!li) return;
+      e.preventDefault(); choose(matches[+li.dataset.i]);
+    });
+    inp.addEventListener('blur', function () { setTimeout(function () { openList(false); }, 120); });
+
     function info() {
-      var s = find(inp.value), box = $('#finfo');
-      if (!s) { box.innerHTML = inp.value.trim() ? '<p class="muted">Pick a student from the list.</p>' : ''; return; }
+      var s = selected, box = $('#finfo');
+      info.s = s; info.total = null;
+      if (!s) { box.innerHTML = ''; return; }
       var due = dueMonths(s), f = feeStatus(s), maxM = 11 - s.paidThrough;
       box.innerHTML = '<div class="card" style="padding:12px 14px;background:#fafcfb"><b>' + h(s.name) + '</b> <span class="pill ' + f[1] + '">' + f[0] + '</span><div class="muted" style="font-size:.9rem">' + s.id + ' · Class ' + s.cls + ', ' + s.group + ' · Roll ' + s.roll + ' · Guardian: ' + h(s.guardian) + '</div>' +
         '<div class="muted" style="font-size:.9rem">Monthly tuition ' + tk(s.fee) + ' · Paid through <b style="color:var(--ink)">' + (s.paidThrough >= 0 ? ['July', 'August', 'September', 'October', 'November', 'December', 'January', 'February', 'March', 'April', 'May', 'June'][s.paidThrough] : '—') + ' 2026</b></div></div>' +
@@ -452,7 +516,8 @@
       $('#fmon').onchange = total; $('#ffine').onchange = total; total();
       info.s = s; info.total = total;
     }
-    inp.addEventListener('input', info); info();
+    var pre = params.sid && DB.students.filter(function (s) { return s.id === params.sid; })[0];
+    if (pre) choose(pre); else info();
     $('#ff').addEventListener('submit', function (e) {
       e.preventDefault(); var s = info.s; if (!s || !info.total) return;
       var t = info.total(), from = s.paidThrough + 1, names = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
