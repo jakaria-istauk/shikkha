@@ -17,13 +17,18 @@
   };
   var session = (function () {
     var q = new URLSearchParams(location.search), s = null;
+    /* "keep me signed in" keeps the session in localStorage (survives closing the browser);
+       otherwise it lives in sessionStorage until the tab or browser is closed */
     if (q.get('as') && ROLES[q.get('as')]) {
       s = { role: q.get('as'), sid: q.get('sid') || '' };
-      try { sessionStorage.setItem('pc-session', JSON.stringify(s)); } catch (e) { /* ignore */ }
+      try {
+        localStorage.removeItem('pc-session'); sessionStorage.removeItem('pc-session');
+        (q.get('keep') === '1' ? localStorage : sessionStorage).setItem('pc-session', JSON.stringify(s));
+      } catch (e) { /* ignore */ }
       history.replaceState(null, '', location.pathname + location.hash);
       return s;
     }
-    try { s = JSON.parse(sessionStorage.getItem('pc-session')); } catch (e) { /* ignore */ }
+    try { s = JSON.parse(sessionStorage.getItem('pc-session')) || JSON.parse(localStorage.getItem('pc-session')); } catch (e) { /* ignore */ }
     return s && ROLES[s.role] ? s : null;
   })();
   if (!session) { location.replace('login.html'); return; }
@@ -193,7 +198,7 @@
       '<dialog id="dlg"></dialog><div id="print-area" class="doc-wrap"></div><div class="toast" id="toast" role="status"></div>');
     $('#burger').addEventListener('click', function () { var o = $('#side').classList.toggle('open'); this.setAttribute('aria-expanded', o); });
     $('#reset').addEventListener('click', function (e) { e.preventDefault(); DB = clone(SEED); save(); route(); toast('Demo data reset'); });
-    $('#logout').addEventListener('click', function () { try { sessionStorage.removeItem('pc-session'); } catch (e) { /* ignore */ } });
+    $('#logout').addEventListener('click', function () { try { sessionStorage.removeItem('pc-session'); localStorage.removeItem('pc-session'); } catch (e) { /* ignore */ } });
   }
 
   /* ---------- router ---------- */
