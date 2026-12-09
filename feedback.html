@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>মতামত | পল্লবী কলেজ</title>
+<meta name="description" content="পল্লবী কলেজের ওয়েবসাইট সম্পর্কে আপনার মতামত দিন (প্রোটোটাইপ)">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.rating{display:flex;flex-wrap:wrap;gap:8px}
+.rating label{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px;padding:8px 10px;border:1px solid #7d8a84;border-radius:8px;cursor:pointer;font-weight:400;text-align:center;background:var(--card)}
+.rating input{width:auto;margin:0}
+.rating label:has(input:checked){border-color:var(--green);background:var(--green-tint);font-weight:600}
+.rating label:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.rating b{font-size:1.2rem}
+fieldset[aria-invalid="true"] .rating label{border-color:var(--red)}
+</style>
+</head>
+<body data-page="feedback">
+<noscript><div class="proto">প্রোটোটাইপ — এটি অফিসিয়াল ওয়েবসাইট নয়। মেনু ও ভাষা পরিবর্তনের জন্য জাভাস্ক্রিপ্ট প্রয়োজন। · Prototype, not the official website. The menu and language switch need JavaScript.</div></noscript>
+<div id="site-header"></div>
+
+<main id="main" tabindex="-1">
+  <p class="lead" data-en="Tell us what worked and what did not on this website. Your feedback helps us make it clearer and easier to use for everyone.">এই ওয়েবসাইটে কী ভালো লেগেছে আর কী কাজ করেনি তা আমাদের জানান। আপনার মতামত সাইটটিকে সবার জন্য আরও সহজ করতে সাহায্য করবে।</p>
+
+  <div class="callout" role="note" data-en="This form is for comments about the website. For a complaint about a college service, use the &lt;a href=&quot;https://www.grs.gov.bd&quot;&gt;grievance redress system (GRS)&lt;/a&gt;; for questions, use &lt;a href=&quot;contact.html&quot;&gt;Contact&lt;/a&gt;.">এই ফরম শুধু ওয়েবসাইট সম্পর্কে মতামতের জন্য। কলেজের কোনো সেবা নিয়ে অভিযোগ থাকলে <a href="https://www.grs.gov.bd">অভিযোগ প্রতিকার ব্যবস্থা (জিআরএস)</a> এবং প্রশ্নের জন্য <a href="contact.html">যোগাযোগ</a> পাতা ব্যবহার করুন।</div>
+
+  <div class="err-summary" id="err-sum" role="alert" tabindex="-1" hidden>
+    <h2 data-en="Please fix the following">অনুগ্রহ করে নিচের বিষয়গুলো ঠিক করুন</h2>
+    <ul id="err-list"></ul>
+  </div>
+
+  <form class="form" id="fform" novalidate>
+    <div class="field">
+      <label for="f-page"><span data-en="Which page is your feedback about?">কোন পাতা নিয়ে মতামত?</span> <span class="req" aria-hidden="true">*</span></label>
+      <select id="f-page" name="page" required aria-describedby="f-page-err">
+        <option value="" data-en="Choose a page">পাতা বাছাই করুন</option>
+        <option value="whole" data-en="The whole website">পুরো ওয়েবসাইট</option>
+        <option value="home" data-en="Home">প্রথম পাতা</option>
+        <option value="admission" data-en="Admission">ভর্তি</option>
+        <option value="notices" data-en="Notices">নোটিশ</option>
+        <option value="results" data-en="Results">ফলাফল</option>
+        <option value="downloads" data-en="Download forms">ফরম ডাউনলোড</option>
+        <option value="governance" data-en="Governance pages (RTI, GRS, citizen charter)">সুশাসনের পাতা (তথ্য অধিকার, জিআরএস, সেবা প্রতিশ্রুতি)</option>
+        <option value="other" data-en="Another page">অন্য কোনো পাতা</option>
+      </select>
+      <span class="error" id="f-page-err"></span>
+    </div>
+
+    <fieldset id="f-rating" aria-describedby="f-rating-err">
+      <legend><span data-en="How easy was it to find what you needed?">যা খুঁজছিলেন তা পাওয়া কতটা সহজ ছিল?</span> <span class="req" aria-hidden="true">*</span></legend>
+      <div class="rating">
+        <label><input type="radio" name="rating" value="1"><b data-en="1">১</b><span data-en="Very hard">খুব কঠিন</span></label>
+        <label><input type="radio" name="rating" value="2"><b data-en="2">২</b><span data-en="Hard">কঠিন</span></label>
+        <label><input type="radio" name="rating" value="3"><b data-en="3">৩</b><span data-en="Okay">মোটামুটি</span></label>
+        <label><input type="radio" name="rating" value="4"><b data-en="4">৪</b><span data-en="Easy">সহজ</span></label>
+        <label><input type="radio" name="rating" value="5"><b data-en="5">৫</b><span data-en="Very easy">খুব সহজ</span></label>
+      </div>
+      <span class="error" id="f-rating-err"></span>
+    </fieldset>
+
+    <div class="field">
+      <label for="f-good" data-en="What worked well? (optional)">কী ভালো কাজ করেছে? (ঐচ্ছিক)</label>
+      <textarea id="f-good" name="good" maxlength="1000"></textarea>
+    </div>
+    <div class="field">
+      <label for="f-improve"><span data-en="What should we improve?">কী উন্নত করা উচিত?</span> <span class="req" aria-hidden="true">*</span></label>
+      <textarea id="f-improve" name="improve" maxlength="1000" aria-describedby="f-improve-hint f-improve-err"></textarea>
+      <span class="hint" id="f-improve-hint" data-en="At least 10 characters. Mention a broken link or confusing text if you found one.">কমপক্ষে ১০ অক্ষর। কোনো ভাঙা লিংক বা অস্পষ্ট লেখা পেলে উল্লেখ করুন।</span>
+      <span class="error" id="f-improve-err"></span>
+    </div>
+    <div class="field">
+      <label for="f-email" data-en="Email, if you want a reply (optional)">উত্তর চাইলে ইমেইল (ঐচ্ছিক)</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" aria-describedby="f-email-err">
+      <span class="error" id="f-email-err"></span>
+    </div>
+    <div><button class="btn btn-primary" type="submit" data-en="Send feedback">মতামত পাঠান</button></div>
+    <p class="hint" data-en="This prototype does not send or store your feedback.">এই প্রোটোটাইপ আপনার মতামত কোথাও পাঠায় বা সংরক্ষণ করে না।</p>
+  </form>
+
+  <div class="thanks" id="thanks" hidden>
+    <h2 id="thanks-h" tabindex="-1" data-en="Thank you for your feedback">মতামতের জন্য ধন্যবাদ</h2>
+    <p id="thanks-ref"></p>
+    <p data-en="The website team reviews feedback every week. (Prototype: nothing was actually sent.)">ওয়েবসাইট টিম প্রতি সপ্তাহে মতামত পর্যালোচনা করে। (প্রোটোটাইপ: আসলে কিছু পাঠানো হয়নি।)</p>
+    <button class="btn btn-outline" type="button" id="again" data-en="Give more feedback">আরও মতামত দিন</button>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/site.js"></script>
+<script>
+/* Website feedback form: checks fields in the browser and shows a thank-you note. Nothing is sent. */
+(function () {
+  var S = window.PCSite, form = document.getElementById('fform'), sum = document.getElementById('err-sum'), list = document.getElementById('err-list');
+  var FIELDS = ['f-page', 'f-rating', 'f-improve', 'f-email'];
+  /* where a summary link should move focus */
+  function target(id) { return id === 'f-rating' ? form.querySelector('input[name=rating]') : document.getElementById(id); }
+  function check() {
+    var e = {}, v = function (id) { return document.getElementById(id).value.trim(); };
+    if (!v('f-page')) e['f-page'] = ['একটি পাতা বাছাই করুন।', 'Choose a page.'];
+    if (!form.querySelector('input[name=rating]:checked')) e['f-rating'] = ['১ থেকে ৫-এর মধ্যে একটি রেটিং বাছাই করুন।', 'Choose a rating from 1 to 5.'];
+    var n = v('f-improve').length;
+    if (n < 10) e['f-improve'] = n ? ['কমপক্ষে ১০ অক্ষর লিখুন (এখন ' + S.bnNum(n) + ')।', 'Write at least 10 characters (now ' + n + ').'] : ['কী উন্নত করা উচিত তা লিখুন।', 'Tell us what to improve.'];
+    var em = v('f-email');
+    if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) e['f-email'] = ['সঠিক ইমেইল ঠিকানা লিখুন, যেমন name@example.com।', 'Enter a valid email address, like name@example.com.'];
+    return e;
+  }
+  function show(e) {
+    FIELDS.forEach(function (id) {
+      var f = document.getElementById(id), err = document.getElementById(id + '-err');
+      if (e[id]) { f.setAttribute('aria-invalid', 'true'); err.innerHTML = S.t(e[id][0], e[id][1]); }
+      else { f.removeAttribute('aria-invalid'); err.innerHTML = ''; }
+    });
+    var ids = Object.keys(e);
+    list.innerHTML = ids.map(function (id) { return '<li><a href="#' + id + '">' + S.t(e[id][0], e[id][1]) + '</a></li>'; }).join('');
+    sum.hidden = !ids.length;
+    S.refresh(form.parentNode);
+    return ids;
+  }
+  list.addEventListener('click', function (ev) {
+    var a = ev.target.closest('a'); if (!a) return;
+    ev.preventDefault(); target(a.getAttribute('href').slice(1)).focus();
+  });
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (show(check()).length) { sum.focus(); return; }
+    var d = new Date(), ref = 'FB-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + String(Math.floor(1000 + Math.random() * 9000));
+    document.getElementById('thanks-ref').innerHTML = S.t('রেফারেন্স নম্বর: <b>' + ref + '</b>', 'Reference number: <b>' + ref + '</b>');
+    S.refresh(document.getElementById('thanks'));
+    form.hidden = true; document.getElementById('thanks').hidden = false;
+    document.getElementById('thanks-h').focus();
+  });
+  form.addEventListener('input', function () { if (!sum.hidden) show(check()); });
+  form.addEventListener('change', function () { if (!sum.hidden) show(check()); });
+  document.getElementById('again').addEventListener('click', function () {
+    form.reset(); show({}); document.getElementById('thanks').hidden = true; form.hidden = false;
+    document.getElementById('f-page').focus();
+  });
+})();
+</script>
+</body>
+</html>

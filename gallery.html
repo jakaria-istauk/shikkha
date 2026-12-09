@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>গ্যালারি | পল্লবী কলেজ</title>
+<meta name="description" content="পল্লবী কলেজের অনুষ্ঠান ও ক্যাম্পাসের ছবি (প্রোটোটাইপ)">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.album{margin-bottom:32px;scroll-margin-top:64px}
+.album h2{margin:0 0 4px;font-size:1.3rem;color:var(--green)}
+.album>p{margin:0 0 12px;color:var(--muted)}
+.thumbs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.thumb{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);cursor:zoom-in;overflow:hidden;text-align:left;font:inherit;color:var(--ink)}
+.thumb img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .3s}
+.thumb:hover img{transform:scale(1.04)}
+.thumb span{display:block;padding:8px 12px;font-size:.92rem}
+.lightbox{border:0;padding:0;border-radius:12px;width:min(960px,calc(100vw - 24px));max-height:calc(100vh - 24px);background:#111;color:#fff}
+.lightbox::backdrop{background:rgba(0,0,0,.8)}
+.lightbox img{display:block;width:100%;max-height:calc(100vh - 150px);object-fit:contain;background:#000}
+.lb-bar{display:flex;align-items:center;gap:8px;padding:10px 12px}
+.lb-bar p{margin:0;flex:1;min-width:0}
+.lb-bar small{display:block;color:#c7d3ce}
+.lb-bar button{font:inherit;background:#fff;color:#111;border:0;border-radius:8px;padding:6px 12px;cursor:pointer;min-height:36px}
+html.hc .lightbox{border:2px solid #fff}
+html.hc .lb-bar button{background:#ff0;color:#000}
+@media (prefers-reduced-motion:reduce){.thumb img{transition:none}}
+@media (max-width:480px){.lb-bar{flex-wrap:wrap}.lb-bar p{flex-basis:100%}}
+</style>
+</head>
+<body data-page="gallery">
+<noscript><div class="proto">প্রোটোটাইপ — এটি অফিসিয়াল ওয়েবসাইট নয়। মেনু ও ভাষা পরিবর্তনের জন্য জাভাস্ক্রিপ্ট প্রয়োজন। · Prototype, not the official website. The menu and language switch need JavaScript.</div></noscript>
+<div id="site-header"></div>
+<main id="main" tabindex="-1">
+  <p class="lead" data-en="Photos from events and campus life. Select a photo to see it larger; use the arrow keys to move between photos.">অনুষ্ঠান ও ক্যাম্পাস জীবনের ছবি। বড় করে দেখতে ছবিতে ক্লিক করুন; অ্যারো কী দিয়ে পরের ছবিতে যান।</p>
+
+  <div class="callout warn"><p style="margin:0" data-en="These are stock placeholder photos from Wikimedia Commons, not photos of the college. See the &lt;a href=&quot;images/CREDITS.md&quot;&gt;photo credits&lt;/a&gt;.">এগুলো উইকিমিডিয়া কমন্সের স্টক ছবি, কলেজের নিজস্ব ছবি নয়। <a href="images/CREDITS.md">ছবি কৃতজ্ঞতা</a> দেখুন।</p></div>
+
+  <nav aria-label="অ্যালবাম" data-en-label="Albums" style="margin-bottom:20px">
+    <a class="btn btn-outline" href="#victory-day" data-en="Victory Day 2025">বিজয় দিবস ২০২৫</a>
+    <a class="btn btn-outline" href="#science-fair" data-en="Science fair 2026">বিজ্ঞান মেলা ২০২৬</a>
+    <a class="btn btn-outline" href="#freshers" data-en="Freshers' reception">নবীনবরণ</a>
+    <a class="btn btn-outline" href="#campus" data-en="Campus">ক্যাম্পাস</a>
+  </nav>
+
+  <section class="album" id="victory-day" aria-labelledby="h-vd">
+    <h2 id="h-vd" data-en="Victory Day 2025">মহান বিজয় দিবস ২০২৫</h2>
+    <p data-en="16 December 2025 · The college building was lit up and students placed wreaths at the Shaheed Minar.">১৬ ডিসেম্বর ২০২৫ · কলেজ ভবন আলোকসজ্জিত করা হয় এবং শিক্ষার্থীরা শহীদ মিনারে পুষ্পস্তবক অর্পণ করে।</p>
+    <ul class="thumbs">
+      <li><button type="button" class="thumb"><img src="images/victory-day.jpg" alt="বিজয় দিবসে আলোকসজ্জিত কলেজ ভবন" data-en-alt="College building lit up for Victory Day" loading="lazy"><span data-en="College building lit up at night">রাতে আলোকসজ্জিত কলেজ ভবন</span></button></li>
+      <li><button type="button" class="thumb"><img src="images/campus.jpg" alt="বিজয় দিবসের সকালে ক্যাম্পাস" data-en-alt="Campus on the morning of Victory Day" loading="lazy"><span data-en="Campus on the morning of Victory Day">বিজয় দিবসের সকালে ক্যাম্পাস</span></button></li>
+    </ul>
+  </section>
+
+  <section class="album" id="science-fair" aria-labelledby="h-sf">
+    <h2 id="h-sf" data-en="Science fair 2026">বিজ্ঞান মেলা ২০২৬</h2>
+    <p data-en="22 October 2026 · 34 projects by Class XI and XII students; three were selected for the Dhaka district fair.">২২ অক্টোবর ২০২৬ · একাদশ ও দ্বাদশ শ্রেণির শিক্ষার্থীদের ৩৪টি প্রকল্প; তিনটি প্রকল্প ঢাকা জেলা মেলার জন্য নির্বাচিত।</p>
+    <ul class="thumbs">
+      <li><button type="button" class="thumb"><img src="images/sciencefair.jpg" alt="বিজ্ঞান মেলায় নিজেদের প্রকল্প দেখাচ্ছে শিক্ষার্থীরা" data-en-alt="Students presenting their projects at the science fair" loading="lazy"><span data-en="Students presenting their projects">নিজেদের প্রকল্প উপস্থাপন করছে শিক্ষার্থীরা</span></button></li>
+      <li><button type="button" class="thumb"><img src="images/lab.jpg" alt="মেলার আগে রসায়ন গবেষণাগারে প্রস্তুতি" data-en-alt="Getting ready in the chemistry lab before the fair" loading="lazy"><span data-en="Getting ready in the chemistry lab">রসায়ন গবেষণাগারে প্রস্তুতি</span></button></li>
+    </ul>
+  </section>
+
+  <section class="album" id="freshers" aria-labelledby="h-fr">
+    <h2 id="h-fr" data-en="Freshers' reception 2026">নবীনবরণ ২০২৬</h2>
+    <p data-en="3 August 2026 · Welcome programme for Class XI students of session 2026–27.">৩ আগস্ট ২০২৬ · ২০২৬–২৭ শিক্ষাবর্ষের একাদশ শ্রেণির শিক্ষার্থীদের বরণ অনুষ্ঠান।</p>
+    <ul class="thumbs">
+      <li><button type="button" class="thumb"><img src="images/festival.jpg" alt="নবীনবরণ অনুষ্ঠানে রঙিন ধোঁয়ার মাঝে শিক্ষার্থীরা" data-en-alt="Students at the freshers' celebration with coloured smoke" loading="lazy"><span data-en="Celebration on the playground">খেলার মাঠে উদযাপন</span></button></li>
+      <li><button type="button" class="thumb"><img src="images/classroom.jpg" alt="নবীন শিক্ষার্থীদের প্রথম ক্লাস" data-en-alt="First class for new students" loading="lazy"><span data-en="First class for new students">নবীন শিক্ষার্থীদের প্রথম ক্লাস</span></button></li>
+    </ul>
+  </section>
+
+  <section class="album" id="campus" aria-labelledby="h-ca">
+    <h2 id="h-ca" data-en="Campus">ক্যাম্পাস</h2>
+    <p data-en="Classrooms, laboratories, library and playground.">শ্রেণিকক্ষ, গবেষণাগার, গ্রন্থাগার ও খেলার মাঠ।</p>
+    <ul class="thumbs">
+      <li><button type="button" class="thumb"><img src="images/campus.jpg" alt="কলেজ ক্যাম্পাস ও খেলার মাঠ" data-en-alt="College campus and playground" loading="lazy"><span data-en="Campus and playground">ক্যাম্পাস ও খেলার মাঠ</span></button></li>
+      <li><button type="button" class="thumb"><img src="images/library.jpg" alt="কেন্দ্রীয় গ্রন্থাগারের পাঠকক্ষ" data-en-alt="Central library reading room" loading="lazy"><span data-en="Central library">কেন্দ্রীয় গ্রন্থাগার</span></button></li>
+      <li><button type="button" class="thumb"><img src="images/classroom.jpg" alt="মাল্টিমিডিয়া ক্লাসরুমে পাঠদান" data-en-alt="Lesson in a multimedia classroom" loading="lazy"><span data-en="Multimedia classroom">মাল্টিমিডিয়া ক্লাসরুম</span></button></li>
+      <li><button type="button" class="thumb"><img src="images/lab.jpg" alt="রসায়ন গবেষণাগার" data-en-alt="Chemistry laboratory" loading="lazy"><span data-en="Science lab">বিজ্ঞান গবেষণাগার</span></button></li>
+    </ul>
+  </section>
+
+  <dialog class="lightbox" id="lb" aria-labelledby="lb-cap">
+    <img id="lb-img" alt="">
+    <div class="lb-bar">
+      <p><span id="lb-cap"></span><small id="lb-count"></small></p>
+      <button type="button" id="lb-prev" aria-label="আগের ছবি" data-en-label="Previous photo">‹</button>
+      <button type="button" id="lb-next" aria-label="পরের ছবি" data-en-label="Next photo">›</button>
+      <button type="button" id="lb-close" data-en="Close">বন্ধ করুন</button>
+    </div>
+  </dialog>
+</main>
+<div id="site-footer"></div>
+<script src="assets/site.js"></script>
+<script>
+/* photo viewer: Enter/Space or click opens, arrow keys move, Esc or Close returns focus to the thumbnail */
+(function () {
+  var thumbs = Array.prototype.slice.call(document.querySelectorAll('.thumb'));
+  var dlg = document.getElementById('lb'), img = document.getElementById('lb-img');
+  var cap = document.getElementById('lb-cap'), count = document.getElementById('lb-count');
+  var cur = 0, opener = null;
+  function show(i) {
+    cur = (i + thumbs.length) % thumbs.length;
+    var t = thumbs[cur], ti = t.querySelector('img'), label = t.querySelector('span');
+    var en = document.documentElement.lang === 'en';
+    img.src = ti.getAttribute('src');
+    img.alt = ti.alt;
+    var bnAlt = ti.dataset.bn_alt != null ? ti.dataset.bn_alt : ti.alt;
+    img.dataset.bn_alt = bnAlt; img.dataset.enAlt = ti.dataset.enAlt; img.alt = en ? ti.dataset.enAlt : bnAlt;
+    var span = document.createElement('span');
+    span.dataset.en = label.dataset.en;
+    span.innerHTML = label.dataset.bn != null ? label.dataset.bn : label.innerHTML;
+    cap.innerHTML = ''; cap.appendChild(span);
+    var c = document.createElement('span'), n = (cur + 1) + ' / ' + thumbs.length;
+    c.dataset.en = n; c.textContent = window.PCSite ? PCSite.bnNum(n) : n;
+    count.innerHTML = ''; count.appendChild(c);
+    if (window.PCSite) PCSite.refresh(dlg);
+  }
+  thumbs.forEach(function (t, i) {
+    t.addEventListener('click', function () { opener = t; show(i); dlg.showModal(); document.getElementById('lb-close').focus(); });
+  });
+  document.getElementById('lb-prev').addEventListener('click', function () { show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function () { show(cur + 1); });
+  document.getElementById('lb-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1); }
+  });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', function () { if (opener) opener.focus(); });
+})();
+</script>
+</body>
+</html>

@@ -32,22 +32,22 @@
     ['grs', 'grs.html', 'অভিযোগ প্রতিকার (জিআরএস)', 'Grievance redress (GRS)', 'gov'],
     ['apa', 'apa.html', 'বার্ষিক কর্মসম্পাদন চুক্তি', 'Annual performance agreement', 'gov'],
     ['integrity', 'integrity.html', 'শুদ্ধাচার কৌশল', 'Integrity strategy', 'gov'],
-    ['gallery', '#', 'গ্যালারি', 'Gallery'],
-    ['contact', 'index.html#contact', 'যোগাযোগ', 'Contact'],
+    ['gallery', 'gallery.html', 'গ্যালারি', 'Gallery'],
+    ['contact', 'contact.html', 'যোগাযোগ', 'Contact'],
     /* not in the main menu */
     ['fees', 'fees.html', 'ফি পরিশোধ', 'Fee payment', '', 1],
     ['downloads', 'downloads.html', 'ফরম ডাউনলোড', 'Download forms', '', 1],
     ['accessibility', '#', 'অ্যাক্সেসিবিলিটি বিবৃতি', 'Accessibility statement', '', 1],
     ['privacy', '#', 'গোপনীয়তা নীতি', 'Privacy policy', '', 1],
     ['sitemap', '#', 'সাইটম্যাপ', 'Sitemap', '', 1],
-    ['feedback', '#', 'মতামত', 'Feedback', '', 1],
+    ['feedback', 'feedback.html', 'মতামত', 'Feedback', '', 1],
     ['search', '#', 'অনুসন্ধান', 'Search', '', 1],
     ['notice', 'notices.html', 'নোটিশ', 'Notice', '', 2]
   ].map(function (p) { return { id: p[0], href: p[1], bn: p[2], en: p[3], grp: p[4] || '', extra: p[5] || 0 }; });  /* extra 1: footer/sitemap only, 2: hidden */
   var BY = {}; PAGES.forEach(function (p) { BY[p.id] = p; });
   var GROUPS = { about: ['কলেজ সম্পর্কে', 'About'], academic: ['একাডেমিক', 'Academic'], gov: ['সুশাসন', 'Governance'] };
   var MENU = ['home', 'about', 'academic', 'admission', 'notices', 'results', 'gov', 'gallery', 'contact'];
-  var FOOT = [['দ্রুত লিংক', 'Quick links', ['admission', 'notices', 'results', 'calendar', 'fees', 'downloads']], ['সুশাসন', 'Governance', ['citizen-charter', 'rti', 'grs', 'apa', 'integrity']], ['সাইট', 'Site', ['contact', 'index.html#contact', 'privacy', 'sitemap', 'feedback']]];
+  var FOOT = [['দ্রুত লিংক', 'Quick links', ['admission', 'notices', 'results', 'calendar', 'fees', 'downloads']], ['সুশাসন', 'Governance', ['citizen-charter', 'rti', 'grs', 'apa', 'integrity']], ['সাইট', 'Site', ['contact', 'accessibility', 'privacy', 'sitemap', 'feedback']]];
 
   var pageId = document.body.getAttribute('data-page') || 'home';
   var page = BY[pageId] || { id: pageId, bn: '', en: '', grp: '' };
