@@ -13,11 +13,11 @@
   /* every page of the site: id, file, Bangla and English name, menu group */
   var PAGES = [
     ['home', 'index.html', 'প্রথম পাতা', 'Home'],
-    ['history', '#', 'ইতিহাস', 'History', 'about'],
-    ['principal', 'index.html#principal', 'অধ্যক্ষের বাণী', 'Principal\'s message', 'about'],
-    ['governing-body', '#', 'গভর্নিং বডি', 'Governing body', 'about'],
-    ['former-principals', '#', 'সাবেক অধ্যক্ষগণ', 'Former principals', 'about'],
-    ['infrastructure', '#', 'অবকাঠামো', 'Infrastructure', 'about'],
+    ['history', 'history.html', 'ইতিহাস', 'History', 'about'],
+    ['principal', 'principal.html', 'অধ্যক্ষের বাণী', 'Principal\'s message', 'about'],
+    ['governing-body', 'governing-body.html', 'গভর্নিং বডি', 'Governing body', 'about'],
+    ['former-principals', 'former-principals.html', 'সাবেক অধ্যক্ষগণ', 'Former principals', 'about'],
+    ['infrastructure', 'infrastructure.html', 'অবকাঠামো', 'Infrastructure', 'about'],
     ['departments', 'index.html#programs', 'বিভাগ ও প্রোগ্রাম', 'Departments &amp; programs', 'academic'],
     ['teachers', '#', 'শিক্ষকমণ্ডলী', 'Teachers', 'academic'],
     ['staff', '#', 'কর্মকর্তা-কর্মচারী', 'Office staff', 'academic'],
@@ -33,12 +33,21 @@
     ['apa', '#', 'বার্ষিক কর্মসম্পাদন চুক্তি', 'Annual performance agreement', 'gov'],
     ['integrity', '#', 'শুদ্ধাচার কৌশল', 'Integrity strategy', 'gov'],
     ['gallery', '#', 'গ্যালারি', 'Gallery'],
-    ['contact', 'index.html#contact', 'যোগাযোগ', 'Contact']
-  ].map(function (p) { return { id: p[0], href: p[1], bn: p[2], en: p[3], grp: p[4] || '' }; });
+    ['contact', 'index.html#contact', 'যোগাযোগ', 'Contact'],
+    /* not in the main menu */
+    ['fees', '#', 'ফি পরিশোধ', 'Fee payment', '', 1],
+    ['downloads', '#', 'ফরম ডাউনলোড', 'Download forms', '', 1],
+    ['accessibility', '#', 'অ্যাক্সেসিবিলিটি বিবৃতি', 'Accessibility statement', '', 1],
+    ['privacy', '#', 'গোপনীয়তা নীতি', 'Privacy policy', '', 1],
+    ['sitemap', '#', 'সাইটম্যাপ', 'Sitemap', '', 1],
+    ['feedback', '#', 'মতামত', 'Feedback', '', 1],
+    ['search', '#', 'অনুসন্ধান', 'Search', '', 1],
+    ['notice', '#', 'নোটিশ', 'Notice', '', 2]
+  ].map(function (p) { return { id: p[0], href: p[1], bn: p[2], en: p[3], grp: p[4] || '', extra: p[5] || 0 }; });  /* extra 1: footer/sitemap only, 2: hidden */
   var BY = {}; PAGES.forEach(function (p) { BY[p.id] = p; });
   var GROUPS = { about: ['কলেজ সম্পর্কে', 'About'], academic: ['একাডেমিক', 'Academic'], gov: ['সুশাসন', 'Governance'] };
   var MENU = ['home', 'about', 'academic', 'admission', 'notices', 'results', 'gov', 'gallery', 'contact'];
-  var FOOT = [['দ্রুত লিংক', 'Quick links', ['admission', 'notices', 'results', 'calendar']], ['সুশাসন', 'Governance', ['citizen-charter', 'rti', 'grs']]];
+  var FOOT = [['দ্রুত লিংক', 'Quick links', ['admission', '#', 'results', 'calendar', 'fees', 'downloads']], ['সুশাসন', 'Governance', ['citizen-charter', '#', 'grs', 'apa', 'integrity']], ['সাইট', 'Site', ['contact', 'index.html#contact', 'privacy', 'sitemap', 'feedback']]];
 
   var pageId = document.body.getAttribute('data-page') || 'home';
   var page = BY[pageId] || { id: pageId, bn: '', en: '', grp: '' };
@@ -77,7 +86,7 @@
       (isHome ? '<h1 class="brand-name" data-en="Pallabi College">পল্লবী কলেজ</h1>' : '<p class="brand-name" data-en="Pallabi College">পল্লবী কলেজ</p>') +
       '<p><span data-en="Pallabi, Mirpur, Dhaka-1216">পল্লবী, মিরপুর, ঢাকা-১২১৬</span> · <span data-en="EIIN:">ইআইআইএন:</span> <span class="ph" data-en="108742">১০৮৭৪২</span> · <span data-en="Est.">স্থাপিত:</span> <span class="ph" data-en="1995">১৯৯৫</span></p></div></a>' +
       '<form class="search" role="search" action="#" onsubmit="return false"><label for="q" class="sr-only" data-en="Search the site">সাইটে খুঁজুন</label>' +
-      '<input id="q" name="q" type="search" placeholder="খুঁজুন…" data-en-ph="Search…"><button type="submit" data-en="Search">খুঁজুন</button></form></div></header>' +
+      '<input id="q" name="q" type="search" required placeholder="খুঁজুন…" data-en-ph="Search…"><button type="submit" data-en="Search">খুঁজুন</button></form></div></header>' +
       '<nav class="site-nav" aria-label="প্রধান মেনু" data-en-label="Main menu"><div class="wrap">' +
       '<button class="menu-toggle" aria-expanded="false" aria-controls="menu" data-en="☰ Menu">☰ মেনু</button>' +
       '<ul class="menu" id="menu">' + menu + '</ul></div></nav>';
@@ -90,7 +99,6 @@
       '<div><h2 data-en="Pallabi College">পল্লবী কলেজ</h2><p style="margin:0" data-en="Pallabi, Mirpur, Dhaka-1216">পল্লবী, মিরপুর, ঢাকা-১২১৬</p>' +
       '<p style="margin:6px 0 0"><span data-en="EIIN:">ইআইআইএন:</span> <span class="ph" data-en="108742">১০৮৭৪২</span> · <span data-en="College code:">কলেজ কোড:</span> <span class="ph" data-en="1186">১১৮৬</span></p></div>' +
       FOOT.map(col).join('') +
-      '<div><h2 data-en="Site">সাইট</h2><ul><li><a href="#" data-en="Accessibility statement">অ্যাক্সেসিবিলিটি বিবৃতি</a></li><li><a href="#" data-en="Privacy policy">গোপনীয়তা নীতি</a></li><li><a href="#" data-en="Sitemap">সাইটম্যাপ</a></li><li><a href="#" data-en="Feedback">মতামত</a></li></ul></div>' +
       '</div><div class="foot-bottom"><div class="wrap">' +
       '<span data-en="© 2026 Pallabi College. All rights reserved.">© ২০২৬ পল্লবী কলেজ। সর্বস্বত্ব সংরক্ষিত।</span>' +
       '<a href="images/CREDITS.md" data-en="Photo credits: Wikimedia Commons">ছবি কৃতজ্ঞতা: উইকিমিডিয়া কমন্স</a>' +
@@ -239,5 +247,6 @@
   if (ft) ft.outerHTML = footer();
   frame();
   controls();
+  if (pageId === 'search') { try { document.getElementById('q').value = new URLSearchParams(location.search).get('q') || ''; } catch (e) { /* old browser */ } }
   applyLang(store('pc-lang') === 'en' ? 'en' : 'bn');
 })();

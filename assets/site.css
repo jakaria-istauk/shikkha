@@ -23,6 +23,7 @@ html.hc .site-nav a,html.hc .site-nav button{color:#ff0}
 /* yellow (--red in high contrast) backgrounds need black text */
 html.hc .portal-link,html.hc .portal-link:hover,html.hc .ticker .label,html.hc .hero-card .deadline,html.hc .tag,html.hc .badge.red{color:#000}
 *{box-sizing:border-box}
+[hidden]{display:none !important}
 html{font-size:100%}
 body{margin:0;font-family:"Hind Siliguri",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
 img{max-width:100%;display:block}
@@ -244,7 +245,8 @@ html.hc aside h2{background:#000;color:#ff0;border-bottom:1px solid #fff}
 /* ---------- inner pages ---------- */
 .menu .sub a[aria-current="page"]{background:var(--green-tint);font-weight:600}
 .menu>li>button.has-current{background:var(--green-dark)}
-.page-head{background:var(--card);border-bottom:1px solid var(--line)}
+main.inner{padding-top:0}
+.page-head{background:var(--card);border-bottom:1px solid var(--line);margin-bottom:28px}
 .page-head .wrap{padding-block:18px 20px}
 .crumbs{font-size:.88rem;color:var(--muted)}
 .crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px}
@@ -253,6 +255,7 @@ html.hc aside h2{background:#000;color:#ff0;border-bottom:1px solid #fff}
 .page-head .lead{margin:6px 0 0;color:var(--muted);max-width:70ch}
 .page-grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px;align-items:start}
 .page-grid.full{grid-template-columns:minmax(0,1fr)}
+.page-body{min-width:0}
 .side-nav{position:sticky;top:64px}
 .side-nav h2{font-size:1rem;margin:0;background:var(--green);color:#fff;padding:10px 16px;border-radius:var(--radius) var(--radius) 0 0}
 html.hc .side-nav h2{background:#000;color:#ff0;border-bottom:1px solid #fff}
@@ -350,7 +353,7 @@ html.hc .err-summary,html.hc .thanks{background:#000;color:#fff}
 .btn-outline{border-color:var(--green);color:var(--green);background:var(--card)}
 .btn-outline:hover{background:var(--green-tint)}
 
-@media (max-width:1000px){.page-grid{grid-template-columns:1fr}.side-nav{position:static}}
+@media (max-width:1000px){.page-grid{grid-template-columns:minmax(0,1fr)}.side-nav{position:static}}
 @media (max-width:760px){
   .page-head h1{font-size:1.5rem}
   .grid-2,.grid-3,.form .row{grid-template-columns:1fr}
