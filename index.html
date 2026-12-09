@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পল্লবী কলেজ | Pallabi College</title>
+<meta name="description" content="পল্লবী কলেজের অফিসিয়াল ওয়েবসাইটের প্রোটোটাইপ (Prototype)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#006a4e;       /* primary, 7.0:1 on white */
+  --green-dark:#004d38;
+  --green-tint:#e8f3ef;
+  --red:#c8102e;         /* accent, 5.9:1 on white */
+  --ink:#1b2420;
+  --muted:#4a5651;       /* 7.4:1 on white */
+  --line:#d5ddd9;
+  --bg:#f5f7f6;
+  --card:#ffffff;
+  --focus:#ffbf47;
+  --radius:10px;
+  --shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);
+}
+html.hc{
+  --green:#ffff00; --green-dark:#000; --green-tint:#000; --red:#ffff00;
+  --ink:#ffffff; --muted:#ffffff; --line:#ffffff; --bg:#000; --card:#000; --focus:#00ffff;
+}
+html.hc .hero{background:#000 !important}
+html.hc .btn-primary,html.hc .site-nav,html.hc .topbar,html.hc .site-footer{background:#000 !important;color:#ff0 !important;border:1px solid #fff}
+html.hc .site-nav a,html.hc .site-nav button{color:#ff0}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;font-family:"Hind Siliguri",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+img{max-width:100%;display:block}
+a{color:var(--green)}
+a:hover{color:var(--green-dark)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-60px;background:var(--focus);color:#000;padding:8px 14px;border-radius:6px;z-index:100;font-weight:600}
+.skip:focus{top:8px}
+/* .ph marks sample data; add class "show-ph" on <html> to highlight it */
+html.show-ph .ph{background:#fff3c4;color:#5a4500;border-radius:3px;padding:0 3px}
+
+/* prototype banner */
+.proto{background:#fff3c4;color:#5a4500;font-size:.85rem;text-align:center;padding:4px 16px}
+
+/* utility bar */
+.topbar{background:var(--green-dark);color:#fff;font-size:.875rem}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;min-height:40px;padding-block:4px}
+.topbar a{color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tools button{font:inherit;font-size:.85rem;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:2px 9px;cursor:pointer;min-height:30px}
+.tools button[aria-pressed="true"]{background:#fff;color:var(--green-dark)}
+.tools .sep{width:1px;height:18px;background:rgba(255,255,255,.35)}
+.portal-link{color:#fff;font-weight:600;font-size:.85rem;background:var(--red);border-radius:6px;padding:3px 10px;text-decoration:none}
+.portal-link:hover{color:#fff;filter:brightness(1.1)}
+
+/* header */
+.masthead{background:var(--card);border-bottom:1px solid var(--line)}
+.masthead .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-block:16px;flex-wrap:wrap}
+.brand{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink)}
+.logo{width:72px;height:72px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--green);color:#fff;font-weight:700;font-size:1.6rem;border:4px solid var(--green-tint)}
+.brand h1{margin:0;font-size:1.75rem;line-height:1.2;color:var(--green)}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+.search{display:flex;min-width:0;flex:0 1 320px}
+.search input{flex:1;min-width:0;font:inherit;padding:8px 12px;border:1px solid var(--line);border-right:0;border-radius:8px 0 0 8px;background:var(--card);color:var(--ink)}
+.search button{font:inherit;border:0;background:var(--green);color:#fff;padding:0 14px;border-radius:0 8px 8px 0;cursor:pointer}
+
+/* nav */
+.site-nav{background:var(--green);position:sticky;top:0;z-index:20}
+.site-nav .wrap{display:flex;align-items:center}
+.menu-toggle{display:none;font:inherit;background:transparent;color:#fff;border:0;padding:12px 0;cursor:pointer;font-weight:600}
+.menu{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap}
+.menu>li{position:relative}
+.menu>li>a,.menu>li>button{display:block;font:inherit;font-weight:500;color:#fff;text-decoration:none;background:transparent;border:0;padding:12px 14px;cursor:pointer}
+.menu>li>a:hover,.menu>li>button:hover,.menu>li>a[aria-current="page"]{background:var(--green-dark);color:#fff}
+.menu button::after{content:" ▾";font-size:.75em}
+.sub{list-style:none;margin:0;padding:6px 0;position:absolute;left:0;top:100%;min-width:220px;background:var(--card);border:1px solid var(--line);border-radius:0 0 8px 8px;box-shadow:var(--shadow);display:none}
+.sub.open{display:block}
+.sub a{display:block;padding:8px 16px;color:var(--ink);text-decoration:none}
+.sub a:hover{background:var(--green-tint)}
+
+/* ticker */
+.ticker{background:var(--card);border-bottom:1px solid var(--line)}
+.ticker .wrap{display:flex;align-items:stretch;gap:0}
+.ticker .label{background:var(--red);color:#fff;font-weight:600;padding:8px 14px;flex:none}
+.ticker .track{overflow:hidden;flex:1;display:flex;align-items:center}
+.ticker ul{list-style:none;margin:0;padding:0 16px;display:flex;gap:48px;white-space:nowrap;animation:scroll 40s linear infinite}
+.ticker.paused ul{animation-play-state:paused}
+.ticker a{color:var(--ink);text-decoration:none}
+.ticker a:hover{text-decoration:underline}
+.ticker .pause{font:inherit;font-size:.85rem;background:var(--card);border:0;border-left:1px solid var(--line);padding:0 14px;cursor:pointer;color:var(--ink)}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker ul{animation:none}}
+
+/* hero */
+.hero{position:relative;color:#fff;background:#004d38 url(images/campus.jpg) center 35%/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,45,33,.92) 0%,rgba(0,77,56,.78) 45%,rgba(0,77,56,.25) 100%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.3fr 1fr;gap:32px;padding-block:72px;align-items:center}
+.hero h2{font-size:2.3rem;line-height:1.25;margin:0 0 12px}
+.hero p{margin:0 0 20px;max-width:56ch;opacity:.95}
+.hero-card{background:rgba(255,255,255,.96);color:var(--ink);border-radius:var(--radius);padding:18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.hero-card h3{margin:0 0 8px;font-size:1.05rem;color:var(--green)}
+.hero-card ol{margin:0;padding-left:20px}
+.hero-card li{margin-bottom:6px}
+.hero-card .deadline{display:inline-block;margin-top:8px;background:var(--red);color:#fff;border-radius:6px;padding:2px 10px;font-size:.9rem;font-weight:600}
+html.hc .hero::before{background:#000}
+html.hc .hero-card{background:#000;color:#fff;border:1px solid #fff}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;list-style:none;margin:0;padding:0}
+.gallery figure{margin:0;position:relative;border-radius:8px;overflow:hidden;aspect-ratio:1}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.gallery figure:hover img{transform:scale(1.05)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:.88rem}
+@media (prefers-reduced-motion:reduce){.gallery img{transition:none}}
+.btn{display:inline-block;font:inherit;font-weight:600;text-decoration:none;border-radius:8px;padding:10px 18px;border:2px solid transparent;cursor:pointer}
+.btn-light{background:#fff;color:var(--green-dark)}
+.btn-ghost{border-color:#fff;color:#fff;margin-left:8px}
+.btn-ghost:hover{background:rgba(255,255,255,.12);color:#fff}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-dark);color:#fff}
+
+/* layout */
+main{padding-block:32px}
+.grid-main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px}
+section{margin-bottom:32px}
+.sec-title{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid var(--green);margin-bottom:16px}
+.sec-title h2{margin:0;padding:4px 0;font-size:1.35rem;color:var(--green)}
+.sec-title a{font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+/* service tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;list-style:none;margin:0;padding:0}
+.tiles a{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:18px 10px;text-decoration:none;color:var(--ink);height:100%}
+.tiles a:hover{border-color:var(--green);background:var(--green-tint)}
+.tiles .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--green-tint);color:var(--green)}
+.tiles svg{width:26px;height:26px}
+.tiles span{font-weight:600;font-size:.95rem;line-height:1.3}
+
+/* notices */
+.notices{list-style:none;margin:0;padding:0}
+.notices li{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.notices li:last-child{border-bottom:0}
+.date{text-align:center;background:var(--green-tint);color:var(--green-dark);border-radius:8px;padding:4px 0;line-height:1.15}
+.date b{display:block;font-size:1.35rem}
+.date small{font-size:.75rem}
+.notices a.t{color:var(--ink);text-decoration:none;font-weight:500}
+.notices a.t:hover{color:var(--green);text-decoration:underline}
+.tag{font-size:.75rem;font-weight:600;border-radius:4px;padding:1px 7px;background:var(--red);color:#fff;margin-left:6px;vertical-align:middle}
+.dl{font-size:.8rem;white-space:nowrap;border:1px solid var(--line);border-radius:6px;padding:3px 9px;text-decoration:none;color:var(--ink)}
+.dl:hover{border-color:var(--green);color:var(--green)}
+
+/* principal */
+.principal{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:20px}
+.avatar{aspect-ratio:3/4;border-radius:8px;background:var(--green-tint);border:2px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-size:.85rem;text-align:center;padding:8px}
+.principal blockquote{margin:0 0 10px;color:var(--ink)}
+.principal cite{font-style:normal;font-weight:600;color:var(--green)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;list-style:none;margin:0;padding:0}
+.stats li{padding:16px;text-align:center}
+.stats b{display:block;font-size:1.8rem;color:var(--green);line-height:1.2}
+.stats span{color:var(--muted);font-size:.9rem}
+
+/* programs */
+.programs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.programs article{padding:18px;border-top:4px solid var(--green)}
+.programs h3{margin:0 0 6px;font-size:1.1rem}
+.programs p{margin:0 0 10px;color:var(--muted);font-size:.92rem}
+.programs ul{margin:0;padding-left:18px;font-size:.92rem}
+
+/* events */
+.events{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.events article{overflow:hidden}
+.events img{aspect-ratio:16/9;width:100%;object-fit:cover}
+.events .body{padding:14px}
+.events h3{margin:0 0 4px;font-size:1rem;line-height:1.4}
+.events time{color:var(--muted);font-size:.85rem}
+
+/* sidebar */
+aside .card{margin-bottom:20px}
+aside h2{margin:0;font-size:1.05rem;background:var(--green);color:#fff;padding:10px 16px;border-radius:var(--radius) var(--radius) 0 0}
+html.hc aside h2{background:#000;color:#ff0;border-bottom:1px solid #fff}
+.side-body{padding:14px 16px}
+.links{list-style:none;margin:0;padding:0}
+.links li{border-bottom:1px solid var(--line)}
+.links li:last-child{border-bottom:0}
+.links a{display:block;padding:8px 0;text-decoration:none}
+.links a::before{content:"› ";color:var(--red);font-weight:700}
+.links a:hover{text-decoration:underline}
+.officer dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.92rem}
+.officer dt{color:var(--muted)}
+.officer dd{margin:0}
+.hotline{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 16px}
+.hotline a{display:block;text-align:center;border:1px solid var(--line);border-radius:8px;padding:8px;text-decoration:none;color:var(--ink)}
+.hotline b{display:block;font-size:1.4rem;color:var(--red);line-height:1.2}
+.hotline small{color:var(--muted)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.contact .card{padding:18px}
+.map{min-height:240px;padding:0 !important;overflow:hidden;display:flex;flex-direction:column}
+.map svg{width:100%;flex:1;min-height:200px;display:block}
+.map small{padding:6px 12px;color:var(--muted)}
+
+/* footer */
+.site-footer{background:#0f2a22;color:#d9e6e1;font-size:.92rem;margin-top:16px}
+.site-footer a{color:#fff}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px;padding-block:32px}
+.site-footer h2{font-size:1rem;color:#fff;margin:0 0 10px}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin-bottom:6px}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.15)}
+.foot-bottom .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;padding-block:14px;font-size:.85rem}
+
+/* responsive */
+@media (max-width:1000px){
+  .grid-main{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr;padding-block:32px}
+  .hero h2{font-size:1.6rem}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .hero .wrap{padding-block:40px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .programs,.events,.contact{grid-template-columns:1fr}
+  .brand h1{font-size:1.4rem}
+  .logo{width:56px;height:56px;font-size:1.2rem}
+  .search{flex:1 1 100%}
+  .menu-toggle{display:block}
+  .menu{display:none;flex-direction:column;width:100%;padding-bottom:8px}
+  .menu.open{display:flex}
+  .site-nav .wrap{flex-direction:column;align-items:stretch}
+  .sub{position:static;box-shadow:none;border:0;border-radius:6px;margin:0 8px 6px}
+  .principal{grid-template-columns:1fr}
+  .avatar{max-width:150px}
+  .notices li{grid-template-columns:60px 1fr}
+  .notices .dl{grid-column:2;justify-self:start}
+  .btn-ghost{margin:10px 0 0}
+}
+@media (max-width:480px){
+  .foot-grid{grid-template-columns:1fr}
+}
+@media print{
+  .proto,.topbar,.site-nav,.ticker,.search,aside,.hero .btn{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to main content">মূল বিষয়বস্তুতে যান</a>
+
+<div class="proto" role="note" data-en="Prototype with sample data and stock photos — not the official website.">প্রোটোটাইপ — নমুনা তথ্য ও স্টক ছবি ব্যবহৃত; এটি অফিসিয়াল ওয়েবসাইট নয়।</div>
+
+<!-- Utility bar: date, accessibility tools, language -->
+<div class="topbar">
+  <div class="wrap">
+    <div><span data-en="Today:">আজ:</span> <time id="today"></time></div>
+    <div class="tools" role="group" aria-label="অ্যাক্সেসিবিলিটি সরঞ্জাম" data-en-label="Accessibility tools">
+      <button type="button" data-size="-1" aria-label="লেখা ছোট করুন" data-en-label="Decrease text size">অ-</button>
+      <button type="button" data-size="0" aria-label="স্বাভাবিক লেখা" data-en-label="Default text size">অ</button>
+      <button type="button" data-size="1" aria-label="লেখা বড় করুন" data-en-label="Increase text size">অ+</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" id="contrast" aria-pressed="false" data-en="High contrast">উচ্চ কনট্রাস্ট</button>
+      <span class="sep" aria-hidden="true"></span>
+      <a href="portal/login.html" class="portal-link" data-en="Staff &amp; student portal">পোর্টাল লগইন</a>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" id="lang" lang="en" aria-label="Switch to English">English</button>
+    </div>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <div class="logo" aria-hidden="true">প</div>
+      <div>
+        <h1 data-en="Pallabi College">পল্লবী কলেজ</h1>
+        <p><span data-en="Pallabi, Mirpur, Dhaka-1216">পল্লবী, মিরপুর, ঢাকা-১২১৬</span> · <span data-en="EIIN:">ইআইআইএন:</span> <span class="ph" data-en="108742">১০৮৭৪২</span> · <span data-en="Est.">স্থাপিত:</span> <span class="ph" data-en="1995">১৯৯৫</span></p>
+      </div>
+    </a>
+    <form class="search" role="search" action="#" onsubmit="return false">
+      <label for="q" class="sr-only" data-en="Search the site">সাইটে খুঁজুন</label>
+      <input id="q" type="search" placeholder="খুঁজুন…" data-en-ph="Search…">
+      <button type="submit" data-en="Search">খুঁজুন</button>
+    </form>
+  </div>
+</header>
+
+<nav class="site-nav" aria-label="প্রধান মেনু" data-en-label="Main menu">
+  <div class="wrap">
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu" data-en="☰ Menu">☰ মেনু</button>
+    <ul class="menu" id="menu">
+      <li><a href="#" aria-current="page" data-en="Home">প্রথম পাতা</a></li>
+      <li><button type="button" aria-expanded="false" aria-controls="m-about" data-en="About">কলেজ সম্পর্কে</button>
+        <ul class="sub" id="m-about">
+          <li><a href="#" data-en="History">ইতিহাস</a></li>
+          <li><a href="#principal" data-en="Principal's message">অধ্যক্ষের বাণী</a></li>
+          <li><a href="#" data-en="Governing body">গভর্নিং বডি</a></li>
+          <li><a href="#" data-en="Former principals">সাবেক অধ্যক্ষগণ</a></li>
+          <li><a href="#" data-en="Infrastructure">অবকাঠামো</a></li>
+        </ul></li>
+      <li><button type="button" aria-expanded="false" aria-controls="m-acad" data-en="Academic">একাডেমিক</button>
+        <ul class="sub" id="m-acad">
+          <li><a href="#programs" data-en="Departments & programs">বিভাগ ও প্রোগ্রাম</a></li>
+          <li><a href="#" data-en="Teachers">শিক্ষকমণ্ডলী</a></li>
+          <li><a href="#" data-en="Office staff">কর্মকর্তা-কর্মচারী</a></li>
+          <li><a href="#" data-en="Class routine">ক্লাস রুটিন</a></li>
+          <li><a href="#" data-en="Academic calendar">একাডেমিক ক্যালেন্ডার</a></li>
+          <li><a href="#" data-en="Syllabus">সিলেবাস</a></li>
+        </ul></li>
+      <li><a href="#" data-en="Admission">ভর্তি</a></li>
+      <li><a href="#notices" data-en="Notices">নোটিশ</a></li>
+      <li><a href="#" data-en="Results">ফলাফল</a></li>
+      <li><button type="button" aria-expanded="false" aria-controls="m-gov" data-en="Governance">সুশাসন</button>
+        <ul class="sub" id="m-gov">
+          <li><a href="#" data-en="Citizen charter">সেবা প্রদান প্রতিশ্রুতি</a></li>
+          <li><a href="#rti" data-en="Right to information">তথ্য অধিকার</a></li>
+          <li><a href="#rti" data-en="Grievance redress (GRS)">অভিযোগ প্রতিকার (জিআরএস)</a></li>
+          <li><a href="#" data-en="Annual performance agreement">বার্ষিক কর্মসম্পাদন চুক্তি</a></li>
+          <li><a href="#" data-en="Integrity strategy">শুদ্ধাচার কৌশল</a></li>
+        </ul></li>
+      <li><a href="#" data-en="Gallery">গ্যালারি</a></li>
+      <li><a href="#contact" data-en="Contact">যোগাযোগ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Breaking notice ticker with pause (WCAG 2.2.2) -->
+<div class="ticker" id="ticker">
+  <div class="wrap">
+    <div class="label" data-en="Latest">সর্বশেষ</div>
+    <div class="track">
+      <ul aria-live="off">
+        <li><a href="#notices" data-en="College closed on 16 December for Victory Day">মহান বিজয় দিবস উপলক্ষে ১৬ ডিসেম্বর কলেজ বন্ধ থাকবে</a></li>
+        <li><a href="#notices" data-en="HSC test exam 2027 schedule published">এইচএসসি টেস্ট পরীক্ষা ২০২৭-এর সময়সূচি প্রকাশ</a></li>
+        <li><a href="#notices" data-en="Class XI admission circular, session 2026-27">একাদশ শ্রেণিতে ভর্তি বিজ্ঞপ্তি, শিক্ষাবর্ষ ২০২৬-২৭</a></li>
+        <li aria-hidden="true"><a href="#notices" tabindex="-1" data-en="College closed on 16 December for Victory Day">মহান বিজয় দিবস উপলক্ষে ১৬ ডিসেম্বর কলেজ বন্ধ থাকবে</a></li>
+        <li aria-hidden="true"><a href="#notices" tabindex="-1" data-en="HSC test exam 2027 schedule published">এইচএসসি টেস্ট পরীক্ষা ২০২৭-এর সময়সূচি প্রকাশ</a></li>
+        <li aria-hidden="true"><a href="#notices" tabindex="-1" data-en="Class XI admission circular, session 2026-27">একাদশ শ্রেণিতে ভর্তি বিজ্ঞপ্তি, শিক্ষাবর্ষ ২০২৬-২৭</a></li>
+      </ul>
+    </div>
+    <button class="pause" type="button" id="pause" aria-pressed="false" data-en="Pause">থামান</button>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h2 data-en="Quality education, good citizenship">মানসম্মত শিক্ষা, সুনাগরিক গঠন</h2>
+      <p data-en="Higher secondary and degree level education under the Board of Intermediate and Secondary Education, Dhaka and the National University.">ঢাকা মাধ্যমিক ও উচ্চ মাধ্যমিক শিক্ষা বোর্ড এবং জাতীয় বিশ্ববিদ্যালয়ের অধীনে উচ্চ মাধ্যমিক ও স্নাতক পর্যায়ের শিক্ষা।</p>
+      <a class="btn btn-light" href="#" data-en="Admission information">ভর্তি তথ্য</a>
+      <a class="btn btn-ghost" href="#notices" data-en="All notices">সকল নোটিশ</a>
+    </div>
+    <div class="hero-card" role="region" aria-labelledby="h-adm">
+      <h3 id="h-adm" data-en="Class XI admission 2026-27">একাদশ শ্রেণিতে ভর্তি ২০২৬-২৭</h3>
+      <ol>
+        <li data-en="Apply online at xiclassadmission.gov.bd">xiclassadmission.gov.bd-এ অনলাইনে আবেদন</li>
+        <li data-en="Check merit list and confirm admission">মেধাতালিকা দেখে ভর্তি নিশ্চিত করুন</li>
+        <li data-en="Submit documents at the college office">কলেজ অফিসে কাগজপত্র জমা দিন</li>
+      </ol>
+      <span class="deadline" data-en="Seats: Science 300 · Humanities 200 · Business 250">আসন: বিজ্ঞান ৩০০ · মানবিক ২০০ · ব্যবসায় ২৫০</span>
+    </div>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+  <div class="wrap grid-main">
+    <div>
+      <!-- e-services -->
+      <section aria-labelledby="h-services">
+        <div class="sec-title"><h2 id="h-services" data-en="Services">সেবাসমূহ</h2></div>
+        <ul class="tiles">
+          <li><a class="card" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span><span data-en="Online admission">অনলাইন ভর্তি</span></a></li>
+          <li><a class="card" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span data-en="Results">ফলাফল</span></a></li>
+          <li><a class="card" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><span data-en="Academic calendar">একাডেমিক ক্যালেন্ডার</span></a></li>
+          <li><a class="card" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span data-en="Class routine">ক্লাস রুটিন</span></a></li>
+          <li><a class="card" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><span data-en="Fee payment">ফি পরিশোধ</span></a></li>
+          <li><a class="card" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/></svg></span><span data-en="Download forms">ফরম ডাউনলোড</span></a></li>
+          <li><a class="card" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 15c3 0 5.5 1.7 5.5 4.5"/></svg></span><span data-en="Teachers">শিক্ষকমণ্ডলী</span></a></li>
+          <li><a class="card" href="#rti"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span data-en="Complaint (GRS)">অভিযোগ (জিআরএস)</span></a></li>
+        </ul>
+      </section>
+
+      <!-- notice board -->
+      <section id="notices" aria-labelledby="h-notices">
+        <div class="sec-title"><h2 id="h-notices" data-en="Notice board">নোটিশ বোর্ড</h2><a href="#" data-en="All notices →">সকল নোটিশ →</a></div>
+        <ul class="notices card">
+          <li><div class="date"><b data-en="08">০৮</b><small data-en="Dec 2026">ডিসে ২০২৬</small></div>
+            <div><a class="t" href="#" data-en="College closed on 16 December for Victory Day">মহান বিজয় দিবস উপলক্ষে ১৬ ডিসেম্বর কলেজ বন্ধ থাকবে</a><span class="tag" data-en="New">নতুন</span></div>
+            <a class="dl" href="#" data-en="PDF (120 KB)">পিডিএফ (১২০ কেবি)</a></li>
+          <li><div class="date"><b data-en="05">০৫</b><small data-en="Dec 2026">ডিসে ২০২৬</small></div>
+            <div><a class="t" href="#" data-en="HSC test exam 2027 schedule">এইচএসসি টেস্ট পরীক্ষা ২০২৭-এর সময়সূচি</a><span class="tag" data-en="New">নতুন</span></div>
+            <a class="dl" href="#" data-en="PDF (240 KB)">পিডিএফ (২৪০ কেবি)</a></li>
+          <li><div class="date"><b data-en="28">২৮</b><small data-en="Nov 2026">নভে ২০২৬</small></div>
+            <div><a class="t" href="#" data-en="Annual sports competition 2026: registration">বার্ষিক ক্রীড়া প্রতিযোগিতা ২০২৬: নাম নিবন্ধন</a></div>
+            <a class="dl" href="#" data-en="PDF (90 KB)">পিডিএফ (৯০ কেবি)</a></li>
+          <li><div class="date"><b data-en="20">২০</b><small data-en="Nov 2026">নভে ২০২৬</small></div>
+            <div><a class="t" href="#" data-en="Degree (pass) 2nd year form fill-up notice">ডিগ্রি (পাস) ২য় বর্ষ ফরম পূরণ বিজ্ঞপ্তি</a></div>
+            <a class="dl" href="#" data-en="PDF (150 KB)">পিডিএফ (১৫০ কেবি)</a></li>
+          <li><div class="date"><b data-en="12">১২</b><small data-en="Nov 2026">নভে ২০২৬</small></div>
+            <div><a class="t" href="#" data-en="Half-yearly exam results, Class XI">একাদশ শ্রেণির অর্ধবার্ষিক পরীক্ষার ফলাফল</a></div>
+            <a class="dl" href="#" data-en="PDF (310 KB)">পিডিএফ (৩১০ কেবি)</a></li>
+        </ul>
+      </section>
+
+      <!-- principal -->
+      <section id="principal" aria-labelledby="h-principal">
+        <div class="sec-title"><h2 id="h-principal" data-en="Message from the Principal">অধ্যক্ষের বাণী</h2></div>
+        <div class="card principal">
+          <div class="avatar" style="padding:0;border:0;overflow:hidden"><svg viewBox="0 0 150 200" role="img" aria-label="অধ্যক্ষের প্রতিকৃতি (চিত্রণ)" data-en-label="Principal portrait (illustration)" style="width:100%;height:100%"><rect width="150" height="200" fill="#dcebe5"/><circle cx="75" cy="78" r="34" fill="#6b8f80"/><path d="M15 200c0-42 27-68 60-68s60 26 60 68z" fill="#006a4e"/><path d="M62 132l13 26 13-26z" fill="#fff"/></svg></div>
+          <div>
+            <blockquote><p data-en="Our aim is to build students into skilled, ethical and patriotic citizens. Together with teachers, guardians and the community, we are committed to quality education and a safe campus.">শিক্ষার্থীদের দক্ষ, নৈতিক ও দেশপ্রেমিক নাগরিক হিসেবে গড়ে তোলাই আমাদের লক্ষ্য। শিক্ষক, অভিভাবক ও সমাজের সম্মিলিত প্রচেষ্টায় আমরা মানসম্মত শিক্ষা ও নিরাপদ ক্যাম্পাস নিশ্চিত করতে প্রতিশ্রুতিবদ্ধ।</p></blockquote>
+            <cite><span class="ph" data-en="Prof. Md. Abdul Karim">প্রফেসর মোঃ আব্দুল করিম</span></cite><br>
+            <span style="color:var(--muted)" data-en="Principal, Pallabi College">অধ্যক্ষ, পল্লবী কলেজ</span><br>
+            <a href="#" data-en="Read full message →">পূর্ণ বাণী পড়ুন →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- stats -->
+      <section aria-labelledby="h-stats">
+        <div class="sec-title"><h2 id="h-stats" data-en="At a glance">এক নজরে</h2></div>
+        <ul class="stats">
+          <li class="card"><b class="ph" data-en="2,500+">২,৫০০+</b><span data-en="Students">শিক্ষার্থী</span></li>
+          <li class="card"><b class="ph" data-en="80+">৮০+</b><span data-en="Teachers">শিক্ষক</span></li>
+          <li class="card"><b class="ph" data-en="12">১২</b><span data-en="Departments">বিভাগ</span></li>
+          <li class="card"><b class="ph" data-en="95%">৯৫%</b><span data-en="HSC pass rate 2026">এইচএসসি পাসের হার ২০২৬</span></li>
+        </ul>
+      </section>
+
+      <!-- programs -->
+      <section id="programs" aria-labelledby="h-programs">
+        <div class="sec-title"><h2 id="h-programs" data-en="Academic programs">একাডেমিক প্রোগ্রাম</h2><a href="#" data-en="Details →">বিস্তারিত →</a></div>
+        <div class="programs">
+          <article class="card"><h3 data-en="Higher Secondary (HSC)">উচ্চ মাধ্যমিক (এইচএসসি)</h3><p data-en="Board of Intermediate and Secondary Education, Dhaka">মাধ্যমিক ও উচ্চ মাধ্যমিক শিক্ষা বোর্ড, ঢাকা</p>
+            <ul><li data-en="Science">বিজ্ঞান</li><li data-en="Humanities">মানবিক</li><li data-en="Business Studies">ব্যবসায় শিক্ষা</li></ul></article>
+          <article class="card"><h3 data-en="Degree (Pass)">ডিগ্রি (পাস)</h3><p data-en="National University, Gazipur">জাতীয় বিশ্ববিদ্যালয়, গাজীপুর</p>
+            <ul><li data-en="BA">বিএ</li><li data-en="BSS">বিএসএস</li><li data-en="BBS">বিবিএস</li><li data-en="BSc">বিএসসি</li></ul></article>
+          <article class="card"><h3 data-en="Honours">অনার্স</h3><p data-en="National University, Gazipur">জাতীয় বিশ্ববিদ্যালয়, গাজীপুর</p>
+            <ul><li data-en="Bangla">বাংলা</li><li data-en="Accounting">হিসাববিজ্ঞান</li><li data-en="Management">ব্যবস্থাপনা</li><li data-en="Political Science">রাষ্ট্রবিজ্ঞান</li></ul></article>
+        </div>
+      </section>
+
+      <!-- events -->
+      <section aria-labelledby="h-events">
+        <div class="sec-title"><h2 id="h-events" data-en="News & events">সংবাদ ও অনুষ্ঠান</h2><a href="#" data-en="Gallery →">গ্যালারি →</a></div>
+        <div class="events">
+          <article class="card"><img src="images/victory-day.jpg" alt="আলোকসজ্জিত কলেজ ভবন" data-en-alt="College building lit up at night" loading="lazy"><div class="body"><h3><a href="#" data-en="Victory Day 2025 celebrated with lighting">আলোকসজ্জায় মহান বিজয় দিবস ২০২৫ উদযাপিত</a></h3><time datetime="2025-12-16" data-en="16 Dec 2025">১৬ ডিসেম্বর ২০২৫</time></div></article>
+          <article class="card"><img src="images/sciencefair.jpg" alt="বিজ্ঞান মেলায় নিজেদের প্রকল্প দেখাচ্ছে শিক্ষার্থীরা" data-en-alt="Students presenting their projects at the science fair" loading="lazy"><div class="body"><h3><a href="#" data-en="Science fair 2026 held">বিজ্ঞান মেলা ২০২৬ অনুষ্ঠিত</a></h3><time datetime="2026-10-22" data-en="22 Oct 2026">২২ অক্টোবর ২০২৬</time></div></article>
+          <article class="card"><img src="images/festival.jpg" alt="নবীনবরণ অনুষ্ঠানে রঙিন ধোঁয়ার মাঝে শিক্ষার্থীরা" data-en-alt="Students at the freshers' celebration with coloured smoke" loading="lazy"><div class="body"><h3><a href="#" data-en="Freshers' reception for new students">নবীন শিক্ষার্থীদের বরণ উৎসব</a></h3><time datetime="2026-08-03" data-en="3 Aug 2026">৩ আগস্ট ২০২৬</time></div></article>
+        </div>
+      </section>
+
+      <!-- gallery -->
+      <section aria-labelledby="h-gallery">
+        <div class="sec-title"><h2 id="h-gallery" data-en="Campus life">ক্যাম্পাস জীবন</h2><a href="#" data-en="Photo gallery →">ফটো গ্যালারি →</a></div>
+        <ul class="gallery">
+          <li><figure><img src="images/classroom.jpg" alt="মাল্টিমিডিয়া ক্লাসরুমে পাঠদান" data-en-alt="Lesson in a multimedia classroom" loading="lazy"><figcaption data-en="Multimedia classroom">মাল্টিমিডিয়া ক্লাসরুম</figcaption></figure></li>
+          <li><figure><img src="images/lab.jpg" alt="রসায়ন গবেষণাগার" data-en-alt="Chemistry laboratory" loading="lazy"><figcaption data-en="Science lab">বিজ্ঞান গবেষণাগার</figcaption></figure></li>
+          <li><figure><img src="images/library.jpg" alt="কেন্দ্রীয় গ্রন্থাগারের পাঠকক্ষ" data-en-alt="Central library reading room" loading="lazy"><figcaption data-en="Central library">কেন্দ্রীয় গ্রন্থাগার</figcaption></figure></li>
+          <li><figure><img src="images/campus.jpg" alt="কলেজ ক্যাম্পাস ও খেলার মাঠ" data-en-alt="College campus and playground" loading="lazy"><figcaption data-en="Campus &amp; playground">ক্যাম্পাস ও খেলার মাঠ</figcaption></figure></li>
+        </ul>
+      </section>
+
+      <!-- contact -->
+      <section id="contact" aria-labelledby="h-contact">
+        <div class="sec-title"><h2 id="h-contact" data-en="Contact">যোগাযোগ</h2></div>
+        <div class="contact">
+          <address class="card" style="font-style:normal">
+            <strong data-en="Pallabi College">পল্লবী কলেজ</strong><br>
+            <span class="ph" data-en="Road 7, Section 12, Pallabi, Mirpur, Dhaka-1216">রোড ৭, সেকশন ১২, পল্লবী, মিরপুর, ঢাকা-১২১৬</span><br>
+            <span data-en="Phone:">ফোন:</span> <a class="ph" href="tel:+8801700000111" data-en="01700-000111">০১৭০০-০০০১১১</a><br>
+            <span data-en="Email:">ইমেইল:</span> <a class="ph" href="mailto:info@pallabicollege.edu.bd">info@pallabicollege.edu.bd</a><br>
+            <span data-en="Office hours: Sat–Thu, 9:00 am – 4:00 pm">অফিস সময়: শনি–বৃহস্পতি, সকাল ৯টা – বিকাল ৪টা</span>
+          </address>
+          <div class="card map">
+            <svg viewBox="0 0 400 220" role="img" aria-label="অবস্থান: রোড ৭, সেকশন ১২, পল্লবী, মিরপুর" data-en-label="Location: Road 7, Section 12, Pallabi, Mirpur" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="220" fill="#eef3f0"/>
+              <rect x="20" y="20" width="110" height="70" rx="4" fill="#d7e8de"/><rect x="250" y="130" width="120" height="70" rx="4" fill="#d7e8de"/>
+              <path d="M0 110H400M200 0V220M0 40L400 190" stroke="#fff" stroke-width="14"/>
+              <path d="M0 110H400M200 0V220" stroke="#f3d38a" stroke-width="6"/>
+              <path d="M90 0V220M310 0V220M0 170H400" stroke="#fff" stroke-width="7"/>
+              <text x="210" y="16" font-size="11" fill="#55625c">Pallabi Rd</text><text x="8" y="104" font-size="11" fill="#55625c">Road 7</text><text x="30" y="60" font-size="11" fill="#3d6b55">Park</text><text x="262" y="168" font-size="11" fill="#3d6b55">Playground</text>
+              <g transform="translate(232 82)"><path d="M0 0c-12 0-20 9-20 19 0 14 20 33 20 33s20-19 20-33C20 9 12 0 0 0z" fill="#c8102e"/><circle cy="19" r="7" fill="#fff"/></g>
+              <rect x="256" y="78" width="118" height="26" rx="6" fill="#fff" stroke="#dfe5e2"/><text x="315" y="95" font-size="12" font-weight="700" fill="#006a4e" text-anchor="middle">Pallabi College</text>
+            </svg>
+            <small><a href="https://www.openstreetmap.org/#map=16/23.8250/90.3650" data-en="OpenStreetMap">ওপেনস্ট্রিটম্যাপ</a> · <a href="https://maps.google.com/?q=Pallabi,+Mirpur,+Dhaka" data-en="Google Maps">গুগল ম্যাপস</a> <span data-en="(sample location)">(নমুনা অবস্থান)</span></small>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- sidebar -->
+    <aside aria-label="পার্শ্ব তথ্য" data-en-label="Side information">
+      <div class="card" id="rti">
+        <h2 data-en="Information officer (RTI)">দায়িত্বপ্রাপ্ত তথ্য কর্মকর্তা</h2>
+        <div class="side-body officer">
+          <dl>
+            <dt data-en="Name">নাম</dt><dd class="ph" data-en="Mst. Nasrin Akter">মোছাঃ নাসরিন আক্তার</dd>
+            <dt data-en="Title">পদবি</dt><dd class="ph" data-en="Assistant Professor, Bangla">সহকারী অধ্যাপক, বাংলা</dd>
+            <dt data-en="Phone">ফোন</dt><dd class="ph" data-en="01700-000222">০১৭০০-০০০২২২</dd>
+            <dt data-en="Email">ইমেইল</dt><dd class="ph">rti@pallabicollege.edu.bd</dd>
+          </dl>
+          <p style="margin:10px 0 0"><a href="#" data-en="RTI application form →">তথ্য প্রাপ্তির আবেদন ফরম →</a></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-en="Grievance redress (GRS)">অভিযোগ প্রতিকার ব্যবস্থা</h2>
+        <div class="side-body officer">
+          <dl>
+            <dt data-en="Focal point">অনিক কর্মকর্তা</dt><dd class="ph" data-en="Md. Rafiqul Islam">মোঃ রফিকুল ইসলাম</dd>
+            <dt data-en="Phone">ফোন</dt><dd class="ph" data-en="01700-000333">০১৭০০-০০০৩৩৩</dd>
+          </dl>
+          <p style="margin:10px 0 0"><a href="https://www.grs.gov.bd" data-en="Submit online at grs.gov.bd →">grs.gov.bd-এ অনলাইনে অভিযোগ →</a></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-en="Important links">গুরুত্বপূর্ণ লিংক</h2>
+        <div class="side-body">
+          <ul class="links">
+            <li><a href="https://moedu.gov.bd" data-en="Ministry of Education">শিক্ষা মন্ত্রণালয়</a></li>
+            <li><a href="https://dshe.gov.bd" data-en="Directorate of Secondary & Higher Education">মাধ্যমিক ও উচ্চ শিক্ষা অধিদপ্তর</a></li>
+            <li><a href="https://dhakaeducationboard.gov.bd" data-en="Dhaka Education Board">ঢাকা শিক্ষা বোর্ড</a></li>
+            <li><a href="https://www.nu.ac.bd" data-en="National University">জাতীয় বিশ্ববিদ্যালয়</a></li>
+            <li><a href="https://www.banbeis.gov.bd" data-en="BANBEIS">ব্যানবেইস</a></li>
+            <li><a href="https://xiclassadmission.gov.bd" data-en="Class XI online admission">একাদশ শ্রেণিতে অনলাইন ভর্তি</a></li>
+            <li><a href="https://bangladesh.gov.bd" data-en="Bangladesh National Portal">বাংলাদেশ জাতীয় তথ্য বাতায়ন</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-en="Emergency hotlines">জরুরি হটলাইন</h2>
+        <div class="hotline">
+          <a href="tel:999"><b data-en="999">৯৯৯</b><small data-en="Emergency">জরুরি সেবা</small></a>
+          <a href="tel:333"><b data-en="333">৩৩৩</b><small data-en="Govt information">সরকারি তথ্য ও সেবা</small></a>
+          <a href="tel:109"><b data-en="109">১০৯</b><small data-en="Violence against women & children">নারী ও শিশু নির্যাতন প্রতিরোধ</small></a>
+          <a href="tel:1098"><b data-en="1098">১০৯৮</b><small data-en="Child helpline">শিশু সহায়তা</small></a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <h2 data-en="Pallabi College">পল্লবী কলেজ</h2>
+      <p style="margin:0" data-en="Pallabi, Mirpur, Dhaka-1216">পল্লবী, মিরপুর, ঢাকা-১২১৬</p>
+      <p style="margin:6px 0 0"><span data-en="EIIN:">ইআইআইএন:</span> <span class="ph" data-en="108742">১০৮৭৪২</span> · <span data-en="College code:">কলেজ কোড:</span> <span class="ph" data-en="1186">১১৮৬</span></p>
+    </div>
+    <div>
+      <h2 data-en="Quick links">দ্রুত লিংক</h2>
+      <ul><li><a href="#" data-en="Admission">ভর্তি</a></li><li><a href="#notices" data-en="Notices">নোটিশ</a></li><li><a href="#" data-en="Results">ফলাফল</a></li><li><a href="#" data-en="Academic calendar">একাডেমিক ক্যালেন্ডার</a></li></ul>
+    </div>
+    <div>
+      <h2 data-en="Governance">সুশাসন</h2>
+      <ul><li><a href="#" data-en="Citizen charter">সেবা প্রদান প্রতিশ্রুতি</a></li><li><a href="#rti" data-en="Right to information">তথ্য অধিকার</a></li><li><a href="#rti" data-en="Grievance redress">অভিযোগ প্রতিকার</a></li></ul>
+    </div>
+    <div>
+      <h2 data-en="Site">সাইট</h2>
+      <ul><li><a href="#" data-en="Accessibility statement">অ্যাক্সেসিবিলিটি বিবৃতি</a></li><li><a href="#" data-en="Privacy policy">গোপনীয়তা নীতি</a></li><li><a href="#" data-en="Sitemap">সাইটম্যাপ</a></li><li><a href="#" data-en="Feedback">মতামত</a></li></ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="wrap">
+      <span data-en="© 2026 Pallabi College. All rights reserved.">© ২০২৬ পল্লবী কলেজ। সর্বস্বত্ব সংরক্ষিত।</span>
+      <a href="images/CREDITS.md" data-en="Photo credits: Wikimedia Commons">ছবি কৃতজ্ঞতা: উইকিমিডিয়া কমন্স</a>
+      <span><span data-en="Last updated:">সর্বশেষ হালনাগাদ:</span> <time datetime="2026-12-09" data-en="9 Dec 2026">৯ ডিসেম্বর ২০২৬</time></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+
+  /* date */
+  var today=document.getElementById('today');
+  function renderDate(){
+    var en=root.lang==='en';
+    var d=new Date();
+    today.dateTime=d.toISOString().slice(0,10);
+    today.textContent=d.toLocaleDateString(en?'en-GB':'bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  }
+
+  /* text size */
+  var sizes=[87.5,100,112.5,125,137.5],idx=+(store('pc-size')||1);
+  function applySize(){root.style.fontSize=sizes[idx]+'%'}
+  document.querySelectorAll('[data-size]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var s=+b.dataset.size;
+      idx=s===0?1:Math.min(sizes.length-1,Math.max(0,idx+s));
+      store('pc-size',idx);applySize();
+    });
+  });
+
+  /* contrast */
+  var hc=document.getElementById('contrast');
+  function applyHc(on){root.classList.toggle('hc',on);hc.setAttribute('aria-pressed',on)}
+  hc.addEventListener('click',function(){var on=!root.classList.contains('hc');applyHc(on);store('pc-hc',on?'1':'0')});
+
+  /* language */
+  var langBtn=document.getElementById('lang');
+  function applyLang(lang){
+    var en=lang==='en';
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      if(el.dataset.bn===undefined)el.dataset.bn=el.innerHTML;
+      el.innerHTML=en?el.dataset.en:el.dataset.bn;
+    });
+    document.querySelectorAll('[data-en-label]').forEach(function(el){
+      if(el.dataset.bnLabel===undefined)el.dataset.bnLabel=el.getAttribute('aria-label');
+      el.setAttribute('aria-label',en?el.dataset.enLabel:el.dataset.bnLabel);
+    });
+    [['enAlt','alt'],['enTitle','title']].forEach(function(p){
+      var attr='data-'+p[0].replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase()});
+      document.querySelectorAll('['+attr+']').forEach(function(el){
+        var k='bn_'+p[1];
+        if(el.dataset[k]===undefined)el.dataset[k]=el.getAttribute(p[1]);
+        el.setAttribute(p[1],en?el.dataset[p[0]]:el.dataset[k]);
+      });
+    });
+    document.querySelectorAll('[data-en-ph]').forEach(function(el){
+      if(el.dataset.bnPh===undefined)el.dataset.bnPh=el.placeholder;
+      el.placeholder=en?el.dataset.enPh:el.dataset.bnPh;
+    });
+    root.lang=en?'en':'bn';
+    document.title=en?'Pallabi College':'পল্লবী কলেজ | Pallabi College';
+    langBtn.textContent=en?'বাংলা':'English';
+    langBtn.lang=en?'bn':'en';
+    langBtn.setAttribute('aria-label',en?'বাংলায় দেখুন':'Switch to English');
+    renderDate();
+  }
+  langBtn.addEventListener('click',function(){var l=root.lang==='en'?'bn':'en';store('pc-lang',l);applyLang(l)});
+
+  /* ticker pause */
+  var ticker=document.getElementById('ticker'),pause=document.getElementById('pause');
+  pause.addEventListener('click',function(){
+    var p=ticker.classList.toggle('paused');
+    pause.setAttribute('aria-pressed',p);
+    pause.dataset.en=p?'Play':'Pause';pause.dataset.bn=p?'চালু':'থামান';
+    pause.innerHTML=root.lang==='en'?pause.dataset.en:pause.dataset.bn;
+  });
+
+  /* menus */
+  var toggle=document.querySelector('.menu-toggle'),menu=document.getElementById('menu');
+  toggle.addEventListener('click',function(){var o=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',o)});
+  var subBtns=document.querySelectorAll('.menu>li>button');
+  function closeAll(except){subBtns.forEach(function(b){if(b!==except){b.setAttribute('aria-expanded','false');document.getElementById(b.getAttribute('aria-controls')).classList.remove('open')}})}
+  subBtns.forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      var sub=document.getElementById(b.getAttribute('aria-controls'));
+      var o=!sub.classList.contains('open');closeAll(b);
+      sub.classList.toggle('open',o);b.setAttribute('aria-expanded',o);
+    });
+  });
+  document.addEventListener('click',function(){closeAll()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
+
+  /* init */
+  applySize();
+  applyHc(store('pc-hc')==='1');
+  applyLang(store('pc-lang')==='en'?'en':'bn');
+})();
+</script>
+</body>
+</html>
