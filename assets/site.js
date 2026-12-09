@@ -27,11 +27,11 @@
     ['admission', 'admission.html', 'ভর্তি', 'Admission'],
     ['notices', 'notices.html', 'নোটিশ', 'Notices'],
     ['results', 'results.html', 'ফলাফল', 'Results'],
-    ['citizen-charter', '#', 'সেবা প্রদান প্রতিশ্রুতি', 'Citizen charter', 'gov'],
-    ['rti', 'index.html#rti', 'তথ্য অধিকার', 'Right to information', 'gov'],
-    ['grs', 'index.html#rti', 'অভিযোগ প্রতিকার (জিআরএস)', 'Grievance redress (GRS)', 'gov'],
-    ['apa', '#', 'বার্ষিক কর্মসম্পাদন চুক্তি', 'Annual performance agreement', 'gov'],
-    ['integrity', '#', 'শুদ্ধাচার কৌশল', 'Integrity strategy', 'gov'],
+    ['citizen-charter', 'citizen-charter.html', 'সেবা প্রদান প্রতিশ্রুতি', 'Citizen charter', 'gov'],
+    ['rti', 'rti.html', 'তথ্য অধিকার', 'Right to information', 'gov'],
+    ['grs', 'grs.html', 'অভিযোগ প্রতিকার (জিআরএস)', 'Grievance redress (GRS)', 'gov'],
+    ['apa', 'apa.html', 'বার্ষিক কর্মসম্পাদন চুক্তি', 'Annual performance agreement', 'gov'],
+    ['integrity', 'integrity.html', 'শুদ্ধাচার কৌশল', 'Integrity strategy', 'gov'],
     ['gallery', '#', 'গ্যালারি', 'Gallery'],
     ['contact', 'index.html#contact', 'যোগাযোগ', 'Contact'],
     /* not in the main menu */
@@ -47,7 +47,7 @@
   var BY = {}; PAGES.forEach(function (p) { BY[p.id] = p; });
   var GROUPS = { about: ['কলেজ সম্পর্কে', 'About'], academic: ['একাডেমিক', 'Academic'], gov: ['সুশাসন', 'Governance'] };
   var MENU = ['home', 'about', 'academic', 'admission', 'notices', 'results', 'gov', 'gallery', 'contact'];
-  var FOOT = [['দ্রুত লিংক', 'Quick links', ['admission', 'notices', 'results', 'calendar', 'fees', 'downloads']], ['সুশাসন', 'Governance', ['citizen-charter', '#', 'grs', 'apa', 'integrity']], ['সাইট', 'Site', ['contact', 'index.html#contact', 'privacy', 'sitemap', 'feedback']]];
+  var FOOT = [['দ্রুত লিংক', 'Quick links', ['admission', 'notices', 'results', 'calendar', 'fees', 'downloads']], ['সুশাসন', 'Governance', ['citizen-charter', 'rti', 'grs', 'apa', 'integrity']], ['সাইট', 'Site', ['contact', 'index.html#contact', 'privacy', 'sitemap', 'feedback']]];
 
   var pageId = document.body.getAttribute('data-page') || 'home';
   var page = BY[pageId] || { id: pageId, bn: '', en: '', grp: '' };
