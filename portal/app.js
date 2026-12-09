@@ -1,16 +1,12 @@
 /* Pallabi College portal prototype. Single-page app with hash routes; data lives in localStorage. */
 (function () {
   'use strict';
-  var SEED = window.PC_SEED;
-  var KEY = 'pc-portal-db';
+  var SEED = window.PC_SEED, SH = window.PCShared;
+  var KEY = SH.KEY;
 
   /* ---------- storage & session ---------- */
-  function clone(o) { return JSON.parse(JSON.stringify(o)); }
-  function load() {
-    try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.version === SEED.version) return s; } catch (e) { /* storage blocked */ }
-    return clone(SEED);
-  }
-  var DB = load();
+  var clone = SH.clone;
+  var DB = SH.load();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { /* not persisted */ } }
 
   var ROLES = {
@@ -61,23 +57,9 @@
     setTimeout(function () { window.print(); document.body.classList.remove('printing'); }, 50);
   }
 
-  /* ---------- grading (HSC, Bangladesh) ---------- */
-  var ABSENT = 'AB';   /* stored in place of a mark; counts as 0 marks and grade F */
-  function grade(m) {
-    if (m === ABSENT || m == null || m === '') return ['F', 0];
-    if (m >= 80) return ['A+', 5]; if (m >= 70) return ['A', 4]; if (m >= 60) return ['A-', 3.5];
-    if (m >= 50) return ['B', 3]; if (m >= 40) return ['C', 2]; if (m >= 33) return ['D', 1]; return ['F', 0];
-  }
-  function letter(g) { return g >= 5 ? 'A+' : g >= 4 ? 'A' : g >= 3.5 ? 'A-' : g >= 3 ? 'B' : g >= 2 ? 'C' : g >= 1 ? 'D' : 'F'; }
-  function result(s) {
-    var subs = DB.subjects[s.group], mk = DB.marks[s.id] || {}, main = 0, n = 0, bonus = 0, total = 0, fail = false;
-    subs.forEach(function (sub) {
-      var m = mk[sub.code] === ABSENT ? 0 : +mk[sub.code] || 0, g = grade(mk[sub.code] === ABSENT ? ABSENT : m)[1]; total += m;
-      if (sub.fourth) bonus = Math.max(0, g - 2); else { main += g; n++; if (g === 0) fail = true; }
-    });
-    var gpa = fail ? 0 : Math.min(5, (main + bonus) / n);
-    return { total: total, gpa: gpa, letter: fail ? 'F' : letter(gpa), fail: fail };
-  }
+  /* ---------- grading (HSC, Bangladesh): rules live in shared.js ---------- */
+  var ABSENT = SH.ABSENT, grade = SH.grade;
+  function result(s) { return SH.result(DB, s); }
 
   /* ---------- money ---------- */
   function counted(t) { return t.type === 'income' || t.status === 'Approved'; }
