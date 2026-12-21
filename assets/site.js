@@ -1,4 +1,4 @@
-/* Pallabi College public site: renders the shared header, menu and footer, and runs the
+/* Shikkha Model College public site: renders the shared header, menu and footer, and runs the
    language, text-size and contrast controls on every page.
 
    A page marks where the header and footer go with <div id="site-header"></div> and
@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   var root = document.documentElement;
-  var CO = { bn: 'পল্লবী কলেজ', en: 'Pallabi College' };
+  var CO = { bn: 'শিক্ষা মডেল কলেজ', en: 'Shikkha Model College' };
 
   /* every page of the site: id, file, Bangla and English name, menu group */
   var PAGES = [
@@ -104,8 +104,8 @@
       '<span class="sep" aria-hidden="true"></span><button type="button" id="contrast" class="js-contrast" aria-pressed="false" data-en="High contrast">উচ্চ কনট্রাস্ট</button>' +
       '<span class="sep" aria-hidden="true"></span><a href="portal/login.html" class="portal-link" data-en="Staff &amp;amp; student portal">পোর্টাল লগইন</a>' +
       '<span class="sep" aria-hidden="true"></span><button type="button" id="lang" class="js-lang" lang="en" aria-label="Switch to English">English</button></div></div></div>' +
-      '<header class="masthead"><div class="wrap"><a class="brand" href="index.html"><div class="logo" aria-hidden="true">প</div><div>' +
-      (isHome ? '<h1 class="brand-name" data-en="Pallabi College">পল্লবী কলেজ</h1>' : '<p class="brand-name" data-en="Pallabi College">পল্লবী কলেজ</p>') +
+      '<header class="masthead"><div class="wrap"><a class="brand" href="index.html"><div class="logo" aria-hidden="true">শ</div><div>' +
+      (isHome ? '<h1 class="brand-name" data-en="Shikkha Model College">শিক্ষা মডেল কলেজ</h1>' : '<p class="brand-name" data-en="Shikkha Model College">শিক্ষা মডেল কলেজ</p>') +
       '<p><span data-en="Pallabi, Mirpur, Dhaka-1216">পল্লবী, মিরপুর, ঢাকা-১২১৬</span> · <span data-en="EIIN:">ইআইআইএন:</span> <span class="ph" data-en="108742">১০৮৭৪২</span> · <span data-en="Est.">স্থাপিত:</span> <span class="ph" data-en="1995">১৯৯৫</span></p></div></a>' +
       '<div class="appbar-actions"><button type="button" class="ab-btn" id="ab-search" aria-expanded="false" aria-controls="site-search" aria-label="খুঁজুন" data-en-label="Search">' + icon('search') + '</button>' +
       '<button type="button" class="ab-btn ab-lang js-lang" lang="en" aria-label="Switch to English">EN</button></div>' +
@@ -126,11 +126,11 @@
   function footer() {
     function col(c) { return '<div><h2 data-en="' + c[1] + '">' + c[0] + '</h2><ul>' + c[2].map(function (id) { return '<li>' + link(id) + '</li>'; }).join('') + '</ul></div>'; }
     return '<footer class="site-footer"><div class="wrap foot-grid">' +
-      '<div><h2 data-en="Pallabi College">পল্লবী কলেজ</h2><p style="margin:0" data-en="Pallabi, Mirpur, Dhaka-1216">পল্লবী, মিরপুর, ঢাকা-১২১৬</p>' +
+      '<div><h2 data-en="Shikkha Model College">শিক্ষা মডেল কলেজ</h2><p style="margin:0" data-en="Pallabi, Mirpur, Dhaka-1216">পল্লবী, মিরপুর, ঢাকা-১২১৬</p>' +
       '<p style="margin:6px 0 0"><span data-en="EIIN:">ইআইআইএন:</span> <span class="ph" data-en="108742">১০৮৭৪২</span> · <span data-en="College code:">কলেজ কোড:</span> <span class="ph" data-en="1186">১১৮৬</span></p></div>' +
       FOOT.map(col).join('') +
       '</div><div class="foot-bottom"><div class="wrap">' +
-      '<span data-en="© 2026 Pallabi College. All rights reserved.">© ২০২৬ পল্লবী কলেজ। সর্বস্বত্ব সংরক্ষিত।</span>' +
+      '<span data-en="© 2026 Shikkha Model College. All rights reserved.">© ২০২৬ শিক্ষা মডেল কলেজ। সর্বস্বত্ব সংরক্ষিত।</span>' +
       '<a href="images/CREDITS.md" data-en="Photo credits: Wikimedia Commons">ছবি কৃতজ্ঞতা: উইকিমিডিয়া কমন্স</a>' +
       '<span><span data-en="Last updated:">সর্বশেষ হালনাগাদ:</span> <time datetime="2026-12-09" data-en="9 Dec 2026">৯ ডিসেম্বর ২০২৬</time></span></div></div></footer>';
   }
@@ -195,7 +195,7 @@
   function setTitle() {
     var en = lang() === 'en', h1 = document.getElementById('page-title');
     var name = h1 ? h1.textContent : '';
-    document.title = pageId === 'home' ? (en ? 'Pallabi College' : 'পল্লবী কলেজ | Pallabi College') : name + ' | ' + (en ? CO.en : CO.bn);
+    document.title = pageId === 'home' ? (en ? 'Shikkha Model College' : 'শিক্ষা মডেল কলেজ | Shikkha Model College') : name + ' | ' + (en ? CO.en : CO.bn);
   }
   function applyLang(l) {
     var en = l === 'en';

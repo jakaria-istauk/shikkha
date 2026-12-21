@@ -115,7 +115,7 @@
       (n.memo ? '<dt data-en="Memo no.">স্মারক নং</dt><dd>' + esc(n.memo) + '</dd>' : '') + '</dl>' +
       '<div class="prose">' + (bn.length ? bn.map(function (p, k) { return '<p data-en="' + esc(en[k] || p) + '">' + esc(p) + '</p>'; }).join('') : bi('বিস্তারিত সংযুক্ত পিডিএফে দেখুন।', 'See the attached PDF for details.', 'p')) + '</div>' +
       (n.cat === 'Result' ? '<p><a href="results.html" data-en="Look up a result →">ফলাফল দেখুন →</a></p>' : '') +
-      '<div class="sign-off"><b data-en="Prof. Md. Abdul Karim">প্রফেসর মোঃ আব্দুল করিম</b>' + bi('অধ্যক্ষ, পল্লবী কলেজ', 'Principal, Pallabi College') + '</div>' +
+      '<div class="sign-off"><b data-en="Prof. Md. Abdul Karim">প্রফেসর মোঃ আব্দুল করিম</b>' + bi('অধ্যক্ষ, শিক্ষা মডেল কলেজ', 'Principal, Shikkha Model College') + '</div>' +
       (n.pdf ? '<p class="n-actions"><a class="btn btn-primary" href="' + esc(n.pdf) + '" download data-pdf="' + esc(n.pdf) + '">' + bi('পিডিএফ ডাউনলোড', 'Download PDF') + '<span class="sz"></span></a> <a class="btn btn-outline" href="' + esc(n.pdf) + '" target="_blank" rel="noopener">' + bi('পিডিএফ খুলুন', 'Open PDF') + '<span class="sr-only" data-en=" (opens in a new tab)"> (নতুন ট্যাবে খুলবে)</span></a></p>' : '') +
       '</article><nav class="n-nav" aria-label="অন্যান্য নোটিশ" data-en-label="Other notices">' +
       (newer ? '<a href="' + noticeHref(newer) + '">' + bi('← নতুনতর', '← Newer') + ': <span data-en="' + title(newer).en + '">' + title(newer).bn + '</span></a>' : '<span></span>') +
@@ -185,7 +185,7 @@
         '<td>' + g[0] + '</td><td class="num">' + num(g[1].toFixed(2)) + '</td></tr>';
     }).join('');
     return '<section class="box marksheet" aria-labelledby="ms-h">' +
-      '<div class="ms-head"><div class="logo" aria-hidden="true">প</div><div><h2 id="ms-h" data-en="Academic transcript">একাডেমিক ট্রান্সক্রিপ্ট</h2>' + bi('অর্ধবার্ষিক পরীক্ষা ২০২৬ · পল্লবী কলেজ, পল্লবী, মিরপুর, ঢাকা-১২১৬', 'Half-yearly exam 2026 · Pallabi College, Pallabi, Mirpur, Dhaka-1216', 'p') + '</div></div>' +
+      '<div class="ms-head"><div class="logo" aria-hidden="true">শ</div><div><h2 id="ms-h" data-en="Academic transcript">একাডেমিক ট্রান্সক্রিপ্ট</h2>' + bi('অর্ধবার্ষিক পরীক্ষা ২০২৬ · শিক্ষা মডেল কলেজ, পল্লবী, মিরপুর, ঢাকা-১২১৬', 'Half-yearly exam 2026 · Shikkha Model College, Pallabi, Mirpur, Dhaka-1216', 'p') + '</div></div>' +
       '<dl class="kv ms-info"><dt data-en="Name">নাম</dt><dd>' + esc(s.name) + '</dd><dt data-en="Student ID">শিক্ষার্থী আইডি</dt><dd>' + num(s.id) + '</dd>' +
       '<dt data-en="Class">শ্রেণি</dt><dd>' + bi(CLS[s.cls], s.cls) + '</dd><dt data-en="Group">বিভাগ</dt><dd>' + bi(GRP[s.group], s.group) + '</dd>' +
       '<dt data-en="Roll">রোল</dt><dd>' + num(s.roll) + '</dd><dt data-en="Session">সেশন</dt><dd>' + num(s.session) + '</dd></dl>' +
