@@ -1,4 +1,4 @@
-/* Pallabi College portal prototype. Single-page app with hash routes; data lives in localStorage. */
+/* Shikkha Model College portal prototype. Single-page app with hash routes; data lives in localStorage. */
 (function () {
   'use strict';
   var SEED = window.PC_SEED, SH = window.PCShared;
@@ -223,7 +223,7 @@
     document.body.insertAdjacentHTML('afterbegin',
       '<a class="sr-only" href="#content">Skip to content</a>' +
       '<div class="app"><aside class="side" id="side" aria-label="Portal navigation">' +
-      '<a class="brand" href="../index.html"><span class="logo" aria-hidden="true">প</span><span><b>Pallabi College</b><small>Management portal</small></span></a>' +
+      '<a class="brand" href="../index.html"><span class="logo" aria-hidden="true">শ</span><span><b>Shikkha Model College</b><small>Management portal</small></span></a>' +
       '<nav>' + nav + '</nav>' +
       '<div class="foot"><div class="muted" style="color:#9fbab0">FY ' + DB.fy + ' · sample data</div><a href="#" id="reset">Reset demo data</a> · <a href="login.html" id="logout">Log out</a></div></aside>' +
       '<div><header class="top"><button class="burger" id="burger" aria-controls="side" aria-expanded="false" aria-label="Open menu">☰</button>' +
@@ -246,7 +246,7 @@
     if (!allowed(page)) page = session.role === 'student' ? 'me' : 'dashboard';
     $$('.side a.nav, .ptabs a').forEach(function (a) { a.toggleAttribute('aria-current', a.dataset.page === page); if (a.dataset.page === page) a.setAttribute('aria-current', 'page'); });
     $('#title').innerHTML = '<span class="crumb">' + PAGES[page].grp + '</span>' + PAGES[page].title;
-    document.title = PAGES[page].title + ' · Pallabi College portal';
+    document.title = PAGES[page].title + ' · Shikkha Model College portal';
     sideMenu(false);
     var c = $('#content'); c.innerHTML = '';
     R[page](c);
@@ -425,7 +425,7 @@
       '<div class="card"><div class="card-h"><h2>Grading scale</h2></div><div class="tbl-wrap"><table><thead><tr><th>Marks</th><th>Grade</th><th class="num">Point</th></tr></thead><tbody>' +
       [['80–100', 'A+', '5.00'], ['70–79', 'A', '4.00'], ['60–69', 'A-', '3.50'], ['50–59', 'B', '3.00'], ['40–49', 'C', '2.00'], ['33–39', 'D', '1.00'], ['0–32', 'F', '0.00'], ['Absent (AB)', 'F', '0.00']].map(function (g) { return '<tr><td>' + g[0] + '</td><td>' + g[1] + '</td><td class="num">' + g[2] + '</td></tr>'; }).join('') +
       '</tbody></table><p class="muted" style="font-size:.82rem;padding:0 12px">4th subject: points above 2.00 are added. Fail or absent in any main subject = F.</p></div></div></div>' +
-      '<div class="card" id="sheet"><div class="sheet-head"><h2>Pallabi College, Pallabi, Mirpur, Dhaka-1216</h2><p>Tabulation sheet · Half-yearly exam 2026 · Class ' + rf.cls + ', ' + rf.group + ' group · Session ' + (rf.cls === 'XI' ? '2026-27' : '2025-26') + '</p></div>' +
+      '<div class="card" id="sheet"><div class="sheet-head"><h2>Shikkha Model College, Pallabi, Mirpur, Dhaka-1216</h2><p>Tabulation sheet · Half-yearly exam 2026 · Class ' + rf.cls + ', ' + rf.group + ' group · Session ' + (rf.cls === 'XI' ? '2026-27' : '2025-26') + '</p></div>' +
       '<p class="muted no-print" style="margin:0;padding:0 18px 8px;font-size:.85rem">Type a mark from 0 to 100, or AB for absent. A mark is saved when you press Enter or leave the box.</p>' +
       '<div class="tbl-wrap"><table class="marks"><thead><tr><th>Merit</th><th>Name</th><th>Roll</th>' +
       subs.map(function (s) { return '<th title="' + h(s.name) + '">' + s.code + (s.fourth ? '<span class="gp">4th</span>' : '') + '</th>'; }).join('') +
@@ -549,7 +549,7 @@
   function gradePill(l) { return '<span class="pill ' + (l === 'F' ? 'bad' : l === 'A+' ? 'good' : 'neutral') + '">' + l + '</span>'; }
   function marksheetHTML(sid) {
     var s = DB.students.filter(function (x) { return x.id === sid; })[0], r = result(s), mk = DB.marks[sid];
-    return '<div class="doc"><div class="hd"><span class="logo" aria-hidden="true">প</span><div><h3>Pallabi College</h3><div class="muted">Pallabi, Mirpur, Dhaka-1216 · EIIN 108742</div></div><div style="margin-left:auto;text-align:right"><b>Academic transcript</b><div class="muted">Half-yearly exam 2026</div></div></div>' +
+    return '<div class="doc"><div class="hd"><span class="logo" aria-hidden="true">শ</span><div><h3>Shikkha Model College</h3><div class="muted">Pallabi, Mirpur, Dhaka-1216 · EIIN 108742</div></div><div style="margin-left:auto;text-align:right"><b>Academic transcript</b><div class="muted">Half-yearly exam 2026</div></div></div>' +
       '<dl><dt>Name</dt><dd>' + h(s.name) + '</dd><dt>Student ID</dt><dd>' + s.id + '</dd><dt>Class</dt><dd>' + s.cls + '</dd><dt>Roll</dt><dd>' + s.roll + '</dd><dt>Group</dt><dd>' + s.group + '</dd><dt>Session</dt><dd>' + s.session + '</dd></dl>' +
       '<table><thead><tr><th>Subject</th><th class="num">Marks</th><th>Grade</th><th class="num">Point</th></tr></thead><tbody>' +
       DB.subjects[s.group].map(function (sub) { var g = grade(mk[sub.code]); return '<tr><td>' + sub.name + (sub.fourth ? ' <span class="muted">(4th subject)</span>' : '') + '</td><td class="num">' + (mk[sub.code] === ABSENT ? 'Absent' : showMark(mk[sub.code])) + '</td><td>' + g[0] + '</td><td class="num">' + g[1].toFixed(2) + '</td></tr>'; }).join('') +
@@ -672,7 +672,7 @@
     });
   };
   function receiptHTML(r) {
-    return '<div class="doc"><div class="hd"><span class="logo" aria-hidden="true">প</span><div><h3>Pallabi College</h3><div class="muted">Pallabi, Mirpur, Dhaka-1216</div></div><div style="margin-left:auto;text-align:right"><b>Money receipt</b><div class="muted">' + r.tx.id + '</div></div></div>' +
+    return '<div class="doc"><div class="hd"><span class="logo" aria-hidden="true">শ</span><div><h3>Shikkha Model College</h3><div class="muted">Pallabi, Mirpur, Dhaka-1216</div></div><div style="margin-left:auto;text-align:right"><b>Money receipt</b><div class="muted">' + r.tx.id + '</div></div></div>' +
       '<dl><dt>Name</dt><dd>' + h(r.s.name) + '</dd><dt>Date</dt><dd>' + dt(r.tx.date) + '</dd><dt>Student ID</dt><dd>' + r.s.id + '</dd><dt>Class</dt><dd>' + r.s.cls + ', ' + r.s.group + '</dd><dt>Roll</dt><dd>' + r.s.roll + '</dd><dt>Paid by</dt><dd>' + h(r.method) + '</dd></dl>' +
       '<table><thead><tr><th>Particulars</th><th class="num">Amount</th></tr></thead><tbody><tr><td>Tuition fee, ' + r.period + ' (' + r.months + ' × ' + tk(r.s.fee) + ')</td><td class="num">' + tk(r.months * r.s.fee) + '</td></tr>' +
       (r.fine ? '<tr><td>Late fine</td><td class="num">' + tk(r.fine) + '</td></tr>' : '') + '</tbody><tfoot><tr><td>Total</td><td class="num">' + tk(r.tx.amount) + '</td></tr></tfoot></table>' +
@@ -758,7 +758,7 @@
         '<div><h3 style="margin:0 0 6px;font-size:1rem" class="in">Receipts</h3><table><tbody><tr><td>Opening balance (all accounts)</td><td class="num">' + tk(openT) + '</td></tr>' + side(inc) + '</tbody><tfoot><tr><td>Total</td><td class="num">' + tk(openT + ti) + '</td></tr></tfoot></table></div>' +
         '<div><h3 style="margin:0 0 6px;font-size:1rem" class="out">Payments</h3><table><tbody>' + side(exp) + '<tr><td>Closing balance (all accounts)</td><td class="num">' + tk(openT + ti - te) + '</td></tr></tbody><tfoot><tr><td>Total</td><td class="num">' + tk(openT + ti) + '</td></tr></tfoot></table></div>' +
         '</div><p class="card-b muted" style="margin:0;font-size:.88rem">Surplus of receipts over payments this year: <b style="color:var(--ink)">' + tk(ti - te) + '</b></p></div>';
-      $('#aprint').onclick = function () { printDoc('<div class="doc"><div class="hd"><span class="logo">প</span><div><h3>Pallabi College</h3><div class="muted">Receipts &amp; payments, FY ' + DB.fy + ' (to ' + dt(DB.today) + ')</div></div></div>' + $('#rpbody').innerHTML + '</div>'); };
+      $('#aprint').onclick = function () { printDoc('<div class="doc"><div class="hd"><span class="logo">শ</span><div><h3>Shikkha Model College</h3><div class="muted">Receipts &amp; payments, FY ' + DB.fy + ' (to ' + dt(DB.today) + ')</div></div></div>' + $('#rpbody').innerHTML + '</div>'); };
     }
   };
 
