@@ -27,6 +27,10 @@ export function Footer() {
           <span><T en="© 2026 Shikkha Model College. All rights reserved.">© ২০২৬ শিক্ষা মডেল কলেজ। সর্বস্বত্ব সংরক্ষিত।</T></span>
           <a href="/images/CREDITS.md"><T en="Photo credits: Wikimedia Commons">ছবি কৃতজ্ঞতা: উইকিমিডিয়া কমন্স</T></a>
           <span><T en="Last updated:">সর্বশেষ হালনাগাদ:</T> <time dateTime="2026-12-09"><T en="9 Dec 2026">৯ ডিসেম্বর ২০২৬</T></time></span>
+          <span>
+            <T en="Designed &amp; developed by">ডিজাইন ও ডেভেলপমেন্ট:</T>{' '}
+            <a href="https://jakaria.com.bd" target="_blank" rel="noopener" lang="en">Jakaria Istauk</a>
+          </span>
         </div>
       </div>
     </footer>
