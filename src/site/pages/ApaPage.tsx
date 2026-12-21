@@ -1,5 +1,6 @@
 import { useLang } from '../../i18n/lang';
 import { Page } from '../components/Page';
+import { asset } from '../../shared/base';
 
 export default function ApaPage() {
   const { t } = useLang();
@@ -250,12 +251,12 @@ export default function ApaPage() {
         <ul className="files card">
           <li>
             <div>
-              <a href="/files/docs/apa-2026-27.pdf">
+              <a href={asset("/files/docs/apa-2026-27.pdf")}>
                 {t('বার্ষিক কর্মসম্পাদন চুক্তি ২০২৬-২৭', 'Annual performance agreement 2026-27')}
               </a>
               <div className="meta">{t('পিডিএফ · নমুনা · ইংরেজি', 'PDF · sample · English')}</div>
             </div>
-            <a download href="/files/docs/apa-2026-27.pdf" className="btn btn-outline">
+            <a download href={asset("/files/docs/apa-2026-27.pdf")} className="btn btn-outline">
               {t('ডাউনলোড', 'Download')}
             </a>
           </li>

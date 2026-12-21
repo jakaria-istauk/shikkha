@@ -1,5 +1,6 @@
 import { T, useLang } from '../../i18n/lang';
 import { Page } from '../components/Page';
+import { asset } from '../../shared/base';
 
 export default function RtiPage() {
   const { t } = useLang();
@@ -206,23 +207,23 @@ export default function RtiPage() {
         <ul className="files card">
           <li>
             <div>
-              <a href="/files/forms/rti-application-form-ka.pdf">
+              <a href={asset("/files/forms/rti-application-form-ka.pdf")}>
                 {t('তথ্য প্রাপ্তির আবেদন ফরম (ফরম "ক")', 'Information request form (Form "Ka")')}
               </a>
               <div className="meta">{t('পিডিএফ · নমুনা', 'PDF · sample')}</div>
             </div>
-            <a download href="/files/forms/rti-application-form-ka.pdf" className="btn btn-outline">
+            <a download href={asset("/files/forms/rti-application-form-ka.pdf")} className="btn btn-outline">
               {t('ডাউনলোড', 'Download')}
             </a>
           </li>
           <li>
             <div>
-              <a href="/files/forms/rti-appeal-form-kha.pdf">
+              <a href={asset("/files/forms/rti-appeal-form-kha.pdf")}>
                 {t('আপিল আবেদন ফরম (ফরম "খ")', 'Appeal form (Form "Kha")')}
               </a>
               <div className="meta">{t('পিডিএফ · নমুনা', 'PDF · sample')}</div>
             </div>
-            <a download href="/files/forms/rti-appeal-form-kha.pdf" className="btn btn-outline">
+            <a download href={asset("/files/forms/rti-appeal-form-kha.pdf")} className="btn btn-outline">
               {t('ডাউনলোড', 'Download')}
             </a>
           </li>

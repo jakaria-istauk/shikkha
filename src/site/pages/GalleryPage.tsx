@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { bnNum, T, useLang } from '../../i18n/lang';
 import { Page } from '../components/Page';
+import { asset } from '../../shared/base';
 
 type Bi = [string, string];
 interface Photo {
@@ -27,12 +28,12 @@ const ALBUMS: Album[] = [
     ],
     photos: [
       {
-        src: '/images/victory-day.jpg',
+        src: asset('/images/victory-day.jpg'),
         alt: ['বিজয় দিবসে আলোকসজ্জিত কলেজ ভবন', 'College building lit up for Victory Day'],
         label: ['রাতে আলোকসজ্জিত কলেজ ভবন', 'College building lit up at night'],
       },
       {
-        src: '/images/campus.jpg',
+        src: asset('/images/campus.jpg'),
         alt: ['বিজয় দিবসের সকালে ক্যাম্পাস', 'Campus on the morning of Victory Day'],
         label: ['বিজয় দিবসের সকালে ক্যাম্পাস', 'Campus on the morning of Victory Day'],
       },
@@ -48,7 +49,7 @@ const ALBUMS: Album[] = [
     ],
     photos: [
       {
-        src: '/images/sciencefair.jpg',
+        src: asset('/images/sciencefair.jpg'),
         alt: [
           'বিজ্ঞান মেলায় নিজেদের প্রকল্প দেখাচ্ছে শিক্ষার্থীরা',
           'Students presenting their projects at the science fair',
@@ -56,7 +57,7 @@ const ALBUMS: Album[] = [
         label: ['নিজেদের প্রকল্প উপস্থাপন করছে শিক্ষার্থীরা', 'Students presenting their projects'],
       },
       {
-        src: '/images/lab.jpg',
+        src: asset('/images/lab.jpg'),
         alt: ['মেলার আগে রসায়ন গবেষণাগারে প্রস্তুতি', 'Getting ready in the chemistry lab before the fair'],
         label: ['রসায়ন গবেষণাগারে প্রস্তুতি', 'Getting ready in the chemistry lab'],
       },
@@ -72,7 +73,7 @@ const ALBUMS: Album[] = [
     ],
     photos: [
       {
-        src: '/images/festival.jpg',
+        src: asset('/images/festival.jpg'),
         alt: [
           'নবীনবরণ অনুষ্ঠানে রঙিন ধোঁয়ার মাঝে শিক্ষার্থীরা',
           "Students at the freshers' celebration with coloured smoke",
@@ -80,7 +81,7 @@ const ALBUMS: Album[] = [
         label: ['খেলার মাঠে উদযাপন', 'Celebration on the playground'],
       },
       {
-        src: '/images/classroom.jpg',
+        src: asset('/images/classroom.jpg'),
         alt: ['নবীন শিক্ষার্থীদের প্রথম ক্লাস', 'First class for new students'],
         label: ['নবীন শিক্ষার্থীদের প্রথম ক্লাস', 'First class for new students'],
       },
@@ -93,22 +94,22 @@ const ALBUMS: Album[] = [
     text: ['শ্রেণিকক্ষ, গবেষণাগার, গ্রন্থাগার ও খেলার মাঠ।', 'Classrooms, laboratories, library and playground.'],
     photos: [
       {
-        src: '/images/campus.jpg',
+        src: asset('/images/campus.jpg'),
         alt: ['কলেজ ক্যাম্পাস ও খেলার মাঠ', 'College campus and playground'],
         label: ['ক্যাম্পাস ও খেলার মাঠ', 'Campus and playground'],
       },
       {
-        src: '/images/library.jpg',
+        src: asset('/images/library.jpg'),
         alt: ['কেন্দ্রীয় গ্রন্থাগারের পাঠকক্ষ', 'Central library reading room'],
         label: ['কেন্দ্রীয় গ্রন্থাগার', 'Central library'],
       },
       {
-        src: '/images/classroom.jpg',
+        src: asset('/images/classroom.jpg'),
         alt: ['মাল্টিমিডিয়া ক্লাসরুমে পাঠদান', 'Lesson in a multimedia classroom'],
         label: ['মাল্টিমিডিয়া ক্লাসরুম', 'Multimedia classroom'],
       },
       {
-        src: '/images/lab.jpg',
+        src: asset('/images/lab.jpg'),
         alt: ['রসায়ন গবেষণাগার', 'Chemistry laboratory'],
         label: ['বিজ্ঞান গবেষণাগার', 'Science lab'],
       },
@@ -152,12 +153,12 @@ export default function GalleryPage() {
             en={
               <>
                 {'These are stock placeholder photos from Wikimedia Commons, not photos of the college. See the '}
-                <a href="/images/CREDITS.md">photo credits</a>.
+                <a href={asset("/images/CREDITS.md")}>photo credits</a>.
               </>
             }
           >
             {'এগুলো উইকিমিডিয়া কমন্সের স্টক ছবি, কলেজের নিজস্ব ছবি নয়। '}
-            <a href="/images/CREDITS.md">ছবি কৃতজ্ঞতা</a>
+            <a href={asset("/images/CREDITS.md")}>ছবি কৃতজ্ঞতা</a>
             {' দেখুন।'}
           </T>
         </p>

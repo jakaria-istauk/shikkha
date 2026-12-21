@@ -4,6 +4,7 @@ import { T, useLang } from '../../i18n/lang';
 import { NoticeItem } from '../components/NoticeItem';
 import { useDocumentTitle } from '../components/Page';
 import { noticePath, published, title } from '../notices';
+import { asset } from '../../shared/base';
 
 export default function HomePage() {
   const { t } = useLang();
@@ -298,7 +299,7 @@ export default function HomePage() {
               <div className="events">
                 <article className="card">
                   <img
-                    src="/images/victory-day.jpg"
+                    src={asset("/images/victory-day.jpg")}
                     alt={t('আলোকসজ্জিত কলেজ ভবন', 'College building lit up at night')}
                     loading="lazy"
                   />
@@ -313,7 +314,7 @@ export default function HomePage() {
                 </article>
                 <article className="card">
                   <img
-                    src="/images/sciencefair.jpg"
+                    src={asset("/images/sciencefair.jpg")}
                     alt={t(
                       'বিজ্ঞান মেলায় নিজেদের প্রকল্প দেখাচ্ছে শিক্ষার্থীরা',
                       'Students presenting their projects at the science fair',
@@ -329,7 +330,7 @@ export default function HomePage() {
                 </article>
                 <article className="card">
                   <img
-                    src="/images/festival.jpg"
+                    src={asset("/images/festival.jpg")}
                     alt={t(
                       'নবীনবরণ অনুষ্ঠানে রঙিন ধোঁয়ার মাঝে শিক্ষার্থীরা',
                       "Students at the freshers' celebration with coloured smoke",
@@ -357,7 +358,7 @@ export default function HomePage() {
                 <li>
                   <figure>
                     <img
-                      src="/images/classroom.jpg"
+                      src={asset("/images/classroom.jpg")}
                       alt={t('মাল্টিমিডিয়া ক্লাসরুমে পাঠদান', 'Lesson in a multimedia classroom')}
                       loading="lazy"
                     />
@@ -366,14 +367,14 @@ export default function HomePage() {
                 </li>
                 <li>
                   <figure>
-                    <img src="/images/lab.jpg" alt={t('রসায়ন গবেষণাগার', 'Chemistry laboratory')} loading="lazy" />
+                    <img src={asset("/images/lab.jpg")} alt={t('রসায়ন গবেষণাগার', 'Chemistry laboratory')} loading="lazy" />
                     <figcaption>{t('বিজ্ঞান গবেষণাগার', 'Science lab')}</figcaption>
                   </figure>
                 </li>
                 <li>
                   <figure>
                     <img
-                      src="/images/library.jpg"
+                      src={asset("/images/library.jpg")}
                       alt={t('কেন্দ্রীয় গ্রন্থাগারের পাঠকক্ষ', 'Central library reading room')}
                       loading="lazy"
                     />
@@ -383,7 +384,7 @@ export default function HomePage() {
                 <li>
                   <figure>
                     <img
-                      src="/images/campus.jpg"
+                      src={asset("/images/campus.jpg")}
                       alt={t('কলেজ ক্যাম্পাস ও খেলার মাঠ', 'College campus and playground')}
                       loading="lazy"
                     />

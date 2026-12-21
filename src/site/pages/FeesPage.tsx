@@ -1,5 +1,6 @@
 import { T, useLang } from '../../i18n/lang';
 import { Page } from '../components/Page';
+import { asset } from '../../shared/base';
 
 export default function FeesPage() {
   const { t } = useLang();
@@ -129,13 +130,13 @@ export default function FeesPage() {
               en={
                 <>
                   {'Students can see their dues and past payments after signing in to the '}
-                  <a href="/portal/login">student portal</a>
+                  <a href={asset("/portal/login")}>student portal</a>
                   {' with their student ID.'}
                 </>
               }
             >
               {'শিক্ষার্থীরা স্টুডেন্ট আইডি দিয়ে '}
-              <a href="/portal/login">স্টুডেন্ট পোর্টালে</a>
+              <a href={asset("/portal/login")}>স্টুডেন্ট পোর্টালে</a>
               {' লগইন করে বকেয়া ও আগের পরিশোধ দেখতে পারে।'}
             </T>
           </span>
@@ -226,13 +227,13 @@ export default function FeesPage() {
                   {
                     'Students from low-income families, orphans, and children of freedom fighters may apply for a full or half tuition waiver. Use the '
                   }
-                  <a href="/files/forms/fee-waiver-application.pdf">fee waiver application (PDF)</a>; the committee
+                  <a href={asset("/files/forms/fee-waiver-application.pdf")}>fee waiver application (PDF)</a>; the committee
                   decides within 30 days.
                 </>
               }
             >
               {'স্বল্প আয়ের পরিবারের শিক্ষার্থী, এতিম ও মুক্তিযোদ্ধার সন্তানরা পূর্ণ বা অর্ধ বেতন মওকুফের আবেদন করতে পারে। '}
-              <a href="/files/forms/fee-waiver-application.pdf">বেতন মওকুফের আবেদন ফরম (পিডিএফ)</a>
+              <a href={asset("/files/forms/fee-waiver-application.pdf")}>বেতন মওকুফের আবেদন ফরম (পিডিএফ)</a>
               {' ব্যবহার করুন; কমিটি ৩০ দিনের মধ্যে সিদ্ধান্ত দেবে।'}
             </T>
           </li>

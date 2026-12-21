@@ -1,5 +1,6 @@
 import { useLang } from '../../i18n/lang';
 import { Page } from '../components/Page';
+import { asset } from '../../shared/base';
 
 export default function GrsPage() {
   const { t } = useLang();
@@ -145,10 +146,10 @@ export default function GrsPage() {
         <ul className="files card">
           <li>
             <div>
-              <a href="/files/forms/grs-complaint-form.pdf">{t('অভিযোগ দাখিল ফরম', 'Complaint form')}</a>
+              <a href={asset("/files/forms/grs-complaint-form.pdf")}>{t('অভিযোগ দাখিল ফরম', 'Complaint form')}</a>
               <div className="meta">{t('পিডিএফ · নমুনা', 'PDF · sample')}</div>
             </div>
-            <a download href="/files/forms/grs-complaint-form.pdf" className="btn btn-outline">
+            <a download href={asset("/files/forms/grs-complaint-form.pdf")} className="btn btn-outline">
               {t('ডাউনলোড', 'Download')}
             </a>
           </li>

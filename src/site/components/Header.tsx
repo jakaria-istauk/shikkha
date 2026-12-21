@@ -8,6 +8,7 @@ import { isCurrent, useCurrentPage } from '../current';
 import { useDisplay } from '../display';
 import { Icon, type IconName } from './Icon';
 import { PageLink } from './PageLink';
+import { asset } from '../../shared/base';
 
 function SizeButtons() {
   const { t } = useLang();
@@ -133,7 +134,7 @@ export function Header() {
             <span className="sep" aria-hidden="true" />
             <ContrastButton id="contrast" />
             <span className="sep" aria-hidden="true" />
-            <a href="/portal/login" className="portal-link"><T en="Staff &amp; student portal">পোর্টাল লগইন</T></a>
+            <a href={asset("/portal/login")} className="portal-link"><T en="Staff &amp; student portal">পোর্টাল লগইন</T></a>
             <span className="sep" aria-hidden="true" />
             <LangButton id="lang" />
           </div>
@@ -201,7 +202,7 @@ export function Header() {
               <SizeButtons />
               <ContrastButton />
             </div>
-            <a href="/portal/login" className="portal-link"><T en="Staff &amp; student portal">পোর্টাল লগইন</T></a>
+            <a href={asset("/portal/login")} className="portal-link"><T en="Staff &amp; student portal">পোর্টাল লগইন</T></a>
           </div>
         </div>
       </nav>

@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router';
 import { T, useLang } from '../../i18n/lang';
 import { Page } from '../components/Page';
 import { Cat, LongDate, noticePath, PdfSize, published, title } from '../notices';
+import { asset } from '../../shared/base';
 
 const DESC = 'শিক্ষা মডেল কলেজের নোটিশ (প্রোটোটাইপ)';
 
@@ -89,11 +90,11 @@ export default function NoticePage() {
         </div>
         {n.pdf && (
           <p className="n-actions">
-            <a className="btn btn-primary" href={n.pdf} download>
+            <a className="btn btn-primary" href={asset(n.pdf)} download>
               <T en="Download PDF">পিডিএফ ডাউনলোড</T>
-              <PdfSize url={n.pdf} />
+              <PdfSize url={asset(n.pdf)} />
             </a>{' '}
-            <a className="btn btn-outline" href={n.pdf} target="_blank" rel="noopener">
+            <a className="btn btn-outline" href={asset(n.pdf)} target="_blank" rel="noopener">
               <T en="Open PDF">পিডিএফ খুলুন</T>
               <span className="sr-only">
                 <T en=" (opens in a new tab)"> (নতুন ট্যাবে খুলবে)</T>

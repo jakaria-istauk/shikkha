@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const dist = path.resolve('dist');
+/* must match vite.config.ts */
+const BASE = process.env.DEMO_BASE ?? '/demo/';
 const site = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 const portal = fs.readFileSync(path.join(dist, 'portal/index.html'), 'utf8');
 
@@ -31,8 +33,8 @@ for (let i = 1; i <= NOTICES; i++) write('notices/' + i + '/index.html', site);
 for (const r of PORTAL) write('portal/' + r + '/index.html', portal);
 
 /* old URLs */
-for (const r of SITE) write(r + '.html', redirect('/' + r));
-write('notice.html', redirect('/notices', "var id=new URLSearchParams(location.search).get('id');location.replace(id?'/notices/'+encodeURIComponent(id):'/notices')"));
-write('portal/login.html', redirect('/portal/login'));
+for (const r of SITE) write(r + '.html', redirect(BASE + r));
+write('notice.html', redirect(BASE + 'notices', "var id=new URLSearchParams(location.search).get('id');location.replace(" + JSON.stringify(BASE + 'notices') + "+(id?'/'+encodeURIComponent(id):''))"));
+write('portal/login.html', redirect(BASE + 'portal/login'));
 
 console.log('postbuild: ' + SITE.length + ' site routes, ' + NOTICES + ' notice folders, ' + PORTAL.length + ' portal routes, redirects for old .html links');

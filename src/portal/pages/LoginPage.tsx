@@ -5,6 +5,7 @@ import { Navigate, useNavigate } from 'react-router';
 import { Dialog } from '../components/Dialog';
 import { homeOf, keptSession, writeSession, type Role } from '../lib/session';
 import './login.css';
+import { asset } from '../../shared/base';
 
 const USERS: Record<Role, [string, string, string]> = {
   admin: ['Principal', 'User ID', 'principal'],
@@ -88,7 +89,7 @@ export default function LoginPage() {
       </div>
       <main className="pane">
         <div className="box">
-          <a className="brand" href="/"><span className="logo" aria-hidden="true">শ</span><span><b>Shikkha Model College</b><span className="muted">Management portal</span></span></a>
+          <a className="brand" href={asset("/")}><span className="logo" aria-hidden="true">শ</span><span><b>Shikkha Model College</b><span className="muted">Management portal</span></span></a>
           <h2 style={{ margin: '0 0 14px' }}>Sign in</h2>
           <form id="login" noValidate onSubmit={submit}>
             <fieldset className="roles">

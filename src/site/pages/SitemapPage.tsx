@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { useLang } from '../../i18n/lang';
 import { Page } from '../components/Page';
 import { PAGES } from '../pages';
+import { asset } from '../../shared/base';
 
 /* built from the page list in pages.ts, so it always matches the menu */
 const SECTIONS: [string, string, string][] = [
@@ -41,7 +42,7 @@ export default function SitemapPage() {
           <h2 id="sm-portal">{t('পোর্টাল', 'Portal')}</h2>
           <ul>
             <li>
-              <a href="/portal/login">{t('শিক্ষক-কর্মচারী ও শিক্ষার্থী পোর্টাল লগইন', 'Staff & student portal login')}</a>
+              <a href={asset("/portal/login")}>{t('শিক্ষক-কর্মচারী ও শিক্ষার্থী পোর্টাল লগইন', 'Staff & student portal login')}</a>
             </li>
           </ul>
         </section>

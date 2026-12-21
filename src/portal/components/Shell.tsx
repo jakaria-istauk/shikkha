@@ -6,6 +6,7 @@ import { clearSession } from '../lib/session';
 import { PAGE_IDS, PAGES, SHORT, TABS, type PageId } from '../pages';
 import { usePortal } from '../state';
 import { Icon, MoreIcon } from './Icon';
+import { asset } from '../../shared/base';
 
 /* phones: each table cell carries its column name, so CSS can show rows as cards */
 function useCardTables(ref: React.RefObject<HTMLElement | null>) {
@@ -82,7 +83,7 @@ export function Shell({ page, children, printDoc, toast }: { page: PageId; child
       <a className="sr-only" href="#content">Skip to content</a>
       <div className="app">
         <aside className={'side' + (side ? ' open' : '')} id="side" aria-label="Portal navigation" ref={sideRef}>
-          <a className="brand" href="/"><span className="logo" aria-hidden="true">শ</span><span><b>Shikkha Model College</b><small>Management portal</small></span></a>
+          <a className="brand" href={asset("/")}><span className="logo" aria-hidden="true">শ</span><span><b>Shikkha Model College</b><small>Management portal</small></span></a>
           <nav>
             {groups.map((g) => (
               <Fragment key={g}>

@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { T, useLang } from '../../i18n/lang';
 import { Page } from '../components/Page';
+import { asset } from '../../shared/base';
 
 export default function AdmissionPage() {
   const { t } = useLang();
@@ -273,14 +274,14 @@ export default function AdmissionPage() {
               en={
                 <>
                   {'The admission form is given at the office; you can also '}
-                  <a href="/files/forms/admission-form-xi.pdf">download the Class XI admission form (PDF)</a>
+                  <a href={asset("/files/forms/admission-form-xi.pdf")}>download the Class XI admission form (PDF)</a>
                   {' and bring it filled in. Other forms are on '}
                   <Link to="/downloads">Download forms</Link>.
                 </>
               }
             >
               {'ভর্তি ফরম অফিসে দেওয়া হয়; চাইলে '}
-              <a href="/files/forms/admission-form-xi.pdf">একাদশ শ্রেণির ভর্তি ফরম (পিডিএফ) ডাউনলোড</a>
+              <a href={asset("/files/forms/admission-form-xi.pdf")}>একাদশ শ্রেণির ভর্তি ফরম (পিডিএফ) ডাউনলোড</a>
               {' করে পূরণ করে আনতে পারেন। অন্যান্য ফরম '}
               <Link to="/downloads">ফরম ডাউনলোড</Link>
               {' পাতায়।'}

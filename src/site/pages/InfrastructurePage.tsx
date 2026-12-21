@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { T, useLang } from '../../i18n/lang';
 import { Page } from '../components/Page';
+import { asset } from '../../shared/base';
 
 export default function InfrastructurePage() {
   const { t } = useLang();
@@ -20,7 +21,7 @@ export default function InfrastructurePage() {
       <div className="grid-2" style={{ marginBottom: '20px' }}>
         <figure className="card fac">
           <img
-            src="/images/classroom.jpg"
+            src={asset("/images/classroom.jpg")}
             alt={t('মাল্টিমিডিয়া শ্রেণিকক্ষে পাঠদান', 'Lesson in a multimedia classroom')}
             loading="lazy"
           />
@@ -35,7 +36,7 @@ export default function InfrastructurePage() {
           </figcaption>
         </figure>
         <figure className="card fac">
-          <img src="/images/lab.jpg" alt={t('রসায়ন গবেষণাগার', 'Chemistry laboratory')} loading="lazy" />
+          <img src={asset("/images/lab.jpg")} alt={t('রসায়ন গবেষণাগার', 'Chemistry laboratory')} loading="lazy" />
           <figcaption>
             <h3>{t('বিজ্ঞান গবেষণাগার', 'Science laboratories')}</h3>
             <p>
@@ -48,7 +49,7 @@ export default function InfrastructurePage() {
         </figure>
         <figure className="card fac">
           <img
-            src="/images/library.jpg"
+            src={asset("/images/library.jpg")}
             alt={t('কেন্দ্রীয় গ্রন্থাগারের পাঠকক্ষ', 'Central library reading room')}
             loading="lazy"
           />
@@ -64,7 +65,7 @@ export default function InfrastructurePage() {
         </figure>
         <figure className="card fac">
           <img
-            src="/images/campus.jpg"
+            src={asset("/images/campus.jpg")}
             alt={t('কলেজ ক্যাম্পাস ও খেলার মাঠ', 'College campus and playground')}
             loading="lazy"
           />

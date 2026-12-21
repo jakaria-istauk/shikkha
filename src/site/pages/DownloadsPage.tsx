@@ -1,5 +1,6 @@
 import { T, useLang } from '../../i18n/lang';
 import { Page } from '../components/Page';
+import { asset } from '../../shared/base';
 
 export default function DownloadsPage() {
   const { t } = useLang();
@@ -29,7 +30,7 @@ export default function DownloadsPage() {
         <ul className="files card">
           <li>
             <div>
-              <a href="/files/forms/admission-form-xi.pdf">
+              <a href={asset("/files/forms/admission-form-xi.pdf")}>
                 {t('একাদশ শ্রেণির ভর্তি ফরম, ২০২৬-২৭', 'Class XI admission form, 2026-27')}
               </a>
               <div className="meta">
@@ -38,7 +39,7 @@ export default function DownloadsPage() {
             </div>
             <a
               className="btn btn-outline"
-              href="/files/forms/admission-form-xi.pdf"
+              href={asset("/files/forms/admission-form-xi.pdf")}
               download
               aria-label={t('ডাউনলোড: একাদশ শ্রেণির ভর্তি ফরম', 'Download: Class XI admission form')}
             >
@@ -47,7 +48,7 @@ export default function DownloadsPage() {
           </li>
           <li>
             <div>
-              <a href="/files/forms/testimonial-application.pdf">
+              <a href={asset("/files/forms/testimonial-application.pdf")}>
                 {t('প্রশংসাপত্রের আবেদন', 'Application for testimonial')}
               </a>
               <div className="meta">
@@ -56,7 +57,7 @@ export default function DownloadsPage() {
             </div>
             <a
               className="btn btn-outline"
-              href="/files/forms/testimonial-application.pdf"
+              href={asset("/files/forms/testimonial-application.pdf")}
               download
               aria-label={t('ডাউনলোড: প্রশংসাপত্রের আবেদন', 'Download: Application for testimonial')}
             >
@@ -65,7 +66,7 @@ export default function DownloadsPage() {
           </li>
           <li>
             <div>
-              <a href="/files/forms/tc-application.pdf">
+              <a href={asset("/files/forms/tc-application.pdf")}>
                 {t('ছাড়পত্রের (টিসি) আবেদন', 'Application for transfer certificate (TC)')}
               </a>
               <div className="meta">
@@ -74,7 +75,7 @@ export default function DownloadsPage() {
             </div>
             <a
               className="btn btn-outline"
-              href="/files/forms/tc-application.pdf"
+              href={asset("/files/forms/tc-application.pdf")}
               download
               aria-label={t('ডাউনলোড: ছাড়পত্রের আবেদন', 'Download: Application for transfer certificate')}
             >
@@ -83,14 +84,14 @@ export default function DownloadsPage() {
           </li>
           <li>
             <div>
-              <a href="/files/forms/leave-application.pdf">{t('শিক্ষার্থীর ছুটির আবেদন', 'Student leave application')}</a>
+              <a href={asset("/files/forms/leave-application.pdf")}>{t('শিক্ষার্থীর ছুটির আবেদন', 'Student leave application')}</a>
               <div className="meta">
                 <span>{t('পিডিএফ · ২.৪ কেবি · ১৫ জানুয়ারি ২০২৬', 'PDF · 2.4 KB · 15 January 2026')}</span>
               </div>
             </div>
             <a
               className="btn btn-outline"
-              href="/files/forms/leave-application.pdf"
+              href={asset("/files/forms/leave-application.pdf")}
               download
               aria-label={t('ডাউনলোড: শিক্ষার্থীর ছুটির আবেদন', 'Download: Student leave application')}
             >
@@ -99,7 +100,7 @@ export default function DownloadsPage() {
           </li>
           <li>
             <div>
-              <a href="/files/forms/fee-waiver-application.pdf">
+              <a href={asset("/files/forms/fee-waiver-application.pdf")}>
                 {t('বেতন মওকুফের আবেদন', 'Application for tuition fee waiver')}
               </a>
               <div className="meta">
@@ -108,7 +109,7 @@ export default function DownloadsPage() {
             </div>
             <a
               className="btn btn-outline"
-              href="/files/forms/fee-waiver-application.pdf"
+              href={asset("/files/forms/fee-waiver-application.pdf")}
               download
               aria-label={t('ডাউনলোড: বেতন মওকুফের আবেদন', 'Download: Application for tuition fee waiver')}
             >
@@ -124,7 +125,7 @@ export default function DownloadsPage() {
         <ul className="files card">
           <li>
             <div>
-              <a href="/files/forms/rti-application-form-ka.pdf">
+              <a href={asset("/files/forms/rti-application-form-ka.pdf")}>
                 {t('তথ্য প্রাপ্তির আবেদন (তথ্য অধিকার ফরম “ক”)', 'Application for information (RTI Form “Ka”)')}
               </a>
               <div className="meta">
@@ -133,7 +134,7 @@ export default function DownloadsPage() {
             </div>
             <a
               className="btn btn-outline"
-              href="/files/forms/rti-application-form-ka.pdf"
+              href={asset("/files/forms/rti-application-form-ka.pdf")}
               download
               aria-label={t('ডাউনলোড: তথ্য প্রাপ্তির আবেদন ফরম ক', 'Download: RTI Form Ka')}
             >
@@ -142,7 +143,7 @@ export default function DownloadsPage() {
           </li>
           <li>
             <div>
-              <a href="/files/forms/rti-appeal-form-kha.pdf">
+              <a href={asset("/files/forms/rti-appeal-form-kha.pdf")}>
                 {t('আপিল আবেদন (তথ্য অধিকার ফরম “খ”)', 'RTI appeal application (Form “Kha”)')}
               </a>
               <div className="meta">
@@ -151,7 +152,7 @@ export default function DownloadsPage() {
             </div>
             <a
               className="btn btn-outline"
-              href="/files/forms/rti-appeal-form-kha.pdf"
+              href={asset("/files/forms/rti-appeal-form-kha.pdf")}
               download
               aria-label={t('ডাউনলোড: আপিল আবেদন ফরম খ', 'Download: RTI appeal Form Kha')}
             >
@@ -160,7 +161,7 @@ export default function DownloadsPage() {
           </li>
           <li>
             <div>
-              <a href="/files/forms/grs-complaint-form.pdf">
+              <a href={asset("/files/forms/grs-complaint-form.pdf")}>
                 {t('অভিযোগ ফরম (জিআরএস)', 'Grievance / complaint form (GRS)')}
               </a>
               <div className="meta">
@@ -169,7 +170,7 @@ export default function DownloadsPage() {
             </div>
             <a
               className="btn btn-outline"
-              href="/files/forms/grs-complaint-form.pdf"
+              href={asset("/files/forms/grs-complaint-form.pdf")}
               download
               aria-label={t('ডাউনলোড: অভিযোগ ফরম', 'Download: Grievance complaint form')}
             >

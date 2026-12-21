@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { bnNum, T, useLang } from '../../i18n/lang';
 import type { Notice } from '../../data/types';
 import { Cat, isNew, noticePath, PdfSize, ShortMonth, title } from '../notices';
+import { asset } from '../../shared/base';
 
 /** A notice's PDF download link with its size. */
 export function PdfLink({ n }: { n: Notice }) {
@@ -9,9 +10,9 @@ export function PdfLink({ n }: { n: Notice }) {
   if (!n.pdf) return null;
   const ti = title(n);
   return (
-    <a className="dl" href={n.pdf} download aria-label={t(ti.bn + ' — পিডিএফ ডাউনলোড', ti.en + ' — download PDF')}>
+    <a className="dl" href={asset(n.pdf)} download aria-label={t(ti.bn + ' — পিডিএফ ডাউনলোড', ti.en + ' — download PDF')}>
       <T en="PDF">পিডিএফ</T>
-      <PdfSize url={n.pdf} />
+      <PdfSize url={asset(n.pdf)} />
     </a>
   );
 }
