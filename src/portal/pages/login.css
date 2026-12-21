@@ -1,0 +1,31 @@
+/* Sign-in page only (was the inline <style> of portal/login.html, with body scoped to .login-page). */
+.login-page{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.login-page .art{position:relative;background:#004d38 url(/images/classroom.jpg) center/cover;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:40px}
+.login-page .art::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,45,33,.35),rgba(0,45,33,.9))}
+.login-page .art>*{position:relative}
+.login-page .art h1{margin:0 0 6px;font-size:2rem}
+.login-page .art p{margin:0;max-width:46ch;opacity:.92}
+.login-page .pane{display:flex;align-items:center;justify-content:center;padding:32px 16px;background:var(--card)}
+.login-page .box{width:100%;max-width:380px}
+.login-page .brand{display:flex;gap:12px;align-items:center;margin-bottom:22px;text-decoration:none;color:var(--ink)}
+.login-page .brand .logo{width:48px;height:48px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.2rem;border:3px solid var(--green-tint)}
+.login-page .brand b{display:block;font-size:1.15rem;color:var(--green);line-height:1.2}
+.login-page .roles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 16px;padding:0;border:0}
+.login-page .roles legend{font-weight:600;margin-bottom:6px;padding:0}
+.login-page .roles label{border:1px solid var(--line);border-radius:8px;padding:8px 4px;text-align:center;cursor:pointer;font-size:.88rem}
+.login-page .roles input{position:absolute;opacity:0}
+.login-page .roles input:checked+span{color:var(--green);font-weight:700}
+.login-page .roles label:has(input:checked){border-color:var(--green);background:var(--green-tint)}
+.login-page .roles label:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.login-page form .field{margin-bottom:12px}
+.login-page form .field input{padding:9px 12px;font-size:1rem}
+.login-page .note{font-size:.82rem;color:var(--warn);background:var(--warn-bg);border-radius:8px;padding:8px 10px;margin-top:14px}
+.login-page .row2{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;margin-bottom:4px;gap:8px;flex-wrap:wrap}
+.login-page .hint{font-size:.8rem;color:var(--muted);margin:0 0 14px}
+.login-page .linkbtn{background:none;border:0;padding:0;color:var(--green);text-decoration:underline;cursor:pointer;font-size:.9rem}
+.login-page .ferr{color:var(--bad);font-size:.82rem;font-weight:600}
+.login-page .ferr:empty{display:none}
+#fp form{display:grid;gap:12px;padding:18px}
+#fp .field{margin:0 0 12px}
+#fp .actions{display:flex;justify-content:flex-end;gap:8px}
+@media (max-width:860px){.login-page{grid-template-columns:1fr}.login-page .art{min-height:200px;padding:24px 16px}.login-page .art h1{font-size:1.4rem}}
