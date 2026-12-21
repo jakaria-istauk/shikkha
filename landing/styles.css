@@ -115,3 +115,9 @@ code{font-size:.9em;background:var(--green-tint);padding:1px 6px;border-radius:5
   .frame-phone{width:34%}
   .actions .btn{flex:1 1 auto;justify-content:center}
 }
+
+/* language: Bangla by default (html[lang=bn]); the toggle switches html[lang] */
+html[lang="bn"] .t-en,html[lang="en"] .t-bn{display:none!important}
+.lang-toggle{min-height:40px;padding:6px 14px;border:2px solid var(--green);border-radius:10px;background:#fff;color:var(--green);font:inherit;font-weight:600;font-size:.95rem;cursor:pointer}
+.lang-toggle:hover{background:var(--green-tint)}
+@media (max-width:680px){.top-in{gap:10px}.lang-toggle{padding:6px 10px}}

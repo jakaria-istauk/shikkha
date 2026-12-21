@@ -1,30 +1,34 @@
 <!doctype html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shikkha: College Website and Management Portal for Bangladesh</title>
-<meta name="description" content="Shikkha is a bilingual (Bangla and English) college website and management portal for schools and colleges in Bangladesh: notices, results, admission, fees, accounts and more. Try the live demo.">
+<title>শিক্ষা: স্কুল ও কলেজের ওয়েবসাইট ও ম্যানেজমেন্ট পোর্টাল</title>
+<meta name="description" content="শিক্ষা: বাংলাদেশের স্কুল ও কলেজের জন্য দ্বিভাষিক (বাংলা ও ইংরেজি) ওয়েবসাইট ও ম্যানেজমেন্ট পোর্টাল। নোটিশ, ফলাফল, ভর্তি, ফি আদায়, আয়-ব্যয় ও হিসাব এক জায়গায়। লাইভ ডেমো দেখুন।">
 <link rel="canonical" href="https://shikkha.oorol.com/">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Jakaria Istauk">
 <meta name="theme-color" content="#006a4e">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>
+  /* Bangla by default; the visitor's choice (shared with the demo) wins. Set before paint to avoid a flash. */
+  try { if (localStorage.getItem('pc-lang') === 'en') document.documentElement.lang = 'en'; } catch (e) {}
+</script>
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Shikkha">
+<meta property="og:site_name" content="Shikkha · শিক্ষা">
 <meta property="og:url" content="https://shikkha.oorol.com/">
-<meta property="og:title" content="Shikkha: College Website and Management Portal for Bangladesh">
-<meta property="og:description" content="A Bangla-first website and an all-in-one management portal for schools and colleges: notices, results, admission, fee collection, income, expense and accounts.">
+<meta property="og:title" content="শিক্ষা: স্কুল ও কলেজের ওয়েবসাইট ও ম্যানেজমেন্ট পোর্টাল">
+<meta property="og:description" content="বাংলা-প্রধান কলেজ ওয়েবসাইট এবং ফলাফল, ফি ও হিসাবের জন্য একটি ম্যানেজমেন্ট পোর্টাল। A Bangla-first college website and management portal for schools and colleges in Bangladesh.">
 <meta property="og:image" content="https://shikkha.oorol.com/images/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Shikkha management portal dashboard with income, expense and fee status">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="bn_BD">
+<meta property="og:image:alt" content="শিক্ষা কলেজ ওয়েবসাইট ও ম্যানেজমেন্ট পোর্টাল">
+<meta property="og:locale" content="bn_BD">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Shikkha: College Website and Management Portal for Bangladesh">
-<meta name="twitter:description" content="Bangla-first college website plus a management portal for results, fees and accounts. Try the live demo.">
+<meta name="twitter:title" content="শিক্ষা: স্কুল ও কলেজের ওয়েবসাইট ও ম্যানেজমেন্ট পোর্টাল">
+<meta name="twitter:description" content="বাংলা-প্রধান কলেজ ওয়েবসাইট এবং ফলাফল, ফি ও হিসাবের ম্যানেজমেন্ট পোর্টাল। লাইভ ডেমো দেখুন।">
 <meta name="twitter:image" content="https://shikkha.oorol.com/images/og.jpg">
 
 <script type="application/ld+json">
@@ -35,21 +39,22 @@
       "@type": "WebSite",
       "@id": "https://shikkha.oorol.com/#website",
       "url": "https://shikkha.oorol.com/",
-      "name": "Shikkha",
-      "inLanguage": ["en", "bn"]
+      "name": "শিক্ষা",
+      "alternateName": "Shikkha",
+      "inLanguage": ["bn", "en"]
     },
     {
       "@type": "SoftwareApplication",
-      "name": "Shikkha",
-      "alternateName": "শিক্ষা",
+      "name": "শিক্ষা",
+      "alternateName": "Shikkha",
       "url": "https://shikkha.oorol.com/",
       "applicationCategory": "EducationalApplication",
       "applicationSubCategory": "School management system",
       "operatingSystem": "Web browser",
       "inLanguage": ["bn", "en"],
-      "description": "A bilingual college website and management portal for schools and colleges in Bangladesh: notices, results, admission, fee collection, income, expense and accounts.",
+      "description": "বাংলাদেশের স্কুল ও কলেজের জন্য দ্বিভাষিক ওয়েবসাইট ও ম্যানেজমেন্ট পোর্টাল: নোটিশ, ফলাফল, ভর্তি, ফি আদায়, আয়-ব্যয় ও হিসাব। A bilingual college website and management portal for schools and colleges in Bangladesh.",
       "screenshot": ["https://shikkha.oorol.com/images/portal-dashboard.webp", "https://shikkha.oorol.com/images/website-home.webp"],
-      "featureList": ["Bangla and English website", "Notices with PDF downloads", "Online result lookup and marksheets", "Fee collection with money receipts", "Income, expense and voucher accounts", "Role-based portal for principal, accountant, teachers and students"],
+      "featureList": ["বাংলা ও ইংরেজি ওয়েবসাইট", "পিডিএফসহ নোটিশ", "অনলাইনে ফলাফল ও মার্কশিট", "মানি রিসিটসহ ফি আদায়", "আয়, ব্যয় ও ভাউচার হিসাব", "অধ্যক্ষ, হিসাব শাখা, শিক্ষক ও শিক্ষার্থীর জন্য আলাদা পোর্টাল"],
       "author": { "@type": "Person", "name": "Jakaria Istauk", "url": "https://jakaria.com.bd" }
     }
   ]
@@ -62,23 +67,26 @@
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to main content</a>
+<a class="skip" href="#main"><span class="t-bn">মূল বিষয়বস্তুতে যান</span><span class="t-en" lang="en">Skip to main content</span></a>
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="/" aria-label="Shikkha home">
+    <a class="brand" href="/" aria-label="শিক্ষা · Shikkha">
       <span class="logo" aria-hidden="true">শ</span>
-      <span class="brand-text"><b>Shikkha</b><small lang="bn">শিক্ষা</small></span>
+      <span class="brand-text"><b>শিক্ষা</b><small lang="en">Shikkha</small></span>
     </a>
-    <nav aria-label="Main">
+    <nav aria-label="মূল মেনু" data-en-aria-label="Main">
       <ul class="nav">
-        <li><a href="#features">Features</a></li>
-        <li><a href="#portal">Portal</a></li>
-        <li><a href="#screens">Screens</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#features"><span class="t-bn">সুবিধা</span><span class="t-en" lang="en">Features</span></a></li>
+        <li><a href="#portal"><span class="t-bn">পোর্টাল</span><span class="t-en" lang="en">Portal</span></a></li>
+        <li><a href="#screens"><span class="t-bn">স্ক্রিন</span><span class="t-en" lang="en">Screens</span></a></li>
+        <li><a href="#contact"><span class="t-bn">যোগাযোগ</span><span class="t-en" lang="en">Contact</span></a></li>
       </ul>
     </nav>
-    <a class="btn btn-sm btn-primary" href="/demo/">Live demo</a>
+    <button type="button" class="lang-toggle" id="lang-toggle">
+      <span class="t-bn" lang="en">English</span><span class="t-en" lang="bn">বাংলা</span>
+    </button>
+    <a class="btn btn-sm btn-primary" href="/demo/"><span class="t-bn">লাইভ ডেমো</span><span class="t-en" lang="en">Live demo</span></a>
   </div>
 </header>
 
@@ -86,68 +94,70 @@
   <section class="hero">
     <div class="wrap hero-in">
       <div class="hero-copy">
-        <p class="eyebrow">For schools and colleges in Bangladesh</p>
-        <h1>A college website and management portal, in Bangla and English</h1>
-        <p class="bn" lang="bn">স্কুল ও কলেজের জন্য দ্বিভাষিক ওয়েবসাইট ও ম্যানেজমেন্ট পোর্টাল</p>
-        <p class="lead">Shikkha gives your institution a public website that parents can actually use, and one portal where the principal, accounts office, teachers and students handle results, fees and accounts.</p>
+        <p class="eyebrow"><span class="t-bn">বাংলাদেশের স্কুল ও কলেজের জন্য</span><span class="t-en" lang="en">For schools and colleges in Bangladesh</span></p>
+        <h1><span class="t-bn">বাংলা ও ইংরেজিতে কলেজের ওয়েবসাইট ও ম্যানেজমেন্ট পোর্টাল</span><span class="t-en" lang="en">A college website and management portal, in Bangla and English</span></h1>
+        <p class="lead">
+          <span class="t-bn">শিক্ষা আপনার প্রতিষ্ঠানকে দেয় এমন একটি ওয়েবসাইট যা অভিভাবকেরা সহজে ব্যবহার করতে পারেন, আর একটি পোর্টাল যেখানে অধ্যক্ষ, হিসাব শাখা, শিক্ষক ও শিক্ষার্থীরা ফলাফল, ফি ও হিসাব সামলান।</span>
+          <span class="t-en" lang="en">Shikkha gives your institution a public website that parents can actually use, and one portal where the principal, accounts office, teachers and students handle results, fees and accounts.</span>
+        </p>
         <div class="actions">
-          <a class="btn btn-primary" href="/demo/">See the website demo</a>
-          <a class="btn btn-outline" href="/demo/portal/login">Open the portal demo</a>
+          <a class="btn btn-primary" href="/demo/"><span class="t-bn">ওয়েবসাইটের ডেমো দেখুন</span><span class="t-en" lang="en">See the website demo</span></a>
+          <a class="btn btn-outline" href="/demo/portal/login"><span class="t-bn">পোর্টালের ডেমো খুলুন</span><span class="t-en" lang="en">Open the portal demo</span></a>
         </div>
-        <p class="note">The demo uses a sample college with invented data. In the portal, any password works.</p>
+        <p class="note"><span class="t-bn">ডেমোতে একটি নমুনা কলেজ ও কাল্পনিক তথ্য ব্যবহার হয়েছে। পোর্টালে যেকোনো পাসওয়ার্ড চলবে।</span><span class="t-en" lang="en">The demo uses a sample college with invented data. In the portal, any password works.</span></p>
       </div>
       <div class="hero-shots">
         <figure class="frame frame-desktop">
           <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-          <img src="/images/website-home.webp" width="1280" height="800" alt="Shikkha college website home page in Bangla, with the notice ticker, admission card and services" fetchpriority="high">
+          <img src="/images/website-home.webp" width="1280" height="800" alt="বাংলায় কলেজ ওয়েবসাইটের প্রথম পাতা: নোটিশ, ভর্তি তথ্য ও সেবাসমূহ" data-en-alt="College website home page in Bangla, with the notice ticker, admission card and services" fetchpriority="high">
         </figure>
         <figure class="frame frame-phone">
-          <img src="/images/phone-notices.webp" width="390" height="844" alt="The website on a phone: notice list with an app-style bottom tab bar">
+          <img src="/images/phone-notices.webp" width="390" height="844" alt="ফোনে ওয়েবসাইট: নোটিশের তালিকা ও অ্যাপের মতো নিচের ট্যাব বার" data-en-alt="The website on a phone: notice list with an app-style bottom tab bar">
         </figure>
       </div>
     </div>
   </section>
 
-  <section class="strip" aria-label="Highlights">
+  <section class="strip" aria-label="মূল বৈশিষ্ট্য" data-en-aria-label="Highlights">
     <ul class="wrap strip-in">
-      <li><b>Bangla first</b><span>with a one-tap English switch</span></li>
-      <li><b>Accessible</b><span>text size, high contrast, keyboard friendly</span></li>
-      <li><b>Mobile ready</b><span>app-style layout on phones</span></li>
-      <li><b>Government pages</b><span>citizen charter, RTI, GRS, APA, integrity</span></li>
+      <li><b><span class="t-bn">বাংলা প্রথমে</span><span class="t-en" lang="en">Bangla first</span></b><span><span class="t-bn">এক ক্লিকে ইংরেজিতে বদলানো যায়</span><span class="t-en" lang="en">with a one-tap English switch</span></span></li>
+      <li><b><span class="t-bn">সবার জন্য সহজ</span><span class="t-en" lang="en">Accessible</span></b><span><span class="t-bn">লেখার আকার, উচ্চ কন্ট্রাস্ট, কিবোর্ডে চালানো যায়</span><span class="t-en" lang="en">text size, high contrast, keyboard friendly</span></span></li>
+      <li><b><span class="t-bn">মোবাইলে সুবিধাজনক</span><span class="t-en" lang="en">Mobile ready</span></b><span><span class="t-bn">ফোনে অ্যাপের মতো নকশা</span><span class="t-en" lang="en">app-style layout on phones</span></span></li>
+      <li><b><span class="t-bn">সরকারি পাতাগুলো তৈরি</span><span class="t-en" lang="en">Government pages</span></b><span><span class="t-bn">সিটিজেন চার্টার, তথ্য অধিকার, জিআরএস, এপিএ, শুদ্ধাচার</span><span class="t-en" lang="en">citizen charter, RTI, GRS, APA, integrity</span></span></li>
     </ul>
   </section>
 
   <section id="features" class="section">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Public website</p>
-        <h2>Everything parents and students look for</h2>
-        <p>Built against the Bangladesh government website and accessibility guidelines, so the pages an institution must publish are already there.</p>
+        <p class="eyebrow"><span class="t-bn">পাবলিক ওয়েবসাইট</span><span class="t-en" lang="en">Public website</span></p>
+        <h2><span class="t-bn">অভিভাবক ও শিক্ষার্থীরা যা খোঁজেন, সব এক জায়গায়</span><span class="t-en" lang="en">Everything parents and students look for</span></h2>
+        <p><span class="t-bn">বাংলাদেশ সরকারের ওয়েবসাইট ও অ্যাক্সেসিবিলিটি নির্দেশিকা মেনে তৈরি, তাই প্রতিষ্ঠানের যেসব পাতা প্রকাশ করা বাধ্যতামূলক সেগুলো আগে থেকেই আছে।</span><span class="t-en" lang="en">Built against the Bangladesh government website and accessibility guidelines, so the pages an institution must publish are already there.</span></p>
       </div>
       <div class="cards">
         <article class="card">
-          <h3>Notices that stay current</h3>
-          <p>Notices published from the portal appear on the website at once, with categories, search, PDF downloads and a scrolling headline ticker.</p>
+          <h3><span class="t-bn">সবসময় হালনাগাদ নোটিশ</span><span class="t-en" lang="en">Notices that stay current</span></h3>
+          <p><span class="t-bn">পোর্টাল থেকে প্রকাশ করা নোটিশ সঙ্গে সঙ্গে ওয়েবসাইটে দেখা যায়: বিভাগ, খোঁজার সুবিধা, পিডিএফ ডাউনলোড ও চলমান শিরোনাম।</span><span class="t-en" lang="en">Notices published from the portal appear on the website at once, with categories, search, PDF downloads and a scrolling headline ticker.</span></p>
         </article>
         <article class="card">
-          <h3>Online results</h3>
-          <p>Students look up their result by class, group and roll and print a marksheet with GPA, calculated with the HSC grading rules.</p>
+          <h3><span class="t-bn">অনলাইনে ফলাফল</span><span class="t-en" lang="en">Online results</span></h3>
+          <p><span class="t-bn">শ্রেণি, বিভাগ ও রোল দিয়ে শিক্ষার্থীরা ফলাফল দেখে মার্কশিট প্রিন্ট করতে পারে; জিপিএ হিসাব হয় এইচএসসির নিয়মে।</span><span class="t-en" lang="en">Students look up their result by class, group and roll and print a marksheet with GPA, calculated with the HSC grading rules.</span></p>
         </article>
         <article class="card">
-          <h3>Admission and fees</h3>
-          <p>Admission steps, seats and documents, a fee schedule with bKash, Nagad and bank options, and downloadable application forms.</p>
+          <h3><span class="t-bn">ভর্তি ও ফি</span><span class="t-en" lang="en">Admission and fees</span></h3>
+          <p><span class="t-bn">ভর্তির ধাপ, আসন ও কাগজপত্র, বিকাশ, নগদ ও ব্যাংকে পরিশোধের তথ্যসহ ফি তালিকা এবং ডাউনলোডযোগ্য আবেদন ফরম।</span><span class="t-en" lang="en">Admission steps, seats and documents, a fee schedule with bKash, Nagad and bank options, and downloadable application forms.</span></p>
         </article>
         <article class="card">
-          <h3>Academic information</h3>
-          <p>Departments, teachers with a search filter, office staff, class routine by class and group, academic calendar and syllabus.</p>
+          <h3><span class="t-bn">একাডেমিক তথ্য</span><span class="t-en" lang="en">Academic information</span></h3>
+          <p><span class="t-bn">বিভাগ, খোঁজার সুবিধাসহ শিক্ষক তালিকা, অফিস স্টাফ, শ্রেণি ও বিভাগভিত্তিক ক্লাস রুটিন, একাডেমিক ক্যালেন্ডার ও সিলেবাস।</span><span class="t-en" lang="en">Departments, teachers with a search filter, office staff, class routine by class and group, academic calendar and syllabus.</span></p>
         </article>
         <article class="card">
-          <h3>Governance pages</h3>
-          <p>Citizen charter, right to information, grievance redress, annual performance agreement and integrity strategy, ready to fill in.</p>
+          <h3><span class="t-bn">সুশাসনের পাতা</span><span class="t-en" lang="en">Governance pages</span></h3>
+          <p><span class="t-bn">সিটিজেন চার্টার, তথ্য অধিকার, অভিযোগ প্রতিকার, বার্ষিক কর্মসম্পাদন চুক্তি ও শুদ্ধাচার কৌশল, শুধু তথ্য বসানোর অপেক্ষায়।</span><span class="t-en" lang="en">Citizen charter, right to information, grievance redress, annual performance agreement and integrity strategy, ready to fill in.</span></p>
         </article>
         <article class="card">
-          <h3>Gallery, contact and search</h3>
-          <p>A photo gallery with a keyboard-friendly viewer, contact and feedback forms with clear error messages, and site-wide search.</p>
+          <h3><span class="t-bn">গ্যালারি, যোগাযোগ ও খোঁজ</span><span class="t-en" lang="en">Gallery, contact and search</span></h3>
+          <p><span class="t-bn">কিবোর্ডে চালানো যায় এমন ছবির গ্যালারি, স্পষ্ট ত্রুটি-বার্তাসহ যোগাযোগ ও মতামত ফরম, আর পুরো সাইটে খোঁজার সুবিধা।</span><span class="t-en" lang="en">A photo gallery with a keyboard-friendly viewer, contact and feedback forms with clear error messages, and site-wide search.</span></p>
         </article>
       </div>
     </div>
@@ -156,22 +166,22 @@
   <section id="portal" class="section section-alt">
     <div class="wrap split">
       <div>
-        <p class="eyebrow">Management portal</p>
-        <h2>One place for the office, teachers and students</h2>
-        <p>Each person signs in to the part they need. The principal sees everything; the accounts office handles money; teachers enter marks; students see their own results and fees.</p>
+        <p class="eyebrow"><span class="t-bn">ম্যানেজমেন্ট পোর্টাল</span><span class="t-en" lang="en">Management portal</span></p>
+        <h2><span class="t-bn">অফিস, শিক্ষক ও শিক্ষার্থীর জন্য এক জায়গা</span><span class="t-en" lang="en">One place for the office, teachers and students</span></h2>
+        <p><span class="t-bn">প্রত্যেকে নিজের প্রয়োজনীয় অংশে লগইন করেন। অধ্যক্ষ সব দেখেন; হিসাব শাখা টাকার কাজ সামলায়; শিক্ষকেরা নম্বর দেন; শিক্ষার্থীরা নিজের ফলাফল ও ফি দেখে।</span><span class="t-en" lang="en">Each person signs in to the part they need. The principal sees everything; the accounts office handles money; teachers enter marks; students see their own results and fees.</span></p>
         <ul class="ticks">
-          <li><b>Students:</b> records by class, group and session, with fee status.</li>
-          <li><b>Result sheet:</b> marks entry, merit order, GPA and printable marksheets.</li>
-          <li><b>Fee collection:</b> find a student, collect months with late fines, print a money receipt.</li>
-          <li><b>Income and expense:</b> filters, totals by head, CSV export and an approval step for expenses.</li>
-          <li><b>Accounts:</b> cash, bank and mobile balances, a cash book and contra vouchers between accounts.</li>
-          <li><b>Notices:</b> write, publish or keep as draft; published notices go straight to the website.</li>
+          <li><span class="t-bn"><b>শিক্ষার্থী:</b> শ্রেণি, বিভাগ ও সেশন অনুযায়ী তথ্য, ফি পরিশোধের অবস্থাসহ।</span><span class="t-en" lang="en"><b>Students:</b> records by class, group and session, with fee status.</span></li>
+          <li><span class="t-bn"><b>ফলাফল শিট:</b> নম্বর দেওয়া, মেধাক্রম, জিপিএ ও প্রিন্টযোগ্য মার্কশিট।</span><span class="t-en" lang="en"><b>Result sheet:</b> marks entry, merit order, GPA and printable marksheets.</span></li>
+          <li><span class="t-bn"><b>ফি আদায়:</b> শিক্ষার্থী খুঁজে বিলম্ব ফিসহ মাসের বেতন নিন, মানি রিসিট প্রিন্ট করুন।</span><span class="t-en" lang="en"><b>Fee collection:</b> find a student, collect months with late fines, print a money receipt.</span></li>
+          <li><span class="t-bn"><b>আয় ও ব্যয়:</b> ফিল্টার, খাতভিত্তিক মোট, CSV এক্সপোর্ট এবং ব্যয়ের অনুমোদন।</span><span class="t-en" lang="en"><b>Income and expense:</b> filters, totals by head, CSV export and an approval step for expenses.</span></li>
+          <li><span class="t-bn"><b>হিসাব:</b> নগদ, ব্যাংক ও মোবাইল ব্যালান্স, ক্যাশ বুক এবং এক হিসাব থেকে আরেক হিসাবে কন্ট্রা ভাউচার।</span><span class="t-en" lang="en"><b>Accounts:</b> cash, bank and mobile balances, a cash book and contra vouchers between accounts.</span></li>
+          <li><span class="t-bn"><b>নোটিশ:</b> লিখে প্রকাশ করুন বা খসড়া রাখুন; প্রকাশিত নোটিশ সরাসরি ওয়েবসাইটে যায়।</span><span class="t-en" lang="en"><b>Notices:</b> write, publish or keep as draft; published notices go straight to the website.</span></li>
         </ul>
-        <p><a class="btn btn-primary" href="/demo/portal/login">Try the portal</a></p>
+        <p><a class="btn btn-primary" href="/demo/portal/login"><span class="t-bn">পোর্টাল চালিয়ে দেখুন</span><span class="t-en" lang="en">Try the portal</span></a></p>
       </div>
       <figure class="frame frame-desktop">
         <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-        <img src="/images/portal-dashboard.webp" width="1280" height="800" alt="Portal dashboard with students enrolled, income, expense, closing balance and a monthly income and expense chart" loading="lazy">
+        <img src="/images/portal-dashboard.webp" width="1280" height="800" alt="পোর্টালের ড্যাশবোর্ড: শিক্ষার্থী সংখ্যা, আয়, ব্যয়, সমাপনী ব্যালান্স ও মাসভিত্তিক আয়-ব্যয়ের চার্ট" data-en-alt="Portal dashboard with students enrolled, income, expense, closing balance and a monthly income and expense chart" loading="lazy">
       </figure>
     </div>
   </section>
@@ -179,21 +189,21 @@
   <section id="screens" class="section">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Screens</p>
-        <h2>See it before you ask</h2>
+        <p class="eyebrow"><span class="t-bn">স্ক্রিন</span><span class="t-en" lang="en">Screens</span></p>
+        <h2><span class="t-bn">জিজ্ঞেস করার আগেই দেখে নিন</span><span class="t-en" lang="en">See it before you ask</span></h2>
       </div>
       <div class="shots">
         <figure>
-          <img src="/images/portal-fees.webp" width="1280" height="800" alt="Fee collection screen with a student selected, months to pay, payment method and total" loading="lazy">
-          <figcaption>Fee collection with money receipts</figcaption>
+          <img src="/images/portal-fees.webp" width="1280" height="800" alt="ফি আদায়ের স্ক্রিন: নির্বাচিত শিক্ষার্থী, পরিশোধের মাস, পরিশোধের মাধ্যম ও মোট" data-en-alt="Fee collection screen with a student selected, months to pay, payment method and total" loading="lazy">
+          <figcaption><span class="t-bn">মানি রিসিটসহ ফি আদায়</span><span class="t-en" lang="en">Fee collection with money receipts</span></figcaption>
         </figure>
         <figure>
-          <img src="/images/website-result.webp" width="1280" height="800" alt="Result lookup on the website showing an academic transcript with subject-wise marks, grades and GPA" loading="lazy">
-          <figcaption>Result lookup and marksheet</figcaption>
+          <img src="/images/website-result.webp" width="1280" height="800" alt="ওয়েবসাইটে ফলাফল: বিষয়ভিত্তিক নম্বর, গ্রেড ও জিপিএসহ একাডেমিক ট্রান্সক্রিপ্ট" data-en-alt="Result lookup on the website showing an academic transcript with subject-wise marks, grades and GPA" loading="lazy">
+          <figcaption><span class="t-bn">ফলাফল ও মার্কশিট</span><span class="t-en" lang="en">Result lookup and marksheet</span></figcaption>
         </figure>
         <figure>
-          <img src="/images/portal-income.webp" width="1280" height="800" alt="Income ledger with filters, totals by head and the list of receipts" loading="lazy">
-          <figcaption>Income by head, with CSV export</figcaption>
+          <img src="/images/portal-income.webp" width="1280" height="800" alt="আয়ের খতিয়ান: ফিল্টার, খাতভিত্তিক মোট ও রসিদের তালিকা" data-en-alt="Income ledger with filters, totals by head and the list of receipts" loading="lazy">
+          <figcaption><span class="t-bn">খাতভিত্তিক আয়, CSV এক্সপোর্টসহ</span><span class="t-en" lang="en">Income by head, with CSV export</span></figcaption>
         </figure>
       </div>
     </div>
@@ -202,41 +212,72 @@
   <section class="section section-alt">
     <div class="wrap split split-even">
       <div>
-        <p class="eyebrow">Under the hood</p>
-        <h2>Fast, light and easy to host</h2>
-        <p>Shikkha is built with React and TypeScript and ships as static files, so it loads quickly on mobile data and runs on almost any web host. The website and portal share one data layer, so a notice or result entered once shows up everywhere.</p>
+        <p class="eyebrow"><span class="t-bn">ভেতরের কথা</span><span class="t-en" lang="en">Under the hood</span></p>
+        <h2><span class="t-bn">দ্রুত, হালকা ও সহজে হোস্ট করা যায়</span><span class="t-en" lang="en">Fast, light and easy to host</span></h2>
+        <p><span class="t-bn">শিক্ষা তৈরি React ও TypeScript দিয়ে এবং স্ট্যাটিক ফাইল হিসেবে চলে, তাই মোবাইল ডেটাতেও দ্রুত খোলে এবং প্রায় যেকোনো হোস্টে চালানো যায়। ওয়েবসাইট ও পোর্টাল একই ডেটা ব্যবহার করে, তাই একবার দেওয়া নোটিশ বা ফলাফল সব জায়গায় দেখা যায়।</span><span class="t-en" lang="en">Shikkha is built with React and TypeScript and ships as static files, so it loads quickly on mobile data and runs on almost any web host. The website and portal share one data layer, so a notice or result entered once shows up everywhere.</span></p>
       </div>
       <ul class="ticks">
-        <li>React, TypeScript and Vite</li>
-        <li>Clean addresses such as <code>/admission</code> and <code>/portal/fees</code></li>
-        <li>Print-ready receipts, marksheets and reports</li>
-        <li>Can be adapted to your institution's name, data and workflow</li>
+        <li><span class="t-bn">React, TypeScript ও Vite</span><span class="t-en" lang="en">React, TypeScript and Vite</span></li>
+        <li><span class="t-bn"><code>/admission</code> ও <code>/portal/fees</code>-এর মতো পরিষ্কার ঠিকানা</span><span class="t-en" lang="en">Clean addresses such as <code>/admission</code> and <code>/portal/fees</code></span></li>
+        <li><span class="t-bn">প্রিন্টযোগ্য রিসিট, মার্কশিট ও রিপোর্ট</span><span class="t-en" lang="en">Print-ready receipts, marksheets and reports</span></li>
+        <li><span class="t-bn">আপনার প্রতিষ্ঠানের নাম, তথ্য ও কাজের ধরন অনুযায়ী সাজিয়ে নেওয়া যায়</span><span class="t-en" lang="en">Can be adapted to your institution's name, data and workflow</span></li>
       </ul>
     </div>
   </section>
 
   <section id="contact" class="section cta">
     <div class="wrap cta-in">
-      <h2>Want this for your school or college?</h2>
-      <p>Tell me about your institution and what you need. I can set up the website and portal with your name, logo and data.</p>
-      <p class="bn" lang="bn">আপনার প্রতিষ্ঠানের জন্য এমন ওয়েবসাইট ও পোর্টাল চাইলে হোয়াটসঅ্যাপে যোগাযোগ করুন।</p>
+      <h2><span class="t-bn">আপনার স্কুল বা কলেজের জন্য চান?</span><span class="t-en" lang="en">Want this for your school or college?</span></h2>
+      <p><span class="t-bn">আপনার প্রতিষ্ঠান আর প্রয়োজনের কথা জানান। আপনার নাম, লোগো ও তথ্য দিয়ে ওয়েবসাইট ও পোর্টাল সাজিয়ে দিতে পারি।</span><span class="t-en" lang="en">Tell me about your institution and what you need. I can set up the website and portal with your name, logo and data.</span></p>
       <div class="actions">
-        <a class="btn btn-wa" href="https://wa.me/8801886160957?text=Hello!%20I%20saw%20Shikkha%20(shikkha.oorol.com)%20and%20I'd%20like%20a%20website%20and%20management%20portal%20for%20my%20institution.%20Could%20you%20share%20the%20details%3F" target="_blank" rel="noopener">
+        <a class="btn btn-wa" id="wa-link" href="https://wa.me/8801886160957" data-msg-bn="হ্যালো! আমি শিক্ষা (shikkha.oorol.com) দেখেছি। আমার প্রতিষ্ঠানের জন্য এমন একটি ওয়েবসাইট ও ম্যানেজমেন্ট পোর্টাল চাই। বিস্তারিত জানাবেন?" data-msg-en="Hello! I saw Shikkha (shikkha.oorol.com) and I'd like a website and management portal for my institution. Could you share the details?" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3Z"/></svg>
-          Message on WhatsApp
+          <span class="t-bn">হোয়াটসঅ্যাপে লিখুন</span><span class="t-en" lang="en">Message on WhatsApp</span>
         </a>
-        <a class="btn btn-ghost" href="/demo/">Browse the demo first</a>
+        <a class="btn btn-ghost" href="/demo/"><span class="t-bn">আগে ডেমো দেখে নিন</span><span class="t-en" lang="en">Browse the demo first</span></a>
       </div>
-      <p class="phone">WhatsApp: <a href="https://wa.me/8801886160957">+880 1886-160957</a></p>
+      <p class="phone"><span class="t-bn">হোয়াটসঅ্যাপ:</span><span class="t-en" lang="en">WhatsApp:</span> <a href="https://wa.me/8801886160957" lang="en">+880 1886-160957</a></p>
     </div>
   </section>
 </main>
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <p>© 2026 Shikkha. Demo content is sample data; photos from Wikimedia Commons.</p>
-    <p>Designed &amp; developed by <a href="https://jakaria.com.bd" target="_blank" rel="noopener">Jakaria Istauk</a> · <a href="https://github.com/jakaria-istauk/shikkha">Source on GitHub</a></p>
+    <p><span class="t-bn">© ২০২৬ শিক্ষা। ডেমোর সব তথ্য নমুনা; ছবি উইকিমিডিয়া কমন্স থেকে।</span><span class="t-en" lang="en">© 2026 Shikkha. Demo content is sample data; photos from Wikimedia Commons.</span></p>
+    <p><span class="t-bn">ডিজাইন ও ডেভেলপমেন্ট:</span><span class="t-en" lang="en">Designed &amp; developed by</span> <a href="https://jakaria.com.bd" target="_blank" rel="noopener" lang="en">Jakaria Istauk</a> · <a href="https://github.com/jakaria-istauk/shikkha"><span class="t-bn">গিটহাবে সোর্স কোড</span><span class="t-en" lang="en">Source on GitHub</span></a></p>
   </div>
 </footer>
+
+<script>
+(function () {
+  var html = document.documentElement;
+  var META = {
+    bn: { title: document.title, desc: document.querySelector('meta[name=description]').content },
+    en: { title: 'Shikkha: College Website and Management Portal for Bangladesh',
+          desc: 'Shikkha is a bilingual (Bangla and English) college website and management portal for schools and colleges in Bangladesh: notices, results, admission, fees, accounts and more. Try the live demo.' }
+  };
+  // keep the Bangla alt and aria texts so switching back restores them
+  document.querySelectorAll('[data-en-alt]').forEach(function (el) { el.dataset.bnAlt = el.alt; });
+  document.querySelectorAll('[data-en-aria-label]').forEach(function (el) { el.dataset.bnAriaLabel = el.getAttribute('aria-label'); });
+
+  function apply(lang) {
+    html.lang = lang;
+    document.title = META[lang].title;
+    document.querySelector('meta[name=description]').content = META[lang].desc;
+    document.querySelectorAll('[data-en-alt]').forEach(function (el) { el.alt = lang === 'en' ? el.dataset.enAlt : el.dataset.bnAlt; });
+    document.querySelectorAll('[data-en-aria-label]').forEach(function (el) { el.setAttribute('aria-label', lang === 'en' ? el.dataset.enAriaLabel : el.dataset.bnAriaLabel); });
+    var wa = document.getElementById('wa-link');
+    wa.href = 'https://wa.me/8801886160957?text=' + encodeURIComponent(wa.getAttribute('data-msg-' + lang));
+    document.getElementById('lang-toggle').setAttribute('aria-label', lang === 'en' ? 'বাংলায় দেখুন' : 'View in English');
+  }
+
+  apply(html.lang === 'en' ? 'en' : 'bn');
+  document.getElementById('lang-toggle').addEventListener('click', function () {
+    var next = html.lang === 'en' ? 'bn' : 'en';
+    try { localStorage.setItem('pc-lang', next); } catch (e) {}
+    apply(next);
+  });
+})();
+</script>
 </body>
 </html>
