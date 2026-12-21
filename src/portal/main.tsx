@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Route, Routes } from 'react-router';
+import { DevContact } from '../shared/DevContact';
 import { App, OldHashRedirect } from './App';
 import LoginPage from './pages/LoginPage';
 import './portal.css';
@@ -14,5 +15,6 @@ createRoot(document.getElementById('root')!).render(
         <Route path="*" element={<OldHashRedirect />} />
       </Routes>
     </BrowserRouter>
+    <DevContact lang="en" app="portal" />
   </StrictMode>,
 );
